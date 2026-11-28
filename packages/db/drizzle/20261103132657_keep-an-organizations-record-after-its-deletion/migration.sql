@@ -1,0 +1,6 @@
+SET LOCAL lock_timeout = '5s';--> statement-breakpoint
+SET LOCAL statement_timeout = '30s';--> statement-breakpoint
+ALTER TABLE "audit_log_entries" DROP CONSTRAINT "audit_log_entries_organization_id_organizations_id_fkey";--> statement-breakpoint
+ALTER TABLE "cloud_resources" DROP CONSTRAINT "cloud_resources_organization_id_organizations_id_fkey";--> statement-breakpoint
+ALTER TABLE "users" DROP CONSTRAINT "users_organization_id_organizations_id_fkey", ADD CONSTRAINT "users_organization_id_organizations_id_fkey" FOREIGN KEY ("organization_id") REFERENCES "organizations"("id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "audit_log_entries" DROP CONSTRAINT "audit_log_entries_kind_known", ADD CONSTRAINT "audit_log_entries_kind_known" CHECK ("kind" in ('organization created', 'organization deleted', 'project created', 'preparation started', 'preparation succeeded', 'preparation failed', 'code host connection started', 'code host connected', 'code host disconnected', 'repositories saved', 'exclusions changed', 'deletion started', 'deletion failed', 'deletion finished'));

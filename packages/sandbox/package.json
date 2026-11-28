@@ -1,0 +1,36 @@
+{
+    "name": "@repo-sandbox/sandbox",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./sandbox": "./src/sandbox.ts",
+        "./sandboxes-at": "./src/sandboxes-at.ts",
+        "./azure-sandboxes": "./src/azure-sandboxes.ts",
+        "./use-sandbox": "./src/use-sandbox.ts",
+        "./azure-sandbox-service": "./src/providers/azure-sandbox-service.ts",
+        "./testing/in-memory-sandboxes": "./src/testing/in-memory-sandboxes.ts",
+        "./testing/stand-in-service": "./src/testing/stand-in-service.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@azure/identity": "catalog:",
+        "@repo-sandbox/azure": "workspace:*",
+        "@repo-sandbox/domain": "workspace:*",
+        "@repo-sandbox/retry": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

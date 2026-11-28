@@ -1,0 +1,32 @@
+{
+    "name": "@repo-sandbox/http-api",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/api.ts",
+        "./error-codes": "./src/middleware/error-codes.ts",
+        "./rate-limited": "./src/middleware/rate-limited.ts",
+        "./*/group": "./src/*/group.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test && bun run openapi:check",
+        "openapi:generate": "bun --no-env-file scripts/write-openapi-document.ts generate",
+        "openapi:check": "bun --no-env-file scripts/write-openapi-document.ts check"
+    },
+    "dependencies": {
+        "@repo-sandbox/domain": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

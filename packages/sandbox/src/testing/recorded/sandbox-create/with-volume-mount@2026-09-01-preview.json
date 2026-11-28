@@ -1,0 +1,134 @@
+{
+    "operation": "sandbox-create",
+    "case": "with-volume-mount",
+    "note": "a managed AzureBlob volume needs no network setup",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "sourcesRef": {
+                "diskImage": {
+                    "name": "ubuntu",
+                    "isPublic": true
+                }
+            },
+            "resources": {
+                "cpu": "500m",
+                "memory": "1024Mi"
+            },
+            "lifecycle": {
+                "autoSuspendPolicy": {
+                    "enabled": true,
+                    "interval": 300,
+                    "mode": "Memory"
+                }
+            },
+            "labels": {
+                "purpose": "spike",
+                "spike": "s9"
+            },
+            "volumes": [
+                {
+                    "volumeName": "s9-vol",
+                    "mountpoint": "/mnt/s9"
+                }
+            ]
+        }
+    },
+    "response": {
+        "status": 201,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 650,
+        "body": {
+            "osType": "Linux",
+            "id": "<UUID_8>",
+            "labels": {
+                "purpose": "spike",
+                "spike": "s9"
+            },
+            "sourcesRef": {
+                "diskImage": {
+                    "id": "<UUID_2>",
+                    "isPublic": false
+                }
+            },
+            "resources": {
+                "cpu": "500m",
+                "memory": "1024Mi",
+                "disk": "10240Mi"
+            },
+            "createdAt": "<TIMESTAMP>",
+            "state": "Running",
+            "ports": [],
+            "connections": [],
+            "credentialRefs": [],
+            "region": "centralindia",
+            "lifecycle": {
+                "autoSuspendPolicy": {
+                    "enabled": true,
+                    "interval": 300,
+                    "mode": "Memory"
+                }
+            },
+            "managementUrl": "https://<DATA_PLANE_HOST>",
+            "volumes": [
+                {
+                    "volumeName": "s9-vol",
+                    "mountpoint": "/mnt/s9",
+                    "readOnly": false
+                }
+            ],
+            "contentPackageDownloads": []
+        }
+    },
+    "shape": {
+        "connections": [],
+        "contentPackageDownloads": [],
+        "createdAt": "string",
+        "credentialRefs": [],
+        "id": "string",
+        "labels": {
+            "purpose": "string",
+            "spike": "string"
+        },
+        "lifecycle": {
+            "autoSuspendPolicy": {
+                "enabled": "boolean",
+                "interval": "number",
+                "mode": "string"
+            }
+        },
+        "managementUrl": "string",
+        "osType": "string",
+        "ports": [],
+        "region": "string",
+        "resources": {
+            "cpu": "string",
+            "disk": "string",
+            "memory": "string"
+        },
+        "sourcesRef": {
+            "diskImage": {
+                "id": "string",
+                "isPublic": "boolean"
+            }
+        },
+        "state": "string",
+        "volumes": [
+            {
+                "mountpoint": "string",
+                "readOnly": "boolean",
+                "volumeName": "string"
+            }
+        ]
+    }
+}

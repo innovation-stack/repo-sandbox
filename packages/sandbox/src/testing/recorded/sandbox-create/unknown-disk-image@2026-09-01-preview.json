@@ -1,0 +1,46 @@
+{
+    "operation": "sandbox-create",
+    "case": "unknown-disk-image",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "sourcesRef": {
+                "diskImage": {
+                    "id": "<UUID_4>"
+                }
+            },
+            "resources": {
+                "cpu": "500m",
+                "memory": "1024Mi"
+            }
+        }
+    },
+    "response": {
+        "status": 400,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "DiskImageNotFound",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 130,
+        "body": {
+            "error": {
+                "code": "DiskImageNotFound",
+                "message": "Disk image '<UUID_4>' not found in user disk images"
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}

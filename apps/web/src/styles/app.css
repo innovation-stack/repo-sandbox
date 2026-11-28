@@ -1,0 +1,5 @@
+/* web's Tailwind entry: Tailwind, ui's theme (which sources ui's components), then web's own screens. */
+@import "tailwindcss";
+@import "@repo-sandbox/ui/theme.css";
+
+@source "../";

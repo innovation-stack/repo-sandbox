@@ -1,0 +1,5 @@
+{
+    "extends": "../../skills/shape-and-deliver/scripts/tsconfig.json",
+    "include": [".", "../../skills/shape-and-deliver/scripts/progress-console.ts"],
+    "exclude": ["node_modules"]
+}

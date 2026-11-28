@@ -1,0 +1,23 @@
+{
+    "name": "@repo-sandbox/environments",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests"
+    },
+    "dependencies": {
+        "@effect/platform-bun": "catalog:",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

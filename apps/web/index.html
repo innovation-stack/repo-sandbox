@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>RepoSandbox</title>
+        <script>
+            // The kept theme choice, applied before the first paint so the page never shows the other theme first.
+            // The key and values are lib/theme.ts's, and the end-to-end test of a kept theme holds the two together.
+            // Dark is the default: no usable choice, including blocked storage, is dark, and only a kept System leaves
+            // the attribute off, so the CSS follows the system.
+            var theme = null;
+            try {
+                theme = localStorage.getItem("repo_sandbox.theme");
+            } catch (blocked) {
+                // Storage is blocked: no choice was made.
+            }
+            if (theme !== "system") {
+                document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+            }
+        </script>
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="/src/main.tsx"></script>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+{
+    "operation": "errors",
+    "case": "403-group-without-role",
+    "note": "a group that does not exist and a group the caller holds no role on answer alike",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>-nope/sandboxes",
+        "query": {
+            "api-version": "2026-02-01-preview"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 403,
+        "headers": {},
+        "bytes": 0,
+        "body": null
+    },
+    "shape": null
+}

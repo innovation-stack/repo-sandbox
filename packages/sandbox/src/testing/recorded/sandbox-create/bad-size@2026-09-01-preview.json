@@ -1,0 +1,47 @@
+{
+    "operation": "sandbox-create",
+    "case": "bad-size",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "sourcesRef": {
+                "diskImage": {
+                    "name": "ubuntu",
+                    "isPublic": true
+                }
+            },
+            "resources": {
+                "cpu": "32000m",
+                "memory": "2048Mi"
+            }
+        }
+    },
+    "response": {
+        "status": 400,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "InvalidResourceTier",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 219,
+        "body": {
+            "error": {
+                "code": "InvalidResourceTier",
+                "message": "CPU '32000m' is not a valid tier. Valid tiers: CPU must be n×250m for n=1..64 (0.25–16 cores); Memory ≤ cores × 2Gi (default); Disk ≤ cores × 20Gi (default)."
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}

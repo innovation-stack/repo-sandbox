@@ -1,0 +1,71 @@
+{
+    "operation": "arm-sandbox-group",
+    "case": "get",
+    "request": {
+        "method": "GET",
+        "host": "https://management.azure.com",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.App/sandboxGroups/<SANDBOX_GROUP>",
+        "query": {
+            "api-version": "2026-07-01"
+        },
+        "auth": "bearer(audience ARM)"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-07-01, 2026-11-01-preview"
+        },
+        "bytes": 696,
+        "body": {
+            "id": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/providers/Microsoft.App/sandboxGroups/<SANDBOX_GROUP>",
+            "name": "<SANDBOX_GROUP>",
+            "type": "Microsoft.App/sandboxGroups",
+            "location": "centralindia",
+            "tags": {
+                "purpose": "spike",
+                "spike": "s9"
+            },
+            "properties": {
+                "provisioningState": "Succeeded",
+                "managementEndpoint": "https://<DATA_PLANE_HOST>",
+                "enableDetailedMetrics": false
+            },
+            "identity": {
+                "type": "SystemAssigned",
+                "principalId": "<PRINCIPAL_ID>",
+                "tenantId": "<TENANT_ID>",
+                "userAssignedIdentities": {}
+            },
+            "systemData": {
+                "createdAt": "<TIMESTAMP>",
+                "lastModifiedAt": "<TIMESTAMP>"
+            }
+        }
+    },
+    "shape": {
+        "id": "string",
+        "identity": {
+            "principalId": "string",
+            "tenantId": "string",
+            "type": "string",
+            "userAssignedIdentities": {}
+        },
+        "location": "string",
+        "name": "string",
+        "properties": {
+            "enableDetailedMetrics": "boolean",
+            "managementEndpoint": "string",
+            "provisioningState": "string"
+        },
+        "systemData": {
+            "createdAt": "string",
+            "lastModifiedAt": "string"
+        },
+        "tags": {
+            "purpose": "string",
+            "spike": "string"
+        },
+        "type": "string"
+    }
+}

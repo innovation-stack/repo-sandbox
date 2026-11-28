@@ -1,0 +1,169 @@
+name: check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+# Every action is pinned to a commit SHA and every image to a digest.
+permissions:
+  contents: read
+
+# Turborepo collects anonymous usage telemetry unless told not to; turbo.json has no setting for it.
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+        env:
+          POSTGRES_USER: repo_sandbox
+          POSTGRES_PASSWORD: repo_sandbox
+          POSTGRES_DB: repo_sandbox
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U repo_sandbox" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://repo_sandbox:repo_sandbox@localhost:5432/repo_sandbox
+      TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.bun/install/cache
+            .turbo
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock', '.agents/bun.lock') }}-${{ github.sha }}
+          restore-keys: bun-${{ runner.os }}-${{ hashFiles('bun.lock', '.agents/bun.lock') }}-
+
+      # A frozen install missed a dependency already in the lockfile through another package (Bun 1.4.0), so CI also
+      # reinstalls and fails if the lockfile would change.
+      - run: bun ci
+      - run: bun install && git diff --exit-code bun.lock
+      # postinstall skips the patch when CI is set; tsc needs it for Effect's diagnostics.
+      - run: bunx --no-install effect-tsgo patch
+
+      - run: bun run format:check
+      - run: bun run markdown:check
+      # A database that ran a migration never runs it again, so a merged migration is never edited, removed or renamed:
+      # a change goes in a new one.
+      - name: No merged migration is edited
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only --diff-filter=MDR "$TURBO_SCM_BASE"...HEAD -- packages/db/drizzle/)
+          if [ -n "$changed" ]; then
+            echo "::error::A merged migration changed. Fix: restore it, and generate a new one with bun run drizzle:generate --name <change>:"
+            echo "$changed"
+            exit 1
+          fi
+      - name: The pull request title is a conventional commit (it becomes the squash commit)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | bunx --no-install commitlint
+      - run: bun run deps:check
+      - run: bun run unused:check
+      # No design variant reaches `main`: a story's branch holds them while it is designed and built, and the pull
+      # request into `main` is opened once they are gone.
+      - name: No design variant reaches main
+        if: github.event_name == 'push' || github.base_ref == 'main'
+        run: |
+          if [ -n "$(git ls-files apps/web/src/routes/design)" ]; then
+            echo "::error::A story's design variant is still here: pick one with the shape-and-deliver skill's pick-variant script, which deletes the rest, before this reaches main:"
+            git ls-files apps/web/src/routes/design
+            exit 1
+          fi
+      - name: The OpenAPI document is current, and every part of the API is described
+        run: bun run --filter @repo-sandbox/http-api openapi:check
+      - name: Every contrast pair in ui's theme meets WCAG 2.2, light and dark
+        run: bun run --filter @repo-sandbox/ui tokens:check
+      - run: bun run audit:check
+      # The delivery tooling under .agents/ is its own Bun workspace, outside the product's layers; it is checked here so
+      # the skills that build the product are held to their own tests.
+      - name: The delivery tooling's own checks
+        working-directory: .agents
+        run: bun install --frozen-lockfile && bun install && git diff --exit-code bun.lock && bun run check
+
+      - run: bunx --no-install playwright install --with-deps chromium
+        working-directory: apps/web
+
+      # The migrations run on a real Postgres, and the tests that start Postgres need the schema they build.
+      - name: Migrate the test database
+        run: bun run --filter @repo-sandbox/db drizzle:migrate
+
+      # Typed lint takes 1.5-2.5 GB per layer; the runner has 2 vCPUs and 7 GB, so at most two tasks run at once.
+      - name: Lint, typecheck and test the changed layers
+        if: github.event_name == 'pull_request'
+        run: bunx --no-install turbo run lint typecheck --affected --concurrency=2 && bunx --no-install turbo run test --affected --concurrency=2
+      - name: Lint, typecheck and test every layer
+        if: github.event_name != 'pull_request'
+        run: bunx --no-install turbo run lint typecheck --concurrency=2 && bunx --no-install turbo run test --concurrency=2
+        env:
+          CI: "1"
+      - name: Storybook builds, with its docs and Foundations pages
+        run: bunx --no-install turbo run build --filter=@repo-sandbox/ui
+
+      # web's journeys and their axe check (light and dark) need the server and web, and the Chromium installed above.
+      - name: Prove the test layers
+        run: |
+          (cd apps/http-server && EVIDENCE_DIR="$PWD/test-results" bun run acceptance)
+          (cd apps/web && EVIDENCE_DIR="$PWD/test-results" bun run acceptance)
+
+      # Each layer's results and e2e's videos are kept even when a step before fails, and the summary shows them on the
+      # pull request's checks. Nothing is posted into the pull request: the workflow keeps contents: read.
+      - name: Keep the test evidence
+        id: evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-evidence
+          path: |
+            apps/http-server/test-results/
+            apps/web/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Summarise the test evidence
+        if: ${{ !cancelled() }}
+        env:
+          ARTIFACT_URL: ${{ steps.evidence.outputs.artifact-url }}
+        run: |
+          {
+            echo "## Test evidence"
+            echo
+            echo "| Layer | Test | Result | Video |"
+            echo "| --- | --- | --- | --- |"
+            for pair in apps/http-server:http-server apps/web:web; do
+              proof="${pair%%:*}/test-results/proof.json"
+              if [ ! -f "$proof" ]; then
+                echo "| ${pair#*:} | | did not run | |"
+                continue
+              fi
+              jq -r --arg layer "${pair#*:}" '
+                if (.tests | length) + (.thresholds | length) == 0 then "| \($layer) | | no test or threshold | |"
+                else
+                  (.tests[] | "| \($layer) | \(.title) | \(if .passed then "passed" else "failed" end) | \(.video // "") |"),
+                  (.thresholds[] | "| \($layer) | \(.metric) within \(.limit): observed \(.observed) | \(if .held then "held" else "missed" end) | |")
+                end' "$proof"
+            done
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo
+              echo "Videos, each \`proof.json\` and \`junit.xml\`: [test-evidence]($ARTIFACT_URL), kept 14 days."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

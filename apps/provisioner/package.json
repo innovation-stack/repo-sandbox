@@ -1,0 +1,38 @@
+{
+    "name": "@repo-sandbox/provisioner",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./in-memory-provider": "./src/providers/in-memory-provider.ts",
+        "./azure-provisioning": "./src/azure-provisioning.ts"
+    },
+    "scripts": {
+        "dev": "bun --no-env-file --env-file=../../${ENV_FILE:-.env.local} --watch src/main.ts",
+        "start": "bun --no-env-file src/main.ts",
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "with-postgres bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@azure/arm-authorization": "catalog:",
+        "@azure/arm-resources": "catalog:",
+        "@azure/identity": "catalog:",
+        "@effect/platform-bun": "catalog:",
+        "@repo-sandbox/azure": "workspace:*",
+        "@repo-sandbox/db": "workspace:*",
+        "@repo-sandbox/domain": "workspace:*",
+        "@repo-sandbox/retry": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@repo-sandbox/test-services": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

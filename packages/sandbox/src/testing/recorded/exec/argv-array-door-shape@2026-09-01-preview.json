@@ -1,0 +1,26 @@
+{
+    "operation": "exec",
+    "case": "argv-array-door-shape",
+    "note": "the path and body our current door sends",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/exec",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "command": ["echo", "hi"],
+            "maxOutputBytes": 1048576
+        }
+    },
+    "response": {
+        "status": 404,
+        "headers": {},
+        "bytes": 0,
+        "body": null
+    },
+    "shape": null
+}

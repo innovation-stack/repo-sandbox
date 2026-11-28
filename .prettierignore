@@ -1,0 +1,17 @@
+.agents/
+.claude/skills
+bun.lock
+**/routeTree.gen.ts
+packages/db/drizzle/
+packages/http-api/openapi.json
+packages/http-api/broker-openapi.json
+**/dist/
+**/storybook-static/
+**/test-results/
+**/playwright-report/
+.turbo/
+# Markdown is hand-kept: AGENTS.md files are dense contracts held to 30 lines, and Prettier would add blank lines.
+**/*.md
+apps/web/src/lib/paraglide/
+apps/web/project.inlang/cache/
+apps/web/project.inlang/.meta.json

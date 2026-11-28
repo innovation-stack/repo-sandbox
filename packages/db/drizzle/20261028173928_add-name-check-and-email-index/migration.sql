@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "users_organization_id_email_key" ON "users" ("organization_id","email") WHERE "email" is not null;--> statement-breakpoint
+ALTER TABLE "projects" ADD CONSTRAINT "projects_name_valid" CHECK ("name" = btrim("name") and "name" = normalize("name", NFC) and char_length("name") between 1 and 20 and "name" !~ '[\x01-\x1f\x7f-\x9f]');

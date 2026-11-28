@@ -1,0 +1,36 @@
+{
+    "name": "@repo-sandbox/shape-and-deliver-scripts",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "bun": ">=1.4.0"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "test": "bun --bun vitest run",
+        "lint": "eslint .",
+        "format": "prettier --write '**/*.{ts,tsx}'",
+        "format:check": "prettier --check '**/*.{ts,tsx}'",
+        "check": "bun run format:check && bun run lint && bun run typecheck && bun run test"
+    },
+    "dependencies": {
+        "@effect/platform-bun": "catalog:",
+        "beautiful-mermaid": "catalog:",
+        "effect": "catalog:",
+        "typescript": "catalog:"
+    },
+    "devDependencies": {
+        "@effect/vitest": "catalog:",
+        "@eslint/js": "catalog:",
+        "@types/bun": "catalog:",
+        "eslint": "catalog:",
+        "eslint-plugin-import-x": "catalog:",
+        "eslint-plugin-jsdoc": "catalog:",
+        "jiti": "catalog:",
+        "prettier": "catalog:",
+        "typescript-eslint": "catalog:",
+        "vite": "catalog:",
+        "vitest": "catalog:"
+    }
+}

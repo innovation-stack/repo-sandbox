@@ -1,0 +1,30 @@
+{
+    "name": "@repo-sandbox/agents",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "bun --no-env-file src/main.ts",
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@earendil-works/chord": "catalog:",
+        "@earendil-works/pi-ai": "catalog:",
+        "@earendil-works/pi-durable": "catalog:",
+        "@effect/platform-bun": "catalog:",
+        "@repo-sandbox/domain": "workspace:*",
+        "@repo-sandbox/retry": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

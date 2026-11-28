@@ -1,0 +1,28 @@
+{
+    "operation": "exec",
+    "case": "held-past-600s",
+    "note": "the service ends the call at 600 s while the command goes on; transcribed from the answer the long-exec spike logged for a command held 150 minutes (hold150m-curl.log)",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/executeShellCommand",
+        "query": {
+            "api-version": "2026-02-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "command": "<A COMMAND HELD 150 MINUTES; NOT LOGGED>"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {},
+        "body": {
+            "exitCode": 137,
+            "stdout": "",
+            "stderr": "",
+            "executionTimeMs": 600001
+        }
+    }
+}

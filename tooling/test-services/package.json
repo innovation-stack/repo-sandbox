@@ -1,0 +1,25 @@
+{
+    "name": "@repo-sandbox/test-services",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "bin": {
+        "with-postgres": "./src/with-postgres.ts",
+        "with-stack": "./src/with-stack.ts"
+    },
+    "exports": {
+        "./ports": "./src/ports.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+        "@playwright/test": "catalog:",
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:"
+    }
+}

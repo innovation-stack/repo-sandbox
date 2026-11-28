@@ -1,0 +1,45 @@
+{
+    "name": "@repo-sandbox/db",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./audit-log/repository": "./src/audit-log/repository.ts",
+        "./client": "./src/client/db.ts",
+        "./client/*": "./src/client/*.ts",
+        "./organization/repository": "./src/organization/repository.ts",
+        "./provisioner-lock": "./src/provisioner-lock.ts",
+        "./project/chosen-repository-repository": "./src/project/chosen-repository-repository.ts",
+        "./project/exclusion-repository": "./src/project/exclusion-repository.ts",
+        "./project/repository": "./src/project/repository.ts",
+        "./release/repository": "./src/release/repository.ts",
+        "./run/repository": "./src/run/repository.ts",
+        "./testing": "./src/testing.ts",
+        "./user/repository": "./src/user/repository.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "with-postgres bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test && bun run drizzle:check",
+        "drizzle:generate": "drizzle-kit generate --output json",
+        "drizzle:check": "drizzle-kit check && (drizzle-kit generate --explain --output json | grep -q no_changes || (echo 'The schema changed without a migration: run bun run drizzle:generate --name <change>.' && exit 1))",
+        "drizzle:migrate": "bun --no-env-file --bun drizzle-kit migrate"
+    },
+    "dependencies": {
+        "@effect/sql-pg": "catalog:",
+        "@repo-sandbox/domain": "workspace:*",
+        "drizzle-orm": "1.0.0-rc.5-5935859",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@repo-sandbox/test-services": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "drizzle-kit": "1.0.0-rc.5-5935859",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "operation": "exec",
+    "case": "missing-sandbox",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<UUID_4>/executeShellCommand",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "command": "echo hi"
+        }
+    },
+    "response": {
+        "status": 404,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "SandboxNotFound",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 105,
+        "body": {
+            "error": {
+                "code": "SandboxNotFound",
+                "message": "Sandbox '<UUID_4>' not found"
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}

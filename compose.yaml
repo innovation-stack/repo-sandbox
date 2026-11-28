@@ -1,0 +1,26 @@
+# Local services for development and integration tests. The apps run on the host with `bun run dev`.
+# Postgres's major version should match Azure Database for PostgreSQL's. It stays 17 until that tier is chosen, then
+# compose and CI move to its major together.
+services:
+  postgres:
+    image: postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    environment:
+      POSTGRES_USER: repo_sandbox
+      POSTGRES_PASSWORD: repo_sandbox
+      POSTGRES_DB: repo_sandbox
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  # Traces, logs and metrics from api over OTLP/HTTP: the UI is http://localhost:18888, OTLP is :4318.
+  # Development only: anonymous access, telemetry kept in memory.
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6.1@sha256:03099004e132a7ca2feb66c5fa24715ffeaaf2fffab6f8b2cda23de3abd3ea45
+    environment:
+      ASPIRE_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports:
+      - "18888:18888"
+      - "4318:18890"
+volumes:
+  postgres:

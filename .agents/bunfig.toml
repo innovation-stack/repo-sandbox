@@ -1,0 +1,9 @@
+# The delivery tooling's own install, run from this folder: `bun install --frozen-lockfile`.
+# Config reaches code only through Effect Config; Bun never loads .env on its own.
+env = false
+
+[install]
+exact = true
+linker = "isolated"
+# Refuse anything published in the last 3 days (seconds).
+minimumReleaseAge = 259200

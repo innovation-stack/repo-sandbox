@@ -1,0 +1,1 @@
+ALTER TABLE "cloud_resources" DROP CONSTRAINT "cloud_resources_kind_known", ADD CONSTRAINT "cloud_resources_kind_known" CHECK ("kind" in ('resource group', 'audit workspace', 'secret store', 'organization network', 'sandbox group', 'organization registry'));

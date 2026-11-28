@@ -1,0 +1,54 @@
+{
+    "name": "@repo-sandbox/domain",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./application-setting/errors": "./src/application-setting/errors.ts",
+        "./application-setting/model": "./src/application-setting/model.ts",
+        "./application-setting/operations": "./src/application-setting/operations.ts",
+        "./audit-log/model": "./src/audit-log/model.ts",
+        "./audit-log/operations": "./src/audit-log/operations.ts",
+        "./audit-log/ports": "./src/audit-log/ports.ts",
+        "./code-host/model": "./src/code-host/model.ts",
+        "./organization/errors": "./src/organization/errors.ts",
+        "./organization/model": "./src/organization/model.ts",
+        "./organization/operations": "./src/organization/operations.ts",
+        "./organization/ports": "./src/organization/ports.ts",
+        "./project/errors": "./src/project/errors.ts",
+        "./project/model": "./src/project/model.ts",
+        "./project/operations": "./src/project/operations.ts",
+        "./project/ports": "./src/project/ports.ts",
+        "./release/errors": "./src/release/errors.ts",
+        "./release/model": "./src/release/model.ts",
+        "./release/ports": "./src/release/ports.ts",
+        "./run/errors": "./src/run/errors.ts",
+        "./run/model": "./src/run/model.ts",
+        "./run/operations": "./src/run/operations.ts",
+        "./run/ports": "./src/run/ports.ts",
+        "./sandbox/errors": "./src/sandbox/errors.ts",
+        "./sandbox/model": "./src/sandbox/model.ts",
+        "./sandbox/operations": "./src/sandbox/operations.ts",
+        "./storage/errors": "./src/storage/errors.ts",
+        "./user/errors": "./src/user/errors.ts",
+        "./user/model": "./src/user/model.ts",
+        "./user/ports": "./src/user/ports.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

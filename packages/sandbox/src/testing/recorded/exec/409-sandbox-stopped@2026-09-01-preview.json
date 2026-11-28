@@ -1,0 +1,38 @@
+{
+    "operation": "exec",
+    "case": "409-sandbox-stopped",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/executeShellCommand",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "command": "echo hi"
+        }
+    },
+    "response": {
+        "status": 409,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "SandboxNotRunning",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 121,
+        "body": {
+            "error": {
+                "code": "SandboxNotRunning",
+                "message": "Sandbox '<SANDBOX_ID_A>' is not in Running state"
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}

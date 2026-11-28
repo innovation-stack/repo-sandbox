@@ -1,0 +1,31 @@
+{
+    "name": "@repo-sandbox/code-host",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./code-host": "./src/code-host.ts",
+        "./code-hosts": "./src/code-hosts.ts",
+        "./testing": "./src/testing/code-host-test.ts",
+        "./testing/steerable": "./src/testing/steerable-code-host.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@octokit/auth-app": "catalog:",
+        "@octokit/core": "catalog:",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

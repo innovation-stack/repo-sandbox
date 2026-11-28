@@ -1,0 +1,26 @@
+{
+    "operation": "files-get",
+    "case": "bytes",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/files",
+        "query": {
+            "api-version": "2026-09-01-preview",
+            "path": "/tmp/s9/hello.txt"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "content-type": "application/octet-stream",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 14,
+        "body": {
+            "_text": "hello from s9\n"
+        }
+    },
+    "shape": null
+}

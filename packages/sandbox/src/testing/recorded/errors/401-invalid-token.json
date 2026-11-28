@@ -1,0 +1,22 @@
+{
+    "operation": "errors",
+    "case": "401-invalid-token",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-02-01-preview"
+        },
+        "auth": "bearer(invalid)"
+    },
+    "response": {
+        "status": 401,
+        "headers": {
+            "www-authenticate": "Bearer error=\"invalid_token\", error_description=\"S2S17001: SAL was able to validate the protocol, but validation failed as none of the inbound policies were satisfied. Validation failures: '<UUID_1>: Unknown'.\""
+        },
+        "bytes": 0,
+        "body": null
+    },
+    "shape": null
+}

@@ -1,0 +1,215 @@
+{
+    "$description": "The tokens of every generated page: RepoSandbox colours, page-only values derived from them, the type and spacing scales, and the roles each page uses in light and dark. Format: W3C Design Tokens.",
+    "repo-sandbox": {
+        "$description": "RepoSandbox primitives, from the RepoSandbox design system file (curated spine generated 2026-09-17), only the steps the roles use.",
+        "$type": "color",
+        "black": { "base": { "$value": "#06041F" } },
+        "white": { "base": { "$value": "#FFFFFF" } },
+        "grey": {
+            "50": { "$value": "#F5F5F5" },
+            "100": { "$value": "#E7E7E7" },
+            "200": { "$value": "#D7D7D9" },
+            "300": { "$value": "#ABB1BA" },
+            "500": { "$value": "#808792" },
+            "700": { "$value": "#585F69" },
+            "800": { "$value": "#464C55" }
+        },
+        "brand": {
+            "50": { "$value": "#EBFAF6" },
+            "300": { "$value": "#85E2C6" },
+            "500": { "$value": "#5DD8B3" },
+            "900": { "$value": "#2D807B" },
+            "base": { "$value": "#205463" }
+        },
+        "green": {
+            "50": { "$value": "#E8F8E9" },
+            "100": { "$value": "#BAE8C0" },
+            "800": { "$value": "#005C0C" },
+            "base": { "$value": "#22C55E" }
+        },
+        "red": {
+            "50": { "$value": "#FFEFEE" },
+            "100": { "$value": "#FFD0CC" },
+            "500": { "$value": "#F87171" },
+            "base": { "$value": "#8C252C" }
+        },
+        "yellow": {
+            "50": { "$value": "#FBF3E0" },
+            "100": { "$value": "#F0DBA4" },
+            "800": { "$value": "#5D4A00" },
+            "main": { "$value": "#EAC608" }
+        },
+        "purple": {
+            "50": { "$value": "#FAF0FF" },
+            "100": { "$value": "#EFD1FF" },
+            "500": { "$value": "#A763F8" },
+            "800": { "$value": "#612DA5" }
+        },
+        "surface": { "dark": { "$value": "#1A1628" } }
+    },
+    "derived": {
+        "$description": "Page-only values RepoSandbox does not have, each derived from RepoSandbox's dark surface or a RepoSandbox status colour, for dark mode.",
+        "$type": "color",
+        "sheet": {
+            "$value": "#211D31",
+            "$description": "RepoSandbox's dark surface, lightened one step for the reading sheet."
+        },
+        "raised": { "$value": "#2A2639", "$description": "RepoSandbox's dark surface, lightened two steps for cards." },
+        "sunken": { "$value": "#13101F", "$description": "RepoSandbox's dark surface, darkened one step for code." },
+        "line": { "$value": "#3A3550", "$description": "RepoSandbox's dark surface, lightened for hairlines." },
+        "pass": { "$value": "#10301A", "$description": "RepoSandbox green, mixed into the dark surface." },
+        "fail": { "$value": "#3A1418", "$description": "RepoSandbox red, mixed into the dark surface." },
+        "warn": { "$value": "#33290A", "$description": "RepoSandbox yellow, mixed into the dark surface." },
+        "info": { "$value": "#2A1A40", "$description": "RepoSandbox purple, mixed into the dark surface." }
+    },
+    "font": {
+        "family": {
+            "$type": "fontFamily",
+            "text": {
+                "$value": ["Mulish", "system-ui", "sans-serif"],
+                "$description": "Mulish 5.3.0 from Fontsource, Latin subset, SIL Open Font License."
+            },
+            "code": {
+                "$value": ["JetBrains Mono", "ui-monospace", "monospace"],
+                "$description": "JetBrains Mono 5.3.0 from Fontsource, Latin subset, SIL Open Font License."
+            }
+        },
+        "weight": {
+            "$type": "fontWeight",
+            "regular": { "$value": 400 },
+            "semibold": { "$value": 600 },
+            "bold": { "$value": 750 }
+        },
+        "size": {
+            "$type": "dimension",
+            "xs": { "$value": { "value": 0.8125, "unit": "rem" } },
+            "sm": { "$value": { "value": 0.875, "unit": "rem" } },
+            "md": { "$value": { "value": 1, "unit": "rem" } },
+            "lg": { "$value": { "value": 1.125, "unit": "rem" } },
+            "xl": { "$value": { "value": 1.375, "unit": "rem" } },
+            "2xl": { "$value": { "value": 1.75, "unit": "rem" } },
+            "3xl": { "$value": { "value": 2.25, "unit": "rem" } }
+        },
+        "leading": {
+            "$type": "number",
+            "body": { "$value": 1.6 },
+            "heading": { "$value": 1.25 }
+        }
+    },
+    "space": {
+        "$type": "dimension",
+        "1": { "$value": { "value": 0.25, "unit": "rem" } },
+        "2": { "$value": { "value": 0.5, "unit": "rem" } },
+        "3": { "$value": { "value": 0.75, "unit": "rem" } },
+        "4": { "$value": { "value": 1, "unit": "rem" } },
+        "6": { "$value": { "value": 1.5, "unit": "rem" } },
+        "8": { "$value": { "value": 2, "unit": "rem" } },
+        "12": { "$value": { "value": 3, "unit": "rem" } }
+    },
+    "radius": {
+        "$type": "dimension",
+        "sm": { "$value": { "value": 4, "unit": "px" } },
+        "md": { "$value": { "value": 8, "unit": "px" } },
+        "lg": { "$value": { "value": 16, "unit": "px" } }
+    },
+    "role": {
+        "$description": "What each colour is for, in light and dark. Pages use only these, as CSS custom properties named by their path: role.light.text.primary is --text-primary.",
+        "$type": "color",
+        "light": {
+            "surface": {
+                "page": { "$value": "{repo-sandbox.grey.50}" },
+                "sheet": { "$value": "{repo-sandbox.white.base}" },
+                "raised": { "$value": "{repo-sandbox.white.base}" },
+                "sunken": { "$value": "{repo-sandbox.grey.50}" }
+            },
+            "text": {
+                "primary": { "$value": "{repo-sandbox.black.base}" },
+                "secondary": { "$value": "{repo-sandbox.grey.800}" },
+                "muted": { "$value": "{repo-sandbox.grey.700}" }
+            },
+            "line": {
+                "subtle": { "$value": "{repo-sandbox.grey.200}" },
+                "strong": { "$value": "{repo-sandbox.grey.500}" }
+            },
+            "accent": {
+                "brand": { "$value": "{repo-sandbox.brand.base}" },
+                "link": { "$value": "{repo-sandbox.brand.base}" },
+                "focus": { "$value": "{repo-sandbox.brand.900}" },
+                "tint": { "$value": "{repo-sandbox.brand.50}" }
+            },
+            "pass": {
+                "text": { "$value": "{repo-sandbox.green.800}" },
+                "surface": { "$value": "{repo-sandbox.green.50}" },
+                "dot": { "$value": "{repo-sandbox.green.base}" }
+            },
+            "fail": {
+                "text": { "$value": "{repo-sandbox.red.base}" },
+                "surface": { "$value": "{repo-sandbox.red.50}" },
+                "dot": { "$value": "{repo-sandbox.red.500}" }
+            },
+            "warn": {
+                "text": { "$value": "{repo-sandbox.yellow.800}" },
+                "surface": { "$value": "{repo-sandbox.yellow.50}" },
+                "dot": { "$value": "{repo-sandbox.yellow.main}" }
+            },
+            "info": {
+                "text": { "$value": "{repo-sandbox.purple.800}" },
+                "surface": { "$value": "{repo-sandbox.purple.50}" },
+                "dot": { "$value": "{repo-sandbox.purple.500}" }
+            },
+            "neutral": {
+                "text": { "$value": "{repo-sandbox.grey.800}" },
+                "surface": { "$value": "{repo-sandbox.grey.50}" },
+                "dot": { "$value": "{repo-sandbox.grey.500}" }
+            }
+        },
+        "dark": {
+            "surface": {
+                "page": { "$value": "{repo-sandbox.surface.dark}" },
+                "sheet": { "$value": "{derived.sheet}" },
+                "raised": { "$value": "{derived.raised}" },
+                "sunken": { "$value": "{derived.sunken}" }
+            },
+            "text": {
+                "primary": { "$value": "{repo-sandbox.grey.50}" },
+                "secondary": { "$value": "{repo-sandbox.grey.100}" },
+                "muted": { "$value": "{repo-sandbox.grey.300}" }
+            },
+            "line": {
+                "subtle": { "$value": "{derived.line}" },
+                "strong": { "$value": "{repo-sandbox.grey.500}" }
+            },
+            "accent": {
+                "brand": { "$value": "{repo-sandbox.brand.300}" },
+                "link": { "$value": "{repo-sandbox.brand.300}" },
+                "focus": { "$value": "{repo-sandbox.brand.500}" },
+                "tint": { "$value": "{derived.raised}" }
+            },
+            "pass": {
+                "text": { "$value": "{repo-sandbox.green.100}" },
+                "surface": { "$value": "{derived.pass}" },
+                "dot": { "$value": "{repo-sandbox.green.base}" }
+            },
+            "fail": {
+                "text": { "$value": "{repo-sandbox.red.100}" },
+                "surface": { "$value": "{derived.fail}" },
+                "dot": { "$value": "{repo-sandbox.red.500}" }
+            },
+            "warn": {
+                "text": { "$value": "{repo-sandbox.yellow.100}" },
+                "surface": { "$value": "{derived.warn}" },
+                "dot": { "$value": "{repo-sandbox.yellow.main}" }
+            },
+            "info": {
+                "text": { "$value": "{repo-sandbox.purple.100}" },
+                "surface": { "$value": "{derived.info}" },
+                "dot": { "$value": "{repo-sandbox.purple.500}" }
+            },
+            "neutral": {
+                "text": { "$value": "{repo-sandbox.grey.100}" },
+                "surface": { "$value": "{derived.raised}" },
+                "dot": { "$value": "{repo-sandbox.grey.500}" }
+            }
+        }
+    }
+}

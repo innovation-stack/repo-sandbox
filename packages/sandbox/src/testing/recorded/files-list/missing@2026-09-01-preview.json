@@ -1,0 +1,35 @@
+{
+    "operation": "files-list",
+    "case": "missing",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/files/list",
+        "query": {
+            "api-version": "2026-09-01-preview",
+            "path": "/tmp/none"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 404,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "FileNotFound",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 105,
+        "body": {
+            "error": {
+                "code": "FileNotFound",
+                "message": "gRPC call returned NotFound: directory not found: /tmp/none"
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}

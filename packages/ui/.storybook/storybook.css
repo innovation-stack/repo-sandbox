@@ -1,0 +1,3 @@
+/* Storybook's Tailwind entry, made like an app's: Tailwind, then ui's theme, which sources ui's components. */
+@import "tailwindcss";
+@import "../src/styles/theme.css";

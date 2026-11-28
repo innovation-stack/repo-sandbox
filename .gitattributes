@@ -1,0 +1,7 @@
+* text=auto eol=lf
+bun.lock linguist-generated=true
+**/routeTree.gen.ts linguist-generated=true
+packages/db/drizzle/** linguist-generated=true
+packages/http-api/openapi.json linguist-generated=true
+packages/http-api/broker-openapi.json linguist-generated=true
+apps/web/src/lib/paraglide/** linguist-generated=true

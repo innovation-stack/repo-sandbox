@@ -1,0 +1,31 @@
+{
+    "name": "@repo-sandbox/azure-live-check",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "live-check": "with-postgres bun --no-env-file src/main.ts",
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@effect/platform-bun": "catalog:",
+        "@repo-sandbox/db": "workspace:*",
+        "@repo-sandbox/domain": "workspace:*",
+        "@repo-sandbox/provisioner": "workspace:*",
+        "@repo-sandbox/retry": "workspace:*",
+        "@repo-sandbox/vault": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@repo-sandbox/test-services": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

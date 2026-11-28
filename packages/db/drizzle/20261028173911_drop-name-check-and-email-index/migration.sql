@@ -1,0 +1,4 @@
+ALTER TABLE "projects" DROP CONSTRAINT "projects_name_trimmed_length";--> statement-breakpoint
+DROP INDEX "users_organization_id_lower_email_key";--> statement-breakpoint
+ALTER TABLE "users" ADD CONSTRAINT "users_display_name_valid" CHECK ("display_name" = btrim("display_name") and "display_name" = normalize("display_name", NFC) and char_length("display_name") between 1 and 80 and "display_name" !~ '[\x01-\x1f\x7f-\x9f]');--> statement-breakpoint
+ALTER TABLE "users" ADD CONSTRAINT "users_email_valid" CHECK ("email" is null or ("email" = lower(btrim("email")) and char_length("email") <= 254 and "email" ~ '^[^@[:space:]]+@[^@[:space:]]+$'));

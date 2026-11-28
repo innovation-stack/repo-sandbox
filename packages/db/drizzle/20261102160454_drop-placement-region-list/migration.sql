@@ -1,0 +1,1 @@
+ALTER TABLE "organizations" DROP CONSTRAINT "organizations_placement_region_known";

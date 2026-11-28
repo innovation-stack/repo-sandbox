@@ -1,0 +1,38 @@
+{
+    "operation": "exec",
+    "case": "output-over-1MiB",
+    "note": "the service keeps 1 MiB, kills the process and says so on stderr",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/executeShellCommand",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "command": "head -c 1100000 /dev/zero | tr '\\0' a"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 1048714,
+        "body": {
+            "exitCode": 137,
+            "stdout": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...(1048576 chars)",
+            "stderr": "\n[adc] output exceeded 1048576 bytes and was truncated; process terminated\n",
+            "executionTimeMs": "<NUMBER>"
+        }
+    },
+    "shape": {
+        "executionTimeMs": "number",
+        "exitCode": "number",
+        "stderr": "string",
+        "stdout": "string"
+    }
+}

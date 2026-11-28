@@ -1,0 +1,1331 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "RepoSandbox broker contract",
+        "version": "0.1.0",
+        "description": "What RepoSandbox asks of the broker, the service that holds project secrets and speaks to the code host: check a connection, list repositories, list one folder of a repository, save or remove a project's key, start a run on a project, and list and read the documents of a run's finished stages. Every call names its organization."
+    },
+    "paths": {
+        "/broker/organizations/{organization}/connection": {
+            "get": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.checkConnection",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project whose key the call uses; it must belong to the organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/CheckedConnection | repo-sandbox/http-api/groups/broker/SecretStoreNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_CheckedConnectionEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody | repo-sandbox/http-api/groups/broker/KeyNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_KeyNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreUnavailableBody | repo-sandbox/http-api/groups/broker/CodeHostUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_CodeHostUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the account the project's saved key reaches. Answers 200 with the code `SECRET_STORE_NOT_READY` while the organization's secret store is not prepared, 404 when the project is not the organization's or has no key, and 503 when the secret store or the code host cannot be reached or the code host refuses the key.",
+                "summary": "Check the code host connection of a project's key"
+            }
+        },
+        "/broker/organizations/{organization}/repositories": {
+            "get": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.listRepositories",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project whose key the call uses; it must belong to the organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/RepositoryList | repo-sandbox/http-api/groups/broker/SecretStoreNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RepositoryListEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody | repo-sandbox/http-api/groups/broker/KeyNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_KeyNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreUnavailableBody | repo-sandbox/http-api/groups/broker/CodeHostUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_CodeHostUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers every repository the key can see, each with its default branch, in one answer. Answers and fails like `checkConnection` does, except that a 503 for an installation that was uninstalled or suspended carries the reason `gone`, not `refused`.",
+                "summary": "List the repositories a project's key can see"
+            }
+        },
+        "/broker/organizations/{organization}/folder": {
+            "get": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.listFolder",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project whose key the call uses; it must belong to the organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "repository",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "The repository's full name, `owner/name`, as `listRepositories` gives it."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "folder",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "description": "The folder's path from the repository's root, with `/` between names; the root when absent."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    },
+                    {
+                        "name": "branch",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "description": "The branch to list at; the repository's default branch when absent."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/FolderList | repo-sandbox/http-api/groups/broker/SecretStoreNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_FolderListEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody | repo-sandbox/http-api/groups/broker/KeyNotFoundBody | repo-sandbox/http-api/groups/broker/FolderNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_KeyNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_FolderNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreUnavailableBody | repo-sandbox/http-api/groups/broker/CodeHostUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_CodeHostUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the files and folders git tracks directly inside one folder of a repository at a branch, never the levels below it. Answers 200 with the code `SECRET_STORE_NOT_READY` while the organization's secret store is not prepared, 404 when the project is not the organization's or has no key or when the folder, branch or repository is not there for the key, and 503 when the secret store or the code host cannot be reached, the code host refuses the key, or the code host cut the folder short, which is never answered as an empty folder. A 503 for a folder cut short carries the reason `truncated`. A repository that tracks nothing answers 200 with no entries.",
+                "summary": "List one folder of a repository at a branch"
+            }
+        },
+        "/broker/organizations/{organization}/projects/{project}/key": {
+            "put": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.saveKey",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project whose key the call uses; it must belong to the organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Keeps the key, replacing any earlier one, and answers 204 with nothing: no answer carries a key. Answers 200 with the code `SECRET_STORE_NOT_READY` while the organization's secret store is not prepared, 404 when the project is not the organization's, and 503 when the secret store cannot be reached.",
+                "summary": "Save the code host key of a project",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "key": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "description": "The code host key to keep for the project."
+                                    }
+                                },
+                                "required": [
+                                    "key"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.removeKey",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project whose key the call uses; it must belong to the organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SecretStoreUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Removes the key and answers 204, also when the project had none. Answers 200 with the code `SECRET_STORE_NOT_READY` while the organization's secret store is not prepared, 404 when the project is not the organization's, and 503 when the secret store cannot be reached.",
+                "summary": "Remove the code host key of a project"
+            }
+        },
+        "/broker/organizations/{organization}/projects/{project}/runs": {
+            "post": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.requestRun",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project the run is for; it must belong to the organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/RequestedRun",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RequestedRunEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "repo-sandbox/http-api/groups/broker/ActionUnknownBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ActionUnknownBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectDeletingBody | repo-sandbox/http-api/groups/broker/NoRepositoryChosenBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectDeletingBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_NoRepositoryChosenBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Records the request with the repositories the project has chosen at that moment, which the run keeps whatever the project chooses later, and answers 200 with the run in `requested`. A request that repeats a request key already sent for the project answers the run that key made, in the state it has reached and with the repositories it has, and makes no other, also when both are sent at once and also when the project has no repository chosen by then. Fails with 400 and the code `ACTION_UNKNOWN` when the action is not one the broker has, before anything is made, with 404 and the code `PROJECT_NOT_FOUND` when the project is not the organization's, and with 409 and the code `PROJECT_DELETING` when its deletion has started or failed, or `NO_REPOSITORY_CHOSEN` when the project has none chosen and the request would make a new run; no run is made for any.",
+                "summary": "Start a run on a project",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "action": {
+                                        "type": "string",
+                                        "description": "The name of the action the run performs, such as `hello`; a name that is not one of the broker's actions is refused with `ACTION_UNKNOWN`."
+                                    },
+                                    "requestKey": {
+                                        "type": "string",
+                                        "description": "The key the caller made up for this request, 1 to 128 visible ASCII characters; sending it again for the same project finds the same run."
+                                    }
+                                },
+                                "required": [
+                                    "action",
+                                    "requestKey"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/broker/organizations/{organization}/projects/{project}/runs/{run}/documents": {
+            "get": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.listDocuments",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project the run is for; it must belong to the organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the run, as `requestRun` answered it."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "stage",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "anyOf": [
+                                        {
+                                            "type": "string",
+                                            "enum": [
+                                                "greet"
+                                            ]
+                                        }
+                                    ],
+                                    "description": "Only this stage's documents."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/RunDocuments",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RunDocumentsEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody | repo-sandbox/http-api/groups/broker/RunNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RunNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SandboxUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SandboxUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the run's state, its failure reason when it failed, the stage it is in, the stages it has finished and the documents those stages produced, read from the run's sandbox when asked. A stage that has not finished has no documents listed, so a run whose stage has not finished answers its state and stage with none. Fails with 404 and the code `PROJECT_NOT_FOUND` when the project is not the organization's or `RUN_NOT_FOUND` when the run is not the project's, and with 503 and the code `SANDBOX_UNAVAILABLE` when the run's sandbox cannot answer.",
+                "summary": "Read where a run stands and list the documents of its finished stages"
+            }
+        },
+        "/broker/organizations/{organization}/projects/{project}/runs/{run}/documents/{stage}/{name}": {
+            "get": {
+                "tags": [
+                    "Broker"
+                ],
+                "operationId": "broker.readDocument",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the organization the call is for."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the project the run is for; it must belong to the organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "run",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                            "format": "uuid",
+                            "description": "The identifier of the run, as `requestRun` answered it."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "stage",
+                        "in": "path",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "enum": [
+                                        "greet"
+                                    ]
+                                }
+                            ],
+                            "description": "The stage that produced the document."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "name",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The document's name, as `listDocuments` gives it."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/broker/RunDocument",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RunDocumentEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/groups/broker/ProjectNotFoundBody | repo-sandbox/http-api/groups/broker/RunNotFoundBody | repo-sandbox/http-api/groups/broker/DocumentNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_RunNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_DocumentNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/broker/SandboxUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_SandboxUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the document whole, read from the run's sandbox when asked. Fails with 404 and the code `DOCUMENT_NOT_FOUND` while the stage has not finished or when it made no document of that name, with `PROJECT_NOT_FOUND` or `RUN_NOT_FOUND` as `listDocuments` does, and with 503 and the code `SANDBOX_UNAVAILABLE` when the run's sandbox cannot answer.",
+                "summary": "Read one document of a finished stage"
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "repo-sandbox_http-api_groups_broker_SandboxUnavailableBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "SANDBOX_UNAVAILABLE"
+                        ],
+                        "description": "Always `SANDBOX_UNAVAILABLE`: the run's sandbox could not be reached, refused the call or is gone."
+                    },
+                    "reason": {
+                        "type": "string",
+                        "enum": [
+                            "busy",
+                            "refused",
+                            "gone"
+                        ],
+                        "description": "`gone` when the run's sandbox no longer exists, which asking again does not change; `refused` when the sandbox service did not accept the call, which only a person fixes; `busy` when it could not be reached or throttled the call, which trying again later may fix."
+                    }
+                },
+                "required": [
+                    "code",
+                    "reason"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call the run's sandbox could not answer, with its code and reason."
+            },
+            "repo-sandbox_http-api_groups_broker_DocumentNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "DOCUMENT_NOT_FOUND"
+                        ],
+                        "description": "Always `DOCUMENT_NOT_FOUND`: the stage has not finished, or it produced no document of that name."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call for a document the stage has not produced."
+            },
+            "repo-sandbox_http-api_groups_broker_RunNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "RUN_NOT_FOUND"
+                        ],
+                        "description": "Always `RUN_NOT_FOUND`: the project has no run with this identifier. Another project's run is answered the same."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a call that names a run the project does not have."
+            },
+            "repo-sandbox_http-api_groups_broker_ProjectNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_NOT_FOUND"
+                        ],
+                        "description": "Always `PROJECT_NOT_FOUND`: the organization has no project with this identifier. Another organization's project is answered the same."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a call that names a project the organization does not have."
+            },
+            "repo-sandbox_http-api_groups_broker_RunDocumentEncoded": {
+                "type": "object",
+                "properties": {
+                    "stage": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "greet"
+                                ]
+                            }
+                        ],
+                        "description": "The stage that produced the document."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The document's name."
+                    },
+                    "content": {
+                        "type": "string",
+                        "description": "What the document holds, as text."
+                    }
+                },
+                "required": [
+                    "stage",
+                    "name",
+                    "content"
+                ],
+                "additionalProperties": false,
+                "description": "A document of a finished stage, with what it holds."
+            },
+            "repo-sandbox_http-api_groups_broker_RunDocumentsEncoded": {
+                "type": "object",
+                "properties": {
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "requested",
+                            "provisioning",
+                            "ready",
+                            "running",
+                            "stage done",
+                            "completed",
+                            "failed",
+                            "lost",
+                            "stopped"
+                        ],
+                        "description": "Where the run stands."
+                    },
+                    "failureReason": {
+                        "type": "string",
+                        "enum": [
+                            "store unreachable",
+                            "organization preparation failed",
+                            "image missing",
+                            "registry authentication",
+                            "workspace failed",
+                            "clone failed",
+                            "readback mismatch",
+                            "stage failed",
+                            "restart cap",
+                            "sandbox create failed",
+                            "sandbox lost",
+                            "program died",
+                            "stopped"
+                        ],
+                        "description": "Why the run failed, one of a closed set; present when, and only when, the run has failed."
+                    },
+                    "stage": {
+                        "anyOf": [
+                            {
+                                "anyOf": [
+                                    {
+                                        "type": "string",
+                                        "enum": [
+                                            "greet"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The stage the run is in, or the stage it failed in; none before its program starts and none once every stage is finished."
+                    },
+                    "stagesDone": {
+                        "type": "array",
+                        "items": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "enum": [
+                                        "greet"
+                                    ]
+                                }
+                            ]
+                        },
+                        "description": "The stages the run has finished, in the order they finished."
+                    },
+                    "documents": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ListedDocumentEncoded"
+                        },
+                        "description": "The documents of the finished stages asked for; empty while no stage has finished."
+                    }
+                },
+                "required": [
+                    "state",
+                    "stage",
+                    "stagesDone",
+                    "documents"
+                ],
+                "additionalProperties": false,
+                "description": "Where a run stands and the documents its finished stages produced."
+            },
+            "repo-sandbox_http-api_groups_broker_ListedDocumentEncoded": {
+                "type": "object",
+                "properties": {
+                    "stage": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "greet"
+                                ]
+                            }
+                        ],
+                        "description": "The stage that produced the document."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The document's name, unique within its stage."
+                    }
+                },
+                "required": [
+                    "stage",
+                    "name"
+                ],
+                "additionalProperties": false,
+                "description": "A document of a finished stage, by stage and name."
+            },
+            "repo-sandbox_http-api_groups_broker_NoRepositoryChosenBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "NO_REPOSITORY_CHOSEN"
+                        ],
+                        "description": "Always `NO_REPOSITORY_CHOSEN`: the project has no repository chosen to analyse, so a request to run on it makes no run."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a request to run on a project that has no repository chosen."
+            },
+            "repo-sandbox_http-api_groups_broker_ProjectDeletingBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_DELETING"
+                        ],
+                        "description": "Always `PROJECT_DELETING`: the project's deletion has started or failed, so it takes no new run."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a call for a project whose deletion has started or failed."
+            },
+            "repo-sandbox_http-api_groups_broker_ActionUnknownBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ACTION_UNKNOWN"
+                        ],
+                        "description": "Always `ACTION_UNKNOWN`: the name is not one of the actions a run can perform, so no run and no sandbox is made."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a request to run an action the broker does not have."
+            },
+            "repo-sandbox_http-api_groups_broker_RequestedRunEncoded": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                        "format": "uuid",
+                        "description": "The identifier of the run."
+                    },
+                    "state": {
+                        "type": "string",
+                        "enum": [
+                            "requested",
+                            "provisioning",
+                            "ready",
+                            "running",
+                            "stage done",
+                            "completed",
+                            "failed",
+                            "lost",
+                            "stopped"
+                        ],
+                        "description": "Where the run stands: `requested` for a run just made, or the state a run made by an earlier request with the same key has reached."
+                    }
+                },
+                "required": [
+                    "id",
+                    "state"
+                ],
+                "additionalProperties": false,
+                "description": "The run a request key names on a project, with its state."
+            },
+            "repo-sandbox_http-api_groups_broker_SecretStoreUnavailableBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "SECRET_STORE_UNAVAILABLE"
+                        ],
+                        "description": "Always `SECRET_STORE_UNAVAILABLE`: the secret store could not be reached or refused the call."
+                    },
+                    "reason": {
+                        "type": "string",
+                        "enum": [
+                            "unauthorized",
+                            "forbidden",
+                            "misconfigured",
+                            "quota exceeded",
+                            "unreachable",
+                            "configuration missing",
+                            "configuration unreadable",
+                            "timeout",
+                            "unknown"
+                        ],
+                        "description": "Why, as one closed word: `unauthorized`, `forbidden` and `misconfigured` are refusals only a person can fix, so asking again changes nothing; `unreachable` and `quota exceeded` pass by themselves, so asking again later may work. Absent when the broker did not tell, which is treated as passing."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call the secret store could not answer, with its code."
+            },
+            "repo-sandbox_http-api_groups_broker_SecretStoreNotReadyBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "SECRET_STORE_NOT_READY"
+                        ],
+                        "description": "Always `SECRET_STORE_NOT_READY`: nothing was prepared for the organization yet, so ask again later."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The state of an organization whose secret store is not prepared yet, with its code."
+            },
+            "repo-sandbox_http-api_groups_broker_CodeHostUnavailableBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_UNAVAILABLE"
+                        ],
+                        "description": "Always `CODE_HOST_UNAVAILABLE`: the code host could not be reached, throttled the call or refused the stored key."
+                    },
+                    "reason": {
+                        "type": "string",
+                        "enum": [
+                            "refused",
+                            "busy",
+                            "gone",
+                            "truncated"
+                        ],
+                        "description": "`refused` when the code host did not accept the key or the app's ids, which only a person fixes; `gone` when the installation was uninstalled or suspended, which only a person fixes on the code host, and which only `listRepositories` tells apart from a refusal; `truncated` when the code host listed a folder only in part, which only `listFolder` tells and never answers as a shorter list; `busy` when it could not be reached or throttled the call, which trying again later may fix."
+                    }
+                },
+                "required": [
+                    "code",
+                    "reason"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call the code host could not answer, with its code and reason."
+            },
+            "repo-sandbox_http-api_groups_broker_FolderNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "FOLDER_NOT_FOUND"
+                        ],
+                        "description": "Always `FOLDER_NOT_FOUND`: the code host has no such folder at the branch, no such branch or no such repository for the stored key."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call for a folder the code host does not have."
+            },
+            "repo-sandbox_http-api_groups_broker_KeyNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "KEY_NOT_FOUND"
+                        ],
+                        "description": "Always `KEY_NOT_FOUND`: no key is saved for the project, or it was removed."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call that needs a key the project does not have."
+            },
+            "repo-sandbox_http-api_groups_broker_FolderListEncoded": {
+                "type": "object",
+                "properties": {
+                    "entries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ListedEntryEncoded"
+                        },
+                        "description": "The files and folders directly inside the folder; empty when the folder holds none."
+                    }
+                },
+                "required": [
+                    "entries"
+                ],
+                "additionalProperties": false,
+                "description": "One level of a repository's tree."
+            },
+            "repo-sandbox_http-api_groups_broker_ListedEntryEncoded": {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "The entry's path from the repository's root, with `/` between names."
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "file",
+                            "folder"
+                        ],
+                        "description": "Whether the entry is a file or a folder."
+                    }
+                },
+                "required": [
+                    "path",
+                    "type"
+                ],
+                "additionalProperties": false,
+                "description": "A file or folder git tracks, directly inside the listed folder."
+            },
+            "repo-sandbox_http-api_groups_broker_RepositoryListEncoded": {
+                "type": "object",
+                "properties": {
+                    "repositories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_broker_ListedRepositoryEncoded"
+                        },
+                        "description": "Every repository the connection can see; empty when it sees none."
+                    }
+                },
+                "required": [
+                    "repositories"
+                ],
+                "additionalProperties": false,
+                "description": "The repositories a connection can see."
+            },
+            "repo-sandbox_http-api_groups_broker_ListedRepositoryEncoded": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "description": "The repository's identifier as the code host gives it."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The repository's full name, `owner/name`."
+                    },
+                    "defaultBranch": {
+                        "type": "string",
+                        "description": "The name of the repository's default branch."
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "defaultBranch"
+                ],
+                "additionalProperties": false,
+                "description": "A repository of the code host."
+            },
+            "repo-sandbox_http-api_groups_broker_CheckedConnectionEncoded": {
+                "type": "object",
+                "properties": {
+                    "account": {
+                        "type": "string",
+                        "description": "The name of the code host account the stored key reaches."
+                    }
+                },
+                "required": [
+                    "account"
+                ],
+                "additionalProperties": false,
+                "description": "A connection that works, with the account it reaches."
+            }
+        },
+        "securitySchemes": {}
+    },
+    "security": [],
+    "tags": [
+        {
+            "name": "Broker",
+            "description": "What the product asks of the broker, per organization."
+        }
+    ]
+}

@@ -1,0 +1,2803 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "RepoSandbox API",
+        "version": "0.1.0",
+        "description": "RepoSandbox runs code on a customer's repositories inside isolated sandboxes. This API answers its health check, lists, creates and shows organizations, manages an organization's projects and reads its audit log."
+    },
+    "paths": {
+        "/api/health": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "operationId": "health",
+                "parameters": [],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/system/Health",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_system_HealthEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers while the api can serve requests, and is never traced.",
+                "summary": "Check the api is up"
+            }
+        },
+        "/api/organizations": {
+            "get": {
+                "tags": [
+                    "Organizations"
+                ],
+                "operationId": "organization.list",
+                "parameters": [],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/organization/ListedOrganizations",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_ListedOrganizationsEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers every organization with its name, address name, status and failure reason, A to Z ignoring letter case, to any caller: no sign-in is asked until sign-in exists. Answers none when no organization exists, and fails with 503 while the store cannot be reached.",
+                "summary": "List the organizations"
+            },
+            "post": {
+                "tags": [
+                    "Organizations"
+                ],
+                "operationId": "organization.create",
+                "parameters": [],
+                "security": [],
+                "responses": {
+                    "201": {
+                        "description": "repo-sandbox/http-api/groups/organization/ListedOrganization",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_ListedOrganizationEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/organization/OrganizationNameTakenBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationNameTakenBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/organization/OrganizationNameNeedsLettersOrDigitsBody | repo-sandbox/http-api/groups/organization/OrganizationAddressReservedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationNameNeedsLettersOrDigitsBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationAddressReservedBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Creates an organization preparing, with an address name made from its name, and answers its name, address name and status; a new organization has no failure reason. Fails with 409 when another organization has the name, whatever its case, with 422 when the name has no letter or digit of the Latin alphabet or makes an address name the product keeps, and with 503 while the store cannot be reached.",
+                "summary": "Create an organization from a name",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "What people will call the organization: 1 to 20 letters, digits and spaces, unique ignoring case."
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/organizations/{organization}": {
+            "get": {
+                "tags": [
+                    "Organizations"
+                ],
+                "operationId": "organization.get",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/organization/ListedOrganization",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_ListedOrganizationEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the organization's name, address name and status, and the reason when its status is `failed` or `deletion failed`. Fails with 404 when no organization has the address name, whatever the address holds, and with 503 while the store cannot be reached.",
+                "summary": "Get one organization"
+            },
+            "delete": {
+                "tags": [
+                    "Organizations"
+                ],
+                "operationId": "organization.delete",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/organization/OrganizationHasProjectsBody | repo-sandbox/http-api/groups/organization/OrganizationPreparingBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationHasProjectsBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationPreparingBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Starts the deletion of a ready or failed organization and answers 204: it shows `deleting`, and its name and address name stay reserved until its resources are removed, after which it leaves the list and they can be used again; a `deletion started` entry is saved in its audit log. Deleting an organization whose deletion failed, which shows `deletion failed`, starts it again, and deleting one that is already `deleting` changes nothing. It never deletes a project or asks one to do anything. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` when no organization has the address name, whatever the address holds, with 409 and the code `ORGANIZATION_HAS_PROJECTS` when it still has a project of any status, with 409 and the code `ORGANIZATION_PREPARING` while it is preparing, and with 503 while the store cannot be reached; nothing changes when it fails. A project made at the same moment either makes the deletion refused with `ORGANIZATION_HAS_PROJECTS` or is made once the deletion has started.",
+                "summary": "Delete an organization that has no project"
+            }
+        },
+        "/api/organization-name-free": {
+            "get": {
+                "tags": [
+                    "Organizations"
+                ],
+                "operationId": "organization.nameFree",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "description": "The name to ask about, following the name rules."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/organization/OrganizationNameFree",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_OrganizationNameFreeEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers whether no organization has the name, whatever its letter case. Creating an organization still refuses a name taken after this answer. Fails with 503 while the store cannot be reached.",
+                "summary": "Ask whether a name is free for an organization"
+            }
+        },
+        "/api/organizations/{organization}/projects": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.listOfOrganization",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedProjectList",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedProjectListEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the organization's name and its projects with their names, address names and statuses and no identifier, alphabetical by name ignoring case. Fails with 404 when no organization has the address name and with 503 while the store cannot be reached.",
+                "summary": "List the projects of the organization an address names"
+            },
+            "post": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.createInOrganization",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "201": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedProject",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedProjectEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/ProjectNameTakenBody | repo-sandbox/http-api/groups/project/CreateProjectOrganizationPreparingBody | repo-sandbox/http-api/groups/project/CreateProjectOrganizationDeletingBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNameTakenBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CreateProjectOrganizationPreparingBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CreateProjectOrganizationDeletingBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/project/ProjectNameNeedsLettersOrDigitsBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNameNeedsLettersOrDigitsBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Creates a project in the organization and answers its name, address name and status, with no identifier. Fails with 404 when no organization has the address name, with 409 and the code `PROJECT_NAME_TAKEN` when a project of the organization already has the name, whatever its case `CREATE_PROJECT_ORGANIZATION_PREPARING` while the organization is preparing, or `CREATE_PROJECT_ORGANIZATION_DELETING` while it is being deleted or its deletion failed, and no project is created, with 422 when the name has no letter or digit of the Latin alphabet, and with 503 while the store cannot be reached.",
+                "summary": "Create a project from a name in the organization an address names",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "description": "What people will call the project: 1 to 20 letters, digits and spaces, unique ignoring case."
+                                    }
+                                },
+                                "required": [
+                                    "name"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.getOfOrganization",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedProject",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedProjectEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the project's name, address name and status and no identifier. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` when no organization has the address name, with 404 and the code `PROJECT_NOT_FOUND` when the organization has no project with the address name, whatever the address holds, and with 503 while the store cannot be reached.",
+                "summary": "Get one project of the organization an address names"
+            },
+            "delete": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.deleteOfOrganization",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Starts the deletion of the project and answers 204 at once: the project's status becomes `deleting` and its connection, exclusions and key are removed after the answer, retried with growing waits for about ten minutes, after which the project is gone and its name can be used for a new project, or its status becomes `deletion failed`. A project already deleting is answered 204 and removed once. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` when no organization has the address name, with 404 and the code `PROJECT_NOT_FOUND` when the organization has no project with the address name, whatever the address holds, and with 503 while the store cannot be reached.",
+                "summary": "Delete one project of the organization an address names"
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/deletion": {
+            "post": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.retryDeletion",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/DeletionNotFailedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_DeletionNotFailedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Starts the removal again as a new attempt and answers 204 at once, the project's status becoming `deleting`. A project already deleting is answered 204 and removed once. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, with 409 and the code `DELETION_NOT_FAILED` when the project's deletion has not failed, and with 503 while the store cannot be reached.",
+                "summary": "Retry the deletion of a project whose deletion failed"
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/code-host": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.getCodeHost",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedCodeHost",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedCodeHostEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the App id and the installation id kept for the project, each null until kept, and whether the connection is made. The private key is never answered. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, and with 503 while the store cannot be reached.",
+                "summary": "Get the code host connection of one project"
+            },
+            "put": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.connectCodeHost",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostAlreadyConnectedBody | repo-sandbox/http-api/groups/project/ProjectDeletingBody | repo-sandbox/http-api/groups/project/OrganizationNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostAlreadyConnectedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectDeletingBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_OrganizationNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostRefusedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostRefusedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostBusyBody | repo-sandbox/http-api/groups/project/CodeHostKeyNotRemovedBody | repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostBusyBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostKeyNotRemovedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Keeps the two ids, keeps the private key in the organization's secret store and asks the code host to accept them, then answers 204: the connection is made and the key is never answered back. When the code host does not accept them, or anything after the key was kept fails, the key is removed again and nothing is connected; the ids stay. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, with 409 and the code `CODE_HOST_ALREADY_CONNECTED` when the connection is made, `PROJECT_DELETING` when the project's deletion has started or failed, or `ORGANIZATION_NOT_READY` while the organization is still being prepared, with 422 and the code `CODE_HOST_REFUSED` when the code host does not accept the credentials, and with 503 and the code `CODE_HOST_BUSY` when the code host or the secret store cannot answer, `CODE_HOST_KEY_NOT_REMOVED` when the key may still be kept, or `STORAGE_UNAVAILABLE` while the store cannot be reached.",
+                "summary": "Connect a project to its code host",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "appId": {
+                                        "type": "string",
+                                        "description": "The id of the GitHub App the person registered: digits only."
+                                    },
+                                    "installationId": {
+                                        "type": "string",
+                                        "description": "The id of the installation of the GitHub App on the chosen repositories: digits only."
+                                    },
+                                    "privateKey": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "description": "The private key of the GitHub App, the whole .pem text."
+                                    }
+                                },
+                                "required": [
+                                    "appId",
+                                    "installationId",
+                                    "privateKey"
+                                ],
+                                "additionalProperties": false
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.disconnectCodeHost",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/ProjectDeletingBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectDeletingBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostKeyNotRemovedBody | repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostKeyNotRemovedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Removes the private key from the organization's secret store and then ends the connection, so the project reads as not connected; the two ids stay, the repositories the project analyses go with the connection together with what was excluded in them, and nothing is changed on the code host. Answers 204, also for a connection already ended, so two calls at once end in one and only the call that ended it is recorded. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, whatever organization the project belongs to, with 409 and the code `PROJECT_DELETING` when the project's deletion has started or failed, with 503 and the code `CODE_HOST_KEY_NOT_REMOVED` when the key could not be removed, and then the connection is as it was and a retry finishes the disconnection, and with 503 and the code `STORAGE_UNAVAILABLE` while the store cannot be reached.",
+                "summary": "Disconnect a project from its code host"
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/repositories": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.listRepositories",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedRepositoryList",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedRepositoryListEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostNotConnectedBody | repo-sandbox/http-api/groups/project/OrganizationNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostNotConnectedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_OrganizationNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostRefusedBody | repo-sandbox/http-api/groups/project/CodeHostGoneBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostRefusedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostGoneBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostBusyBody | repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostBusyBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Reads the repositories the project's installation reaches from the code host each time, never from a copy, and answers every one of them with its default branch, alphabetical by full name ignoring case, none cut off. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, with 409 and the code `CODE_HOST_NOT_CONNECTED` when the project has no connection, and nothing is read from the code host, or `ORGANIZATION_NOT_READY` while the organization is still being prepared, with 422 and the code `CODE_HOST_REFUSED` when the code host does not accept the project's credentials or `CODE_HOST_GONE` when the App was uninstalled or suspended on the code host, and with 503 and the code `CODE_HOST_BUSY` when the code host or the secret store cannot answer, or `STORAGE_UNAVAILABLE` while the store cannot be reached. A failed read, also of a later page, is never answered as a shorter or empty list.",
+                "summary": "List the repositories a project's installation reaches"
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/chosen-repositories": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.listChosenRepositories",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedChosenRepositoryList",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedChosenRepositoryListEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the repositories the project has chosen to analyse, each by its full name and nothing else, alphabetical by full name ignoring case. Nothing is asked of the code host. It answers what the project keeps, which is none after a disconnection, except for a set that existed before this change shipped. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, another organization's project included, and with 503 and the code `STORAGE_UNAVAILABLE` while the store cannot be reached.",
+                "summary": "List the repositories a project analyses"
+            },
+            "put": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.saveChosenRepositories",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostNotConnectedBody | repo-sandbox/http-api/groups/project/OrganizationNotReadyBody | repo-sandbox/http-api/groups/project/ProjectDeletingBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostNotConnectedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_OrganizationNotReadyBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectDeletingBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostRefusedBody | repo-sandbox/http-api/groups/project/CodeHostGoneBody | repo-sandbox/http-api/groups/project/RepositoryNotReachedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostRefusedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostGoneBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_RepositoryNotReachedBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostBusyBody | repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostBusyBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Keeps exactly the given repositories as the set the project analyses, saved as a whole, and answers 204, also when the set is the one already kept, which changes nothing and records nothing. Each must be a repository the project's installation reaches, read from the code host now; a repository left out of the set is removed with what was excluded in it, and one added starts with no exclusion, even one kept for it earlier, so choosing a repository again always starts with none. The save is recorded as `repositories saved` with no name, only when the set changed. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, with 409 and the code `CODE_HOST_NOT_CONNECTED` when the project has no connection, `ORGANIZATION_NOT_READY` while the organization is still being prepared, or `PROJECT_DELETING` when the project's deletion has started or failed, with 422 and the code `REPOSITORY_NOT_REACHED` when a name is not reached by the installation, and then the project's set is unchanged, `CODE_HOST_REFUSED` when the code host does not accept the project's credentials or `CODE_HOST_GONE` when the App was uninstalled or suspended, and with 503 and the code `CODE_HOST_BUSY` when the code host or the secret store cannot answer, or `STORAGE_UNAVAILABLE` while the store cannot be reached.",
+                "summary": "Save the repositories a project analyses",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_SaveChosenRepositoriesPayloadEncoded"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/folder": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.listFolder",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "repository",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "The repository's full name, `owner/name`, as `listRepositories` gives it."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "folder",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "description": "The folder's path from the repository's root, with `/` between names; the first level when absent."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedFolder",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedFolderEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostNotConnectedBody | repo-sandbox/http-api/groups/project/OrganizationNotReadyBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostNotConnectedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_OrganizationNotReadyBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostRefusedBody | repo-sandbox/http-api/groups/project/CodeHostGoneBody | repo-sandbox/http-api/groups/project/FolderGoneBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostRefusedBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostGoneBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_FolderGoneBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/CodeHostBusyBody | repo-sandbox/http-api/groups/project/FolderCutShortBody | repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_CodeHostBusyBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_FolderCutShortBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Reads the files and folders git tracks directly inside one folder of a repository on its default branch from the code host each time, never from a copy and never the levels below, and answers them folders before files, each alphabetical by name ignoring case, none cut off. A repository that tracks nothing answers no entries. Opening files changes nothing on the project. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, another organization's project included, with 409 and the code `CODE_HOST_NOT_CONNECTED` when the project has no connection, and nothing is read from the code host, or `ORGANIZATION_NOT_READY` while the organization is still being prepared, with 422 and the code `CODE_HOST_REFUSED` when the code host does not accept the project's credentials or `CODE_HOST_GONE` when the App was uninstalled or suspended or no longer reaches the repository, `FOLDER_GONE` when the repository is reached but the folder is no longer on its default branch, and with 503 and the code `CODE_HOST_BUSY` when the code host or the secret store cannot answer, `FOLDER_CUT_SHORT` when the code host listed the folder only in part, or `STORAGE_UNAVAILABLE` while the store cannot be reached. A failed read is never answered as a shorter or empty list.",
+                "summary": "List one folder of a repository of a project's installation"
+            }
+        },
+        "/api/organizations/{organization}/projects/{project}/exclusions": {
+            "get": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.listExclusions",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "repository",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "minLength": 1,
+                            "description": "The repository's full name, `owner/name`, as `listRepositories` gives it."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/project/NamedExclusions",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedExclusionsEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers the paths excluded in the repository, from its root and in no order, none of them inside another that is listed. Nothing is asked of the code host, so a repository the installation no longer reaches keeps its exclusions. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, another organization's project included, with 409 and the code `PROJECT_DELETING` when the project's deletion has started or failed, and with 503 while the store cannot be reached.",
+                "summary": "List the files and folders a project has excluded in one repository"
+            },
+            "put": {
+                "tags": [
+                    "Projects"
+                ],
+                "operationId": "project.changeExclusion",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The project's address name within the organization; text that is not an address name, such as a name with capitals or spaces, names no project."
+                        },
+                        "required": true
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "204": {
+                        "description": "<No Content>"
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody | repo-sandbox/http-api/groups/project/ProjectNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "repo-sandbox/http-api/groups/project/ProjectDeletingBody | repo-sandbox/http-api/groups/project/RepositoryNotChosenBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ProjectDeletingBodyEncoded"
+                                        },
+                                        {
+                                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_RepositoryNotChosenBodyEncoded"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Sets one path of one repository as excluded or included and answers 204, also when nothing changes, so of two calls at once for a path the later one ends the state. Excluding a folder drops what was excluded inside it, and excluding a path inside an excluded folder keeps nothing, because the folder covers it. The change is recorded as `exclusions changed` with no path, only when something changed. Fails with 404 and the code `ORGANIZATION_NOT_FOUND` or `PROJECT_NOT_FOUND` when the address names none, another organization's project included, with 409 and the code `PROJECT_DELETING` when the project's deletion has started or failed or `REPOSITORY_NOT_CHOSEN` when the project has not chosen the repository and a path is to be excluded in it, and nothing is kept, and with 503 while the store cannot be reached.",
+                "summary": "Exclude a file or folder of a repository from analysis, or include it again",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_ChangeExclusionPayloadEncoded"
+                            }
+                        }
+                    },
+                    "required": true
+                }
+            }
+        },
+        "/api/organizations/{organization}/audit-log": {
+            "get": {
+                "tags": [
+                    "Audit log"
+                ],
+                "operationId": "auditLog.list",
+                "parameters": [
+                    {
+                        "name": "organization",
+                        "in": "path",
+                        "schema": {
+                            "type": "string",
+                            "description": "The organization's address name; text that is not an address name names no organization."
+                        },
+                        "required": true
+                    },
+                    {
+                        "name": "project",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                                    "format": "uuid",
+                                    "description": "Only the entries of the project with this identifier."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    },
+                    {
+                        "name": "before",
+                        "in": "query",
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                                    "format": "uuid",
+                                    "description": "Only the entries before the one with this identifier: a page's `earlier`."
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ]
+                        },
+                        "required": false
+                    }
+                ],
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "repo-sandbox/http-api/groups/audit-log/AuditLogPage",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_audit-log_AuditLogPageEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "repo-sandbox/http-api/middleware/OrganizationNotFoundBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "repo-sandbox/http-api/groups/organization/RateLimitedBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "repo-sandbox/http-api/groups/project/StorageUnavailableBody",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded"
+                                }
+                            }
+                        }
+                    }
+                },
+                "description": "Answers one page of the organization's audit log, latest first, narrowed to one project when `project` is given, which also reads a deleted project's log. Only the organization's own entries are ever answered. Fails with 404 when no organization has the address name and with 503 while the store cannot be reached.",
+                "summary": "Read the audit log of the organization an address names"
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "repo-sandbox_http-api_groups_organization_RateLimitedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "RATE_LIMITED"
+                        ],
+                        "description": "Always `RATE_LIMITED`: the caller made more calls of this kind than allowed. The `Retry-After` header says how many seconds to wait."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a call made over the limit for its kind, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_StorageUnavailableBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "STORAGE_UNAVAILABLE"
+                        ],
+                        "description": "Always `STORAGE_UNAVAILABLE`: the store could not be reached or refused the call."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call the store could not answer, with its code."
+            },
+            "repo-sandbox_http-api_middleware_OrganizationNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_NOT_FOUND"
+                        ],
+                        "description": "Always `ORGANIZATION_NOT_FOUND`: no organization has the address name the call names."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call that names an organization that does not exist."
+            },
+            "repo-sandbox_http-api_groups_audit-log_AuditLogPageEncoded": {
+                "type": "object",
+                "properties": {
+                    "entries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_audit-log_ListedAuditLogEntryEncoded"
+                        },
+                        "description": "The latest entries, latest first; empty when nothing has happened yet."
+                    },
+                    "earlier": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Pass it as `before` to read the entries before this page; null when this page reaches the first."
+                    }
+                },
+                "required": [
+                    "entries",
+                    "earlier"
+                ],
+                "additionalProperties": false,
+                "description": "One page of an audit log."
+            },
+            "repo-sandbox_http-api_groups_audit-log_ListedAuditLogEntryEncoded": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                        "format": "uuid",
+                        "description": "The entry's identifier, which orders entries by time."
+                    },
+                    "project": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The identifier of the project it happened to; null for what happened to the organization."
+                    },
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "organization created",
+                            "organization deleted",
+                            "project created",
+                            "preparation started",
+                            "preparation succeeded",
+                            "preparation failed",
+                            "code host connection started",
+                            "code host connected",
+                            "code host disconnected",
+                            "repositories saved",
+                            "exclusions changed",
+                            "deletion started",
+                            "deletion failed",
+                            "deletion finished",
+                            "run environment created",
+                            "run environment released"
+                        ],
+                        "description": "What happened, one of a closed set."
+                    },
+                    "attempt": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991,
+                        "description": "Which attempt it was, from 1."
+                    },
+                    "reason": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "enum": [
+                                    "unauthorized",
+                                    "forbidden",
+                                    "misconfigured",
+                                    "quota exceeded",
+                                    "unreachable",
+                                    "configuration missing",
+                                    "configuration unreadable",
+                                    "timeout",
+                                    "unknown"
+                                ]
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Why it failed, one of a closed set; null unless the kind is a failure."
+                    },
+                    "occurredAt": {
+                        "type": "string",
+                        "description": "When it happened, as an ISO 8601 time in UTC."
+                    }
+                },
+                "required": [
+                    "id",
+                    "project",
+                    "kind",
+                    "attempt",
+                    "reason",
+                    "occurredAt"
+                ],
+                "additionalProperties": false,
+                "description": "One thing that happened to an organization or a project."
+            },
+            "repo-sandbox_http-api_groups_project_RepositoryNotChosenBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "REPOSITORY_NOT_CHOSEN"
+                        ],
+                        "description": "Always `REPOSITORY_NOT_CHOSEN`: the project has not chosen the repository, so nothing is excluded in it."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of an exclusion in a repository the project has not chosen, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_ProjectDeletingBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_DELETING"
+                        ],
+                        "description": "Always `PROJECT_DELETING`: the project's deletion has started or failed, so it takes no change."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a change to a project whose deletion has started, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_ProjectNotFoundBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_NOT_FOUND"
+                        ],
+                        "description": "Always `PROJECT_NOT_FOUND`: the organization has no project with this address, because there is none, it is another organization's, or it is gone."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a call that names a project the organization does not have."
+            },
+            "repo-sandbox_http-api_groups_project_ChangeExclusionPayloadEncoded": {
+                "type": "object",
+                "properties": {
+                    "repository": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The repository's full name, `owner/name`, as `listRepositories` gives it."
+                    },
+                    "path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096,
+                        "pattern": "^[^\\u0000-\\u001f\\u007f]+$",
+                        "description": "The file's or folder's path from the repository's root, with `/` between names, none empty, `.` or `..`."
+                    },
+                    "excluded": {
+                        "type": "boolean",
+                        "description": "True to exclude the path from analysis, false to include it again."
+                    }
+                },
+                "required": [
+                    "repository",
+                    "path",
+                    "excluded"
+                ],
+                "additionalProperties": false,
+                "description": "Excludes one file or folder of a repository, or includes it again."
+            },
+            "repo-sandbox_http-api_groups_project_NamedExclusionsEncoded": {
+                "type": "object",
+                "properties": {
+                    "paths": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096,
+                            "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+                        },
+                        "description": "The files and folders excluded in the repository, from its root, in no order; none is inside another that is listed, and empty when none is excluded."
+                    }
+                },
+                "required": [
+                    "paths"
+                ],
+                "additionalProperties": false,
+                "description": "The files and folders a project has excluded from analysis in one repository."
+            },
+            "repo-sandbox_http-api_groups_project_FolderCutShortBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "FOLDER_CUT_SHORT"
+                        ],
+                        "description": "Always `FOLDER_CUT_SHORT`: the code host listed the folder only in part, so none of it is answered rather than a shorter list."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a read of a folder the code host cut short, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostBusyBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_BUSY"
+                        ],
+                        "description": "Always `CODE_HOST_BUSY`: the code host or the secret store could not be reached or was throttled; trying again later may work. No key is kept."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a connection nobody could answer, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_FolderGoneBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "FOLDER_GONE"
+                        ],
+                        "description": "Always `FOLDER_GONE`: the repository is still reached but the folder is not on its default branch any more."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a read of a folder the default branch no longer has, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostGoneBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_GONE"
+                        ],
+                        "description": "Always `CODE_HOST_GONE`: the App was uninstalled or suspended on the code host, which only a person fixes there."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a read of an installation the code host no longer reaches, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostRefusedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_REFUSED"
+                        ],
+                        "description": "Always `CODE_HOST_REFUSED`: the code host did not accept the ids or the key, or the app lacks read-only access to the code. No key is kept."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of credentials the code host did not accept, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_OrganizationNotReadyBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_NOT_READY"
+                        ],
+                        "description": "Always `ORGANIZATION_NOT_READY`: the organization is still being prepared, so ask again later."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The state of an organization that cannot keep a key yet, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostNotConnectedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_NOT_CONNECTED"
+                        ],
+                        "description": "Always `CODE_HOST_NOT_CONNECTED`: the project's code host connection is not made, so nothing was read from the code host."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a read for a project that has no connection, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_NamedFolderEncoded": {
+                "type": "object",
+                "properties": {
+                    "entries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedFolderEntryEncoded"
+                        },
+                        "description": "The files and folders directly inside the folder, none cut off, folders before files and each alphabetical by name ignoring case; empty when it holds none."
+                    }
+                },
+                "required": [
+                    "entries"
+                ],
+                "additionalProperties": false,
+                "description": "One level of a repository's tree on its default branch."
+            },
+            "repo-sandbox_http-api_groups_project_NamedFolderEntryEncoded": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The entry's own name, without the folders above it."
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "file",
+                            "folder"
+                        ],
+                        "description": "Whether the entry is a file or a folder."
+                    }
+                },
+                "required": [
+                    "name",
+                    "type"
+                ],
+                "additionalProperties": false,
+                "description": "A file or a folder git tracks, directly inside the folder read."
+            },
+            "repo-sandbox_http-api_groups_project_RepositoryNotReachedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "REPOSITORY_NOT_REACHED"
+                        ],
+                        "description": "Always `REPOSITORY_NOT_REACHED`: a name of the set is not a repository the project's installation reaches, and the set the project had is unchanged."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a set that holds a repository the installation does not reach, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_SaveChosenRepositoriesPayloadEncoded": {
+                "type": "object",
+                "properties": {
+                    "repositories": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "The full names, `owner/name`, of every repository the project is to analyse, in any order; a name given twice counts once, and none given leaves the project with none."
+                    }
+                },
+                "required": [
+                    "repositories"
+                ],
+                "additionalProperties": false,
+                "description": "The whole set of repositories a project analyses."
+            },
+            "repo-sandbox_http-api_groups_project_NamedChosenRepositoryListEncoded": {
+                "type": "object",
+                "properties": {
+                    "repositories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedChosenRepositoryEncoded"
+                        },
+                        "description": "The repositories the project analyses, alphabetical by full name ignoring case; empty when none is chosen."
+                    }
+                },
+                "required": [
+                    "repositories"
+                ],
+                "additionalProperties": false,
+                "description": "The repositories a project analyses."
+            },
+            "repo-sandbox_http-api_groups_project_NamedChosenRepositoryEncoded": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The repository's full name on the code host, `owner/name`."
+                    }
+                },
+                "required": [
+                    "name"
+                ],
+                "additionalProperties": false,
+                "description": "A repository a project analyses, by its full name."
+            },
+            "repo-sandbox_http-api_groups_project_NamedRepositoryListEncoded": {
+                "type": "object",
+                "properties": {
+                    "repositories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedRepositoryEncoded"
+                        },
+                        "description": "Every repository the installation reaches, none cut off, alphabetical by full name ignoring case; empty when it reaches none."
+                    }
+                },
+                "required": [
+                    "repositories"
+                ],
+                "additionalProperties": false,
+                "description": "The repositories a project's installation reaches."
+            },
+            "repo-sandbox_http-api_groups_project_NamedRepositoryEncoded": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The repository's full name on the code host, `owner/name`."
+                    },
+                    "defaultBranch": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The branch the code host marks as the repository's main one, which is the branch analysed."
+                    }
+                },
+                "required": [
+                    "name",
+                    "defaultBranch"
+                ],
+                "additionalProperties": false,
+                "description": "A repository the project's installation reaches, by its full name and default branch."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostKeyNotRemovedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_KEY_NOT_REMOVED"
+                        ],
+                        "description": "Always `CODE_HOST_KEY_NOT_REMOVED`: the key could not be removed from the secret store, after a connection failed or when disconnecting, so it may still be kept."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The failure of a connection or a disconnection that may have left its key behind, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CodeHostAlreadyConnectedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CODE_HOST_ALREADY_CONNECTED"
+                        ],
+                        "description": "Always `CODE_HOST_ALREADY_CONNECTED`: the project's connection is made, so its ids no longer change."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a change to a connection that is already made, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_NamedCodeHostEncoded": {
+                "type": "object",
+                "properties": {
+                    "appId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The App id kept for the project; null until one is kept."
+                    },
+                    "installationId": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The installation id kept for the project; null until one is kept."
+                    },
+                    "connected": {
+                        "type": "boolean",
+                        "description": "Whether the code host accepted the credentials and the connection is made."
+                    }
+                },
+                "required": [
+                    "appId",
+                    "installationId",
+                    "connected"
+                ],
+                "additionalProperties": false,
+                "description": "The ids kept for a project's code host connection and whether it is made."
+            },
+            "repo-sandbox_http-api_groups_project_DeletionNotFailedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "DELETION_NOT_FAILED"
+                        ],
+                        "description": "Always `DELETION_NOT_FAILED`: the project's deletion has not failed, because it was never started or is under way."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a retry of a deletion that has not failed."
+            },
+            "repo-sandbox_http-api_groups_project_NamedProjectEncoded": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "What people call the project inside their organization."
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "The project's address name, which a client opens its page at."
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "needs setup",
+                            "configured",
+                            "deleting",
+                            "deletion failed"
+                        ],
+                        "description": "`deleting` while the project's deletion is under way and `deletion failed` once removing its secrets gave up, both kept with the project; otherwise `configured` once its code host is connected and `needs setup` when it is not, also while its ids are kept and the connection is not made. While deleting or after a deletion failed, nothing about the project changes except a retry of its deletion."
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug",
+                    "status"
+                ],
+                "additionalProperties": false,
+                "description": "A project of the organization, by its name, address name and status."
+            },
+            "repo-sandbox_http-api_groups_project_ProjectNameNeedsLettersOrDigitsBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_NAME_NEEDS_LETTERS_OR_DIGITS"
+                        ],
+                        "description": "Always `PROJECT_NAME_NEEDS_LETTERS_OR_DIGITS`: the name has no letter or digit of the Latin alphabet, so no address name can be made from it."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a name that makes no address name, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CreateProjectOrganizationDeletingBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CREATE_PROJECT_ORGANIZATION_DELETING"
+                        ],
+                        "description": "Always `CREATE_PROJECT_ORGANIZATION_DELETING`: the organization is being removed or its removal failed, so it takes no project."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a project in an organization being removed, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_CreateProjectOrganizationPreparingBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "CREATE_PROJECT_ORGANIZATION_PREPARING"
+                        ],
+                        "description": "Always `CREATE_PROJECT_ORGANIZATION_PREPARING`: the organization is still being prepared, so it takes projects once it is ready or has failed."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a project in an organization still preparing, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_ProjectNameTakenBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "PROJECT_NAME_TAKEN"
+                        ],
+                        "description": "Always `PROJECT_NAME_TAKEN`: a project of the organization already has the name."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a name another project of the organization has, with its code."
+            },
+            "repo-sandbox_http-api_groups_project_NamedProjectListEncoded": {
+                "type": "object",
+                "properties": {
+                    "organizationName": {
+                        "type": "string",
+                        "description": "The name of the organization the projects belong to."
+                    },
+                    "projects": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_project_NamedProjectEncoded"
+                        },
+                        "description": "Every project of the organization, alphabetical by name ignoring case; empty when it has none."
+                    }
+                },
+                "required": [
+                    "organizationName",
+                    "projects"
+                ],
+                "additionalProperties": false,
+                "description": "The organization's name and its projects, by name, address name and status."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationNameFreeEncoded": {
+                "type": "object",
+                "properties": {
+                    "free": {
+                        "type": "boolean",
+                        "description": "True when no organization has the name, whatever its letter case."
+                    }
+                },
+                "required": [
+                    "free"
+                ],
+                "additionalProperties": false,
+                "description": "Whether a name is free to give an organization."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationPreparingBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_PREPARING"
+                        ],
+                        "description": "Always `ORGANIZATION_PREPARING`: the organization's resources are still being prepared, so it is deleted once it is ready or has failed."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal to delete an organization that is still preparing, with its code."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationHasProjectsBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_HAS_PROJECTS"
+                        ],
+                        "description": "Always `ORGANIZATION_HAS_PROJECTS`: the organization still has a project, whatever its status, and each is deleted first."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal to delete an organization that has projects, with its code."
+            },
+            "repo-sandbox_http-api_groups_organization_ListedOrganizationEncoded": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "What people call the organization."
+                    },
+                    "slug": {
+                        "type": "string",
+                        "description": "The organization's address name, made from its name when it was created and never changed; a client opens its page at it."
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "preparing",
+                            "ready",
+                            "failed",
+                            "deleting",
+                            "deletion failed"
+                        ],
+                        "description": "Whether its resources are still being prepared (`preparing`), are `ready`, or `failed`, or are being removed (`deleting`) or could not be removed (`deletion failed`)."
+                    },
+                    "failureReason": {
+                        "type": "string",
+                        "enum": [
+                            "unauthorized",
+                            "forbidden",
+                            "misconfigured",
+                            "quota exceeded",
+                            "unreachable",
+                            "configuration missing",
+                            "configuration unreadable",
+                            "timeout",
+                            "unknown"
+                        ],
+                        "description": "Why its preparation or its removal failed, one of a closed set and never a message; present when, and only when, the status is `failed` or `deletion failed`."
+                    }
+                },
+                "required": [
+                    "name",
+                    "slug",
+                    "status"
+                ],
+                "additionalProperties": false,
+                "description": "An organization, with its address name, status and, when it or its removal failed, the reason."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationAddressReservedBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_ADDRESS_RESERVED"
+                        ],
+                        "description": "Always `ORGANIZATION_ADDRESS_RESERVED`: the address name the name makes is a word the product itself uses."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a name that makes an address name the product keeps, with its code."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationNameNeedsLettersOrDigitsBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_NAME_NEEDS_LETTERS_OR_DIGITS"
+                        ],
+                        "description": "Always `ORGANIZATION_NAME_NEEDS_LETTERS_OR_DIGITS`: the name has no letter or digit of the Latin alphabet, so no address name can be made from it."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a name that makes no address name, with its code."
+            },
+            "repo-sandbox_http-api_groups_organization_OrganizationNameTakenBodyEncoded": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "enum": [
+                            "ORGANIZATION_NAME_TAKEN"
+                        ],
+                        "description": "Always `ORGANIZATION_NAME_TAKEN`: another organization already has the name."
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "additionalProperties": false,
+                "description": "The refusal of a name another organization has, with its code."
+            },
+            "repo-sandbox_http-api_groups_organization_ListedOrganizationsEncoded": {
+                "type": "object",
+                "properties": {
+                    "organizations": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/repo-sandbox_http-api_groups_organization_ListedOrganizationEncoded"
+                        },
+                        "description": "Every organization, A to Z ignoring letter case; none when no organization exists."
+                    }
+                },
+                "required": [
+                    "organizations"
+                ],
+                "additionalProperties": false,
+                "description": "The organizations that exist."
+            },
+            "repo-sandbox_http-api_groups_system_HealthEncoded": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "ok"
+                        ],
+                        "description": "Always `ok`: an answer at all means the api is up."
+                    }
+                },
+                "required": [
+                    "status"
+                ],
+                "additionalProperties": false,
+                "description": "What `/api/health` answers while the api can serve requests."
+            }
+        },
+        "securitySchemes": {}
+    },
+    "security": [],
+    "tags": [
+        {
+            "name": "System",
+            "description": "The api itself."
+        },
+        {
+            "name": "Organizations",
+            "description": "Listing, creating, showing and deleting organizations."
+        },
+        {
+            "name": "Projects",
+            "description": "The projects of an organization."
+        },
+        {
+            "name": "Audit log",
+            "description": "What happened to an organization and its projects."
+        }
+    ]
+}

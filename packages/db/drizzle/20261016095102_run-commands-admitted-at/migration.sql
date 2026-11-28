@@ -1,0 +1,1 @@
+ALTER TABLE "run_commands" ADD COLUMN "admitted_at" timestamp with time zone;

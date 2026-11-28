@@ -1,0 +1,27 @@
+{
+    "$schema": "https://unpkg.com/knip@6/schema.json",
+    "ignoreExportsUsedInFile": false,
+    "workspaces": {
+        "skills/shape-and-deliver/scripts": {
+            "entry": [
+                "*.ts!",
+                "__tests__/**/*.test.ts"
+            ],
+            "project": [
+                "*.ts!",
+                "core/**/*.{ts,tsx}!",
+                "page-components/**/*.{ts,tsx}!",
+                "stages/**/*.{ts,tsx}!",
+                "__tests__/**/*.ts"
+            ]
+        },
+        "adapters/*": {
+            "entry": [
+                "*.ts!"
+            ],
+            "project": [
+                "**/*.ts"
+            ]
+        }
+    }
+}

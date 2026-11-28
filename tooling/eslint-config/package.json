@@ -1,0 +1,55 @@
+{
+    "name": "@repo-sandbox/eslint-config",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        "./base": "./src/base.ts",
+        "./css": "./src/css.ts",
+        "./effect": "./src/effect.ts",
+        "./imports": "./src/imports.ts",
+        "./isomorphic": "./src/isomorphic.ts",
+        "./layers": "./src/layers.ts",
+        "./playwright": "./src/playwright.ts",
+        "./react": "./src/react.ts",
+        "./shadcn": "./src/shadcn.ts",
+        "./slices": "./src/slices.ts",
+        "./storybook": "./src/storybook.ts",
+        "./syntax": "./src/syntax.ts",
+        "./vitest": "./src/vitest.ts",
+        "./vocabulary": "./src/vocabulary.ts",
+        "./web": "./src/web.ts"
+    },
+    "scripts": {
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads"
+    },
+    "dependencies": {
+        "@eslint-react/eslint-plugin": "5.26.5",
+        "@eslint/css": "2.0.0",
+        "@eslint/js": "10.0.1",
+        "@shadcn/lint": "0.2.1",
+        "@tanstack/eslint-plugin-query": "5.104.2",
+        "@tanstack/eslint-plugin-router": "1.162.0",
+        "@typescript-eslint/utils": "8.71.2",
+        "@vitest/eslint-plugin": "1.6.27",
+        "eslint-import-resolver-typescript": "4.4.5",
+        "eslint-plugin-boundaries": "7.2.0",
+        "eslint-plugin-import-x": "4.17.1",
+        "eslint-plugin-jsx-a11y-x": "0.2.0",
+        "eslint-plugin-playwright": "2.12.1",
+        "eslint-plugin-react-hooks": "7.1.1",
+        "eslint-plugin-storybook": "10.6.2",
+        "tailwind-csstree": "0.4.1",
+        "typescript-eslint": "8.71.2"
+    },
+    "devDependencies": {
+        "@types/bun": "catalog:",
+        "@typescript-eslint/rule-tester": "8.71.2",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

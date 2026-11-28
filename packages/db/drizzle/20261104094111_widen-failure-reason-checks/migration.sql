@@ -1,0 +1,4 @@
+SET LOCAL lock_timeout = '5s';--> statement-breakpoint
+SET LOCAL statement_timeout = '30s';--> statement-breakpoint
+ALTER TABLE "audit_log_entries" ADD CONSTRAINT "audit_log_entries_reason_known" CHECK ("reason" in ('unauthorized', 'forbidden', 'misconfigured', 'quota exceeded', 'unreachable', 'configuration missing', 'configuration unreadable', 'unknown'));--> statement-breakpoint
+ALTER TABLE "organizations" ADD CONSTRAINT "organizations_failure_reason_known" CHECK ("failure_reason" in ('unauthorized', 'forbidden', 'misconfigured', 'quota exceeded', 'unreachable', 'configuration missing', 'configuration unreadable', 'unknown'));

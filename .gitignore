@@ -1,0 +1,23 @@
+node_modules/
+.turbo/
+dist/
+storybook-static/
+coverage/
+test-results/
+playwright-report/
+.eslintcache
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.artifacts/
+plans/
+sketches/
+
+.logs/
+
+# Claude Code session worktrees: each is a full checkout of its own branch
+.claude/worktrees/
+
+# The Azure live check's lock and the state of the run in progress.
+.azure-live-check/

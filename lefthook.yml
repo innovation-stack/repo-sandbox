@@ -1,0 +1,21 @@
+# Convenience only: CI is the real gate.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,json,yml,yaml,css}"
+      run: bunx --no-install prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "{apps,packages,tooling}/**/*.{ts,tsx}"
+      run: bunx --no-install turbo run lint --affected
+    - name: markdown
+      glob: "*.md"
+      exclude: [".agents/**"]
+      run: bunx --no-install markdownlint-cli2 --fix {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: bunx --no-install commitlint --edit {1}

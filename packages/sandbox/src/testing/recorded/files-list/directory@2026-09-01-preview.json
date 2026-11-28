@@ -1,0 +1,59 @@
+{
+    "operation": "files-list",
+    "case": "directory",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/files/list",
+        "query": {
+            "api-version": "2026-09-01-preview",
+            "path": "/tmp/s9"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 278,
+        "body": {
+            "path": "/tmp/s9",
+            "entries": [
+                {
+                    "name": "run.sh",
+                    "path": "/tmp/s9/run.sh",
+                    "size": 18,
+                    "mode": 225,
+                    "isDir": false,
+                    "isSymlink": false,
+                    "modifiedTime": 1793944122
+                },
+                {
+                    "name": "hello.txt",
+                    "path": "/tmp/s9/hello.txt",
+                    "size": 14,
+                    "mode": 420,
+                    "isDir": false,
+                    "isSymlink": false,
+                    "modifiedTime": 1793944121
+                }
+            ]
+        }
+    },
+    "shape": {
+        "entries": [
+            {
+                "isDir": "boolean",
+                "isSymlink": "boolean",
+                "mode": "number",
+                "modifiedTime": "number",
+                "name": "string",
+                "path": "string",
+                "size": "number"
+            }
+        ],
+        "path": "string"
+    }
+}

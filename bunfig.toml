@@ -1,0 +1,11 @@
+# Config reaches code only through Effect Config; Bun never loads .env on its own. This file is not read from a layer
+# folder, so a layer's scripts also pass `--no-env-file` (and Vitest runs `--pool=threads`, because a forked worker is a
+# fresh Bun process that would load a `.env` from the layer's folder).
+env = false
+
+[install]
+exact = true
+linker = "isolated"
+# Refuse anything published in the last 3 days (seconds): a compromised release is usually found and pulled in its
+# first days. Do not add `minimumReleaseAgeExcludes`.
+minimumReleaseAge = 259200

@@ -1,0 +1,30 @@
+{
+    "name": "@repo-sandbox/infra-azure",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "install-identities-and-roles": "bun --no-env-file src/main.ts",
+        "lint": "bun --no-env-file --bun eslint . --max-warnings 0 --cache --cache-strategy content",
+        "typecheck": "tsc --noEmit",
+        "test": "bun --no-env-file --bun vitest run --pool=threads --passWithNoTests",
+        "verify": "turbo run lint typecheck test"
+    },
+    "dependencies": {
+        "@azure/arm-authorization": "catalog:",
+        "@azure/arm-msi": "catalog:",
+        "@azure/arm-resources": "catalog:",
+        "@azure/identity": "catalog:",
+        "@effect/platform-bun": "catalog:",
+        "@repo-sandbox/azure": "workspace:*",
+        "effect": "catalog:"
+    },
+    "devDependencies": {
+        "@repo-sandbox/eslint-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "@typescript/native": "catalog:",
+        "eslint": "catalog:",
+        "typescript": "catalog:",
+        "vitest": "catalog:"
+    }
+}

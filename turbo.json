@@ -1,0 +1,59 @@
+{
+    "$schema": "https://turborepo.com/schema.json",
+    "ui": "stream",
+    // turbo must not write its own block into the root AGENTS.md.
+    "agentGuidance": false,
+    "globalDependencies": ["tsconfig.base.json", "bunfig.toml"],
+    "globalPassThroughEnv": ["DATABASE_URL", "EVIDENCE_DIR", "WITH_POSTGRES_LOCAL", "WORK_ITEM_ID"],
+    "tasks": {
+        "transit": {
+            "dependsOn": ["^transit"]
+        },
+        "lint": {
+            "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+            // `import-x/no-cycle` runs only in CI; without this a locally cached result would be replayed there.
+            "env": ["CI"],
+            "outputs": []
+        },
+        "typecheck": {
+            "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+            "outputs": []
+        },
+        "test": {
+            "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+            "env": ["REPO_SANDBOX_LIVE_*"],
+            "passThroughEnv": ["AZURE_*"],
+            "outputs": []
+        },
+        "build": {
+            "dependsOn": ["^build"],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+            "outputs": ["dist/**"]
+        },
+        "dev": {
+            "cache": false,
+            "persistent": true
+        },
+        // The release's tests build the run image from the skill, Markdown included, and from the agents program with
+        // the packages it runs on and the lockfile it is installed from, so a change to any of them reruns them.
+        "@repo-sandbox/release#test": {
+            "dependsOn": ["transit"],
+            "inputs": [
+                "$TURBO_DEFAULT$",
+                "$TURBO_ROOT$/.agents/skills/hello-world/**",
+                "$TURBO_ROOT$/apps/agents/**",
+                "$TURBO_ROOT$/packages/retry/**",
+                "$TURBO_ROOT$/bun.lock"
+            ],
+            "outputs": []
+        },
+        "@repo-sandbox/ui#build": {
+            "dependsOn": ["^build"],
+            "inputs": ["$TURBO_DEFAULT$", "!**/*.md"],
+            "outputs": ["storybook-static/**"]
+        }
+    }
+}

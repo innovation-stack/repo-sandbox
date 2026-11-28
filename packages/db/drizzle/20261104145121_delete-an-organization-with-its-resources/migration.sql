@@ -1,0 +1,7 @@
+SET LOCAL lock_timeout = '5s';--> statement-breakpoint
+SET LOCAL statement_timeout = '30s';--> statement-breakpoint
+ALTER TABLE "audit_log_entries" DROP CONSTRAINT "audit_log_entries_reason_known", ADD CONSTRAINT "audit_log_entries_reason_known" CHECK ("reason" in ('unauthorized', 'forbidden', 'misconfigured', 'quota exceeded', 'unreachable', 'configuration missing', 'configuration unreadable', 'timeout', 'unknown'));--> statement-breakpoint
+ALTER TABLE "cloud_resources" DROP CONSTRAINT "cloud_resources_kind_known", ADD CONSTRAINT "cloud_resources_kind_known" CHECK ("kind" in ('resource group', 'audit workspace', 'secret store', 'sandbox group'));--> statement-breakpoint
+ALTER TABLE "organizations" DROP CONSTRAINT "organizations_status_known", ADD CONSTRAINT "organizations_status_known" CHECK ("status" in ('preparing', 'ready', 'failed', 'deleting', 'deletion failed'));--> statement-breakpoint
+ALTER TABLE "organizations" DROP CONSTRAINT "organizations_failure_reason_known", ADD CONSTRAINT "organizations_failure_reason_known" CHECK ("failure_reason" in ('unauthorized', 'forbidden', 'misconfigured', 'quota exceeded', 'unreachable', 'configuration missing', 'configuration unreadable', 'timeout', 'unknown'));--> statement-breakpoint
+ALTER TABLE "organizations" DROP CONSTRAINT "organizations_failure_reason_iff_failed", ADD CONSTRAINT "organizations_failure_reason_iff_failed" CHECK (("status" in ('failed', 'deletion failed')) = ("failure_reason" is not null));

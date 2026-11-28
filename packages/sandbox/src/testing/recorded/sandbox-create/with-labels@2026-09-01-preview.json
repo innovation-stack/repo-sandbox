@@ -1,0 +1,121 @@
+{
+    "operation": "sandbox-create",
+    "case": "with-labels",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-09-01-preview"
+        },
+        "contentType": "application/json",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "sourcesRef": {
+                "diskImage": {
+                    "name": "ubuntu",
+                    "isPublic": true
+                }
+            },
+            "resources": {
+                "cpu": "500m",
+                "memory": "1024Mi"
+            },
+            "lifecycle": {
+                "autoSuspendPolicy": {
+                    "enabled": true,
+                    "interval": 300,
+                    "mode": "Memory"
+                }
+            },
+            "labels": {
+                "purpose": "spike",
+                "spike": "s9",
+                "run": "r1",
+                "organization": "org1"
+            }
+        }
+    },
+    "response": {
+        "status": 201,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 620,
+        "body": {
+            "osType": "Linux",
+            "id": "<UUID_3>",
+            "labels": {
+                "purpose": "spike",
+                "spike": "s9",
+                "run": "r1",
+                "organization": "org1"
+            },
+            "sourcesRef": {
+                "diskImage": {
+                    "id": "<UUID_2>",
+                    "isPublic": false
+                }
+            },
+            "resources": {
+                "cpu": "500m",
+                "memory": "1024Mi",
+                "disk": "10240Mi"
+            },
+            "createdAt": "<TIMESTAMP>",
+            "state": "Running",
+            "ports": [],
+            "connections": [],
+            "credentialRefs": [],
+            "region": "centralindia",
+            "lifecycle": {
+                "autoSuspendPolicy": {
+                    "enabled": true,
+                    "interval": 300,
+                    "mode": "Memory"
+                }
+            },
+            "managementUrl": "https://<DATA_PLANE_HOST>",
+            "volumes": [],
+            "contentPackageDownloads": []
+        }
+    },
+    "shape": {
+        "connections": [],
+        "contentPackageDownloads": [],
+        "createdAt": "string",
+        "credentialRefs": [],
+        "id": "string",
+        "labels": {
+            "organization": "string",
+            "purpose": "string",
+            "run": "string",
+            "spike": "string"
+        },
+        "lifecycle": {
+            "autoSuspendPolicy": {
+                "enabled": "boolean",
+                "interval": "number",
+                "mode": "string"
+            }
+        },
+        "managementUrl": "string",
+        "osType": "string",
+        "ports": [],
+        "region": "string",
+        "resources": {
+            "cpu": "string",
+            "disk": "string",
+            "memory": "string"
+        },
+        "sourcesRef": {
+            "diskImage": {
+                "id": "string",
+                "isPublic": "boolean"
+            }
+        },
+        "state": "string",
+        "volumes": []
+    }
+}

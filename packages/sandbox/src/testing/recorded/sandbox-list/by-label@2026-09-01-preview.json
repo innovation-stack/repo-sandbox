@@ -1,0 +1,106 @@
+{
+    "operation": "sandbox-list",
+    "case": "by-label",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-09-01-preview",
+            "labels": "run=r1"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 971,
+        "body": {
+            "value": [
+                {
+                    "osType": "Linux",
+                    "id": "<SANDBOX_ID_B>",
+                    "labels": {
+                        "purpose": "spike",
+                        "spike": "s9",
+                        "run": "r1",
+                        "organization": "org1"
+                    },
+                    "sourcesRef": {
+                        "diskImage": {
+                            "id": "<UUID_2>",
+                            "isPublic": false
+                        }
+                    },
+                    "resources": {
+                        "cpu": "500m",
+                        "memory": "1024Mi",
+                        "disk": "10240Mi"
+                    },
+                    "createdAt": "<TIMESTAMP>",
+                    "state": "Running",
+                    "ports": [],
+                    "connections": [],
+                    "credentialRefs": [],
+                    "region": "centralindia",
+                    "lifecycle": {
+                        "autoSuspendPolicy": {
+                            "enabled": true,
+                            "interval": 300,
+                            "mode": "Memory"
+                        }
+                    },
+                    "managementUrl": "https://<DATA_PLANE_HOST>",
+                    "volumes": [],
+                    "contentPackageDownloads": [],
+                    "outboundIpAddresses": ["<IP>", "<IP>", "<IP>", "<IP>", "<IP>"]
+                }
+            ]
+        }
+    },
+    "shape": {
+        "value": [
+            {
+                "connections": [],
+                "contentPackageDownloads": [],
+                "createdAt": "string",
+                "credentialRefs": [],
+                "id": "string",
+                "labels": {
+                    "organization": "string",
+                    "purpose": "string",
+                    "run": "string",
+                    "spike": "string"
+                },
+                "lifecycle": {
+                    "autoSuspendPolicy": {
+                        "enabled": "boolean",
+                        "interval": "number",
+                        "mode": "string"
+                    }
+                },
+                "managementUrl": "string",
+                "osType": "string",
+                "outboundIpAddresses": ["string"],
+                "ports": [],
+                "region": "string",
+                "resources": {
+                    "cpu": "string",
+                    "disk": "string",
+                    "memory": "string"
+                },
+                "sourcesRef": {
+                    "diskImage": {
+                        "id": "string",
+                        "isPublic": "boolean"
+                    }
+                },
+                "state": "string",
+                "volumes": []
+            }
+        ]
+    }
+}

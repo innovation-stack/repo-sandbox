@@ -1,0 +1,23 @@
+{
+    "operation": "versions",
+    "case": "list-unsupported-2026-07-01",
+    "note": "an unsupported version answers 401, not 400",
+    "request": {
+        "method": "GET",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes",
+        "query": {
+            "api-version": "2026-07-01"
+        },
+        "auth": "bearer(audience https://dynamicsessions.io)"
+    },
+    "response": {
+        "status": 401,
+        "headers": {
+            "www-authenticate": "Bearer error=\"invalid_token\", error_description=\"The audience '(null)' is invalid\""
+        },
+        "bytes": 0,
+        "body": null
+    },
+    "shape": null
+}

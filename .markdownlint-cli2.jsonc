@@ -1,0 +1,12 @@
+// Markdown rules for every layer's markdown: AGENTS.md, decision docs, READMEs and the PR template.
+{
+    "config": {
+        // Line length is formatting, which Prettier owns. Prose keeps one paragraph or list item per line, so a diff
+        // shows the sentence that changed and an AGENTS.md's line budget counts ideas, not wrapped fragments.
+        "MD013": false,
+    },
+    "globs": ["**/*.md"],
+    "gitignore": true,
+    // The delivery tooling has its own conventions (`.claude/skills` links to it); drizzle-kit writes its own files.
+    "ignores": [".agents/**", ".claude/skills/**", "**/node_modules/**", "packages/db/drizzle/**"],
+}

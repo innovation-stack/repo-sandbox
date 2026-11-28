@@ -1,0 +1,198 @@
+import { Predicate } from "effect";
+import { OpenApi } from "effect/http-api";
+import { Api } from "./api";
+import { BrokerApi } from "./broker/group";
+
+/** RepoSandbox's OpenAPI 3.1 document, generated from `Api`. `openapi.json` in this package is its committed copy. */
+export const openApiDocument = OpenApi.fromApi(Api);
+
+/** The broker contract's OpenAPI 3.1 document, generated from `BrokerApi`. `broker-openapi.json` is its committed copy. */
+export const brokerOpenApiDocument = OpenApi.fromApi(BrokerApi);
+
+type Node = Readonly<Record<string, unknown>>;
+
+const methods = new Set(["get", "put", "post", "delete", "patch"]);
+
+/**
+ * Whether a value is a JSON object, so the walk can read its fields.
+ * @param value any part of the document
+ * @returns true for a non-array object
+ */
+const isNode = (value: unknown): value is Node => Predicate.isObject(value) && !Array.isArray(value);
+
+/** What `OpenApi.fromApi` writes for a response nobody described. */
+const defaultResponseDescriptions = new Set(["Success", "Error"]);
+
+/**
+ * Whether a component is an error, which its response describes: OpenAPI shows the error's description there.
+ * @param schema a component schema
+ * @returns true when it has a `_tag` property, as every `Schema.TaggedError` does
+ */
+const isError = (schema: unknown) => isNode(schema) && isNode(schema.properties) && "_tag" in schema.properties;
+
+/**
+ * Whether a schema says what it is, itself or through what it refers to.
+ * @param schema a schema in the document
+ * @returns true when it has a description, is a `$ref` to a component (described there), or is a union one of whose
+ *     branches is described
+ */
+const isDescribed = (schema: unknown): boolean => {
+    if (!isNode(schema)) {
+        return false;
+    }
+    if (typeof schema.description === "string" || typeof schema.$ref === "string") {
+        return true;
+    }
+    const branches = [schema.anyOf, schema.oneOf].find(Array.isArray) ?? [];
+    return branches.some((branch) => isDescribed(branch));
+};
+
+/**
+ * The fields of an object schema that say nothing about themselves.
+ * @param schema a schema in the document
+ * @param pointer the schema's JSON pointer
+ * @returns one pointer per undescribed property, including those of its union branches
+ */
+const undescribedProperties = (schema: unknown, pointer: string): readonly string[] => {
+    if (!isNode(schema)) {
+        return [];
+    }
+    if (isNode(schema.contentSchema)) {
+        return undescribedProperties(schema.contentSchema, `${pointer}/contentSchema`);
+    }
+    const properties = isNode(schema.properties) ? Object.entries(schema.properties) : [];
+    const branches = [schema.anyOf, schema.oneOf].find(Array.isArray) ?? [];
+    return [
+        ...properties.flatMap(([name, property]) => [
+            ...(name === "_tag" || isDescribed(property) ? [] : [`${pointer}/properties/${name}`]),
+            ...undescribedProperties(property, `${pointer}/properties/${name}`),
+        ]),
+        ...branches.flatMap((branch, at) =>
+            undescribedProperties(
+                branch,
+                `${pointer}/${Array.isArray(schema.anyOf) ? "anyOf" : "oneOf"}/${String(at)}`,
+            ),
+        ),
+    ];
+};
+
+/**
+ * The gaps of one operation: its summary, its description, its parameters and the fields of what it returns.
+ * @param operation the operation object
+ * @param pointer its JSON pointer
+ * @returns one pointer per gap
+ */
+const operationGaps = (operation: Node, pointer: string): readonly string[] => {
+    const parameters = Array.isArray(operation.parameters) ? (operation.parameters as unknown[]) : [];
+    const responses = isNode(operation.responses) ? Object.entries(operation.responses) : [];
+    return [
+        ...(typeof operation.summary === "string" ? [] : [`${pointer}/summary`]),
+        ...(typeof operation.description === "string" ? [] : [`${pointer}/description`]),
+        ...parameters.flatMap((parameter, at) =>
+            isNode(parameter) && (typeof parameter.description === "string" || isDescribed(parameter.schema))
+                ? []
+                : [`${pointer}/parameters/${String(at)}`],
+        ),
+        ...responses.flatMap(([status, response]) =>
+            isNode(response) && defaultResponseDescriptions.has(String(response.description))
+                ? [`${pointer}/responses/${status}/description`]
+                : [],
+        ),
+        ...responses.flatMap(([status, response]) =>
+            Object.entries(isNode(response) && isNode(response.content) ? response.content : {}).flatMap(
+                ([type, media]) =>
+                    undescribedProperties(
+                        isNode(media) ? media.schema : undefined,
+                        `${pointer}/responses/${status}/content/${type}/schema`,
+                    ),
+            ),
+        ),
+    ];
+};
+
+/**
+ * Every place a reader of the document would find no description, as JSON pointers.
+ * @param document an OpenAPI document generated by `OpenApi.fromApi`, read as plain JSON
+ * @returns one pointer per gap; empty when the API, every tag, operation, parameter, schema and field is described
+ */
+export const undocumented = (document: unknown): readonly string[] => {
+    const root: Node = isNode(document) ? document : {};
+    const info = isNode(root.info) ? root.info : {};
+    const tags = Array.isArray(root.tags) ? (root.tags as unknown[]) : [];
+    const paths = isNode(root.paths) ? Object.entries(root.paths) : [];
+    const components = isNode(root.components) && isNode(root.components.schemas) ? root.components.schemas : {};
+    return [
+        ...(typeof info.description === "string" ? [] : ["#/info/description"]),
+        ...tags.flatMap((tag, at) =>
+            isNode(tag) && typeof tag.description === "string" ? [] : [`#/tags/${String(at)}`],
+        ),
+        ...paths.flatMap(([path, item]) =>
+            Object.entries(isNode(item) ? item : {})
+                .filter(([method]) => methods.has(method))
+                .flatMap(([method, operation]) =>
+                    isNode(operation)
+                        ? operationGaps(operation, `#/paths/${path.replaceAll("/", "~1")}/${method}`)
+                        : [],
+                ),
+        ),
+        ...Object.entries(components).flatMap(([name, schema]) => [
+            ...(isError(schema) || isDescribed(schema) ? [] : [`#/components/schemas/${name}`]),
+            ...undescribedProperties(schema, `#/components/schemas/${name}`),
+        ]),
+    ];
+};
+
+/**
+ * A document as committed: four-space JSON with a final newline, so the file is stable across runs.
+ * @param document `openApiDocument` or `brokerOpenApiDocument`
+ * @returns the text `openapi:generate` writes and `openapi:check` compares
+ */
+export const renderedDocument = (document: unknown) => `${JSON.stringify(document, null, 4)}\n`;
+
+/** The words that name a piece of cloud: a resource of one, where it is, or who holds it. */
+const cloudWords =
+    /cloud|vault|secret[ -]?store|resource|subscription|tenant|principal|region|azure|workspace[ -]?(id|key|name)|sandbox[ -]?group/i;
+
+/**
+ * Every place a document names a piece of cloud, which no field of an answer or an error body may carry: a property or a
+ * parameter whose name holds a cloud word, and an enumerated or constant value that does. The words are those of a cloud
+ * resource's kind, address, id and name, and of the subscription, tenant, principal and region it lives in, so a later
+ * change cannot add one by accident.
+ * @param document an OpenAPI document generated by `OpenApi.fromApi`, read as plain JSON
+ * @returns one JSON pointer per place; empty when the document names no cloud at all
+ */
+export const cloudResourcePointers = (document: unknown): readonly string[] => {
+    const found: string[] = [];
+    const walk = (value: unknown, pointer: string) => {
+        if (Array.isArray(value)) {
+            value.forEach((item, at) => {
+                walk(item, `${pointer}/${String(at)}`);
+            });
+            return;
+        }
+        if (!isNode(value)) {
+            return;
+        }
+        if (isNode(value.properties)) {
+            for (const name of Object.keys(value.properties)) {
+                if (cloudWords.test(name)) {
+                    found.push(`${pointer}/properties/${name}`);
+                }
+            }
+        }
+        if (typeof value.name === "string" && typeof value.in === "string" && cloudWords.test(value.name)) {
+            found.push(`${pointer}/name`);
+        }
+        for (const key of ["enum", "const"]) {
+            const values = Array.isArray(value[key]) ? (value[key] as unknown[]) : [value[key]];
+            if (values.some((each) => typeof each === "string" && cloudWords.test(each))) {
+                found.push(`${pointer}/${key}`);
+            }
+        }
+        for (const [key, child] of Object.entries(value)) {
+            walk(child, `${pointer}/${key.replaceAll("/", "~1")}`);
+        }
+    };
+    walk(document, "#");
+    return found;
+};

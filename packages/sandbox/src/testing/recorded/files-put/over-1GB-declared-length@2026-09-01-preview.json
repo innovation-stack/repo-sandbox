@@ -1,0 +1,42 @@
+{
+    "operation": "files-put",
+    "case": "over-1GB-declared-length",
+    "note": "a Content-Length of 1 GiB + 1 with 100 bytes sent; S2 measured the same 413 by really sending the bytes",
+    "request": {
+        "method": "POST",
+        "host": "https://<DATA_PLANE_HOST>",
+        "path": "/subscriptions/<SUBSCRIPTION_ID>/resourceGroups/<RESOURCE_GROUP>/sandboxGroups/<SANDBOX_GROUP>/sandboxes/<SANDBOX_ID_A>/files",
+        "query": {
+            "api-version": "2026-09-01-preview",
+            "path": "/tmp/s9/big.bin"
+        },
+        "contentType": "application/octet-stream",
+        "auth": "bearer(audience https://dynamicsessions.io)",
+        "body": {
+            "_binary": true,
+            "bytes": 100,
+            "head": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+        }
+    },
+    "response": {
+        "status": 413,
+        "headers": {
+            "content-type": "application/json; charset=utf-8",
+            "x-ms-error-code": "RequestBodyTooLarge",
+            "api-supported-versions": "2026-02-01-preview, 2026-09-01-preview"
+        },
+        "bytes": 99,
+        "body": {
+            "error": {
+                "code": "RequestBodyTooLarge",
+                "message": "File size exceeds maximum allowed size of 1 GB"
+            }
+        }
+    },
+    "shape": {
+        "error": {
+            "code": "string",
+            "message": "string"
+        }
+    }
+}
