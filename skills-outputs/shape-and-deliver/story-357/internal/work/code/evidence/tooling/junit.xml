@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="9" failures="0" errors="0" time="1.02301925">
+    <testsuite name="src/azure-identities-and-roles.test.ts" timestamp="2026-11-16T14:16:30.092Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="0.016228875">
+        <testcase classname="src/azure-identities-and-roles.test.ts" name="starting the development environment &gt; installs the Azure identities and roles on its own as the developer&apos;s account when the env file names a subscription" time="0.00709575">
+        </testcase>
+        <testcase classname="src/azure-identities-and-roles.test.ts" name="starting the development environment &gt; runs no installer and says it skipped when the env file names no subscription" time="0.000880667">
+        </testcase>
+        <testcase classname="src/azure-identities-and-roles.test.ts" name="starting the development environment &gt; stops the start with the installer&apos;s own error and what to do when the installer fails" time="0.006286958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/env-file.test.ts" timestamp="2026-11-16T14:16:30.093Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.003761458">
+        <testcase classname="src/env-file.test.ts" name="the settings example &gt; documents each key once, a commented example not counting" time="0.002119459">
+        </testcase>
+        <testcase classname="src/env-file.test.ts" name="the settings example &gt; names a key it sets twice" time="0.000190583">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/local-settings.test.ts" timestamp="2026-11-16T14:16:30.095Z" hostname="IN-MMQW7L2X3J.local" tests="4" failures="0" errors="0" skipped="0" time="1.003028917">
+        <testcase classname="src/local-settings.test.ts" name="the local settings file the dev command reads &gt; is made from the example when missing, and is only read, never changed, when it exists" time="0.309866375">
+        </testcase>
+        <testcase classname="src/local-settings.test.ts" name="the local settings file the dev command reads &gt; stops naming a setting the example gives a value that the local file leaves unset" time="0.279023291">
+        </testcase>
+        <testcase classname="src/local-settings.test.ts" name="the local settings file the dev command reads &gt; stops when a setting is documented twice in the example, and reads a setting only the local file sets" time="0.396418041">
+        </testcase>
+        <testcase classname="src/local-settings.test.ts" name="the local settings file the dev command reads &gt; has a settings example that documents each setting once" time="0.0020825">
+        </testcase>
+    </testsuite>
+</testsuites>

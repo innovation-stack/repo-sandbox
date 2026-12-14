@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="121" failures="0" errors="0" time="0.647269916">
+    <testsuite name="src/application-setting/operations.test.ts" timestamp="2026-11-16T14:05:43.056Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="0.012823">
+        <testcase classname="src/application-setting/operations.test.ts" name="the model setting &gt; names the first value that is missing or malformed and never echoes it" time="0.006247583">
+        </testcase>
+        <testcase classname="src/application-setting/operations.test.ts" name="the model setting &gt; reads an empty prefix as none" time="0.001112625">
+        </testcase>
+        <testcase classname="src/application-setting/operations.test.ts" name="the model setting &gt; gives the program an environment that reads back as the same setting" time="0.002735292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/code-host/model.test.ts" timestamp="2026-11-16T14:05:43.057Z" hostname="IN-MMQW7L2X3J.local" tests="14" failures="0" errors="0" skipped="0" time="0.009908541">
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; accepts &quot;README.md&quot;" time="0.002832709">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; accepts &quot;src/lib/money.ts&quot;" time="0.000174375">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; accepts &quot;docs/with space/né.md&quot;" time="0.000210167">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; accepts &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;" time="0.000341958">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;&quot;" time="0.001291708">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;/src&quot;" time="0.000260375">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;src/&quot;" time="0.000104583">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;src//lib&quot;" time="0.000095458">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;src/./lib&quot;" time="0.000078208">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;../src&quot;" time="0.000108417">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;src/..&quot;" time="0.00039875">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;a\u0000b&quot;" time="0.000113125">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;a\nb&quot;" time="0.000703167">
+        </testcase>
+        <testcase classname="src/code-host/model.test.ts" name="an exclusion path &gt; refuses &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;" time="0.000673959">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/layout.test.ts" timestamp="2026-11-16T14:05:43.059Z" hostname="IN-MMQW7L2X3J.local" tests="10" failures="0" errors="0" skipped="0" time="0.004914708">
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; organization is a kebab-case noun that holds only the layout&apos;s files" time="0.001549583">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; audit-log is a kebab-case noun that holds only the layout&apos;s files" time="0.000211875">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; user is a kebab-case noun that holds only the layout&apos;s files" time="0.000166583">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; release is a kebab-case noun that holds only the layout&apos;s files" time="0.000136792">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; storage is a kebab-case noun that holds only the layout&apos;s files" time="0.000136458">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; project is a kebab-case noun that holds only the layout&apos;s files" time="0.000456042">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; code-host is a kebab-case noun that holds only the layout&apos;s files" time="0.000217958">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; sandbox is a kebab-case noun that holds only the layout&apos;s files" time="0.000126209">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; run is a kebab-case noun that holds only the layout&apos;s files" time="0.000336792">
+        </testcase>
+        <testcase classname="src/layout.test.ts" name="a capability folder &gt; application-setting is a kebab-case noun that holds only the layout&apos;s files" time="0.000210333">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/organization/operations.test.ts" timestamp="2026-11-16T14:05:43.060Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.006956625">
+        <testcase classname="src/organization/operations.test.ts" name="creating an organization &gt; places a new organization with no region chosen in Central India" time="0.004930375">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/organization/organization-name.test.ts" timestamp="2026-11-16T14:05:43.060Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.005678542">
+        <testcase classname="src/organization/organization-name.test.ts" name="an organization name &gt; of 21 characters or more is refused, as a project name of that length is" time="0.003372292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/organization/organization-slug.test.ts" timestamp="2026-11-16T14:05:43.061Z" hostname="IN-MMQW7L2X3J.local" tests="6" failures="0" errors="0" skipped="0" time="0.008594">
+        <testcase classname="src/organization/organization-slug.test.ts" name="an organization&apos;s address name &gt; is billing-team for the name Billing Team" time="0.003936584">
+        </testcase>
+        <testcase classname="src/organization/organization-slug.test.ts" name="an organization&apos;s address name &gt; is billing-team-2 for the name Billing  Team with two spaces when billing-team is taken" time="0.000334209">
+        </testcase>
+        <testcase classname="src/organization/organization-slug.test.ts" name="an organization&apos;s address name &gt; is refused as a word the product uses for the name Api" time="0.001067167">
+        </testcase>
+        <testcase classname="src/organization/organization-slug.test.ts" name="the address name a name makes &gt; of &quot;Café Déjà 2&quot; is &quot;cafe-deja-2&quot;" time="0.000891375">
+        </testcase>
+        <testcase classname="src/organization/organization-slug.test.ts" name="the address name a name makes &gt; of &quot;支付 Team&quot; is &quot;team&quot;" time="0.000061459">
+        </testcase>
+        <testcase classname="src/organization/organization-slug.test.ts" name="the next free address name &gt; is -3 when billing-team and billing-team-2 are taken" time="0.000069958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/project/model.test.ts" timestamp="2026-11-16T14:05:43.063Z" hostname="IN-MMQW7L2X3J.local" tests="20" failures="0" errors="0" skipped="0" time="0.00959">
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; accepts Alpha" time="0.00203675">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; accepts 支付系统" time="0.000560583">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; accepts مشروع" time="0.000086958">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; accepts Café 2" time="0.000084084">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; accepts aaaaaaaaaaaaaaaaaaaa" time="0.000081708">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;&quot;" time="0.000479625">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot; Alpha&quot;" time="0.000133709">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;Alpha &quot;" time="0.0000855">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;aaaaaaaaaaaaaaaaaaaaa&quot;" time="0.000065291">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;Alpha!&quot;" time="0.000065875">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;Alpha\tBeta&quot;" time="0.000060167">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; refuses &quot;🚀&quot;" time="0.000070125">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project name &gt; counts a composed and a decomposed letter alike, so the database sees one name" time="0.00020375">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="an id &gt; is not interchangeable with another entity&apos;s id" time="0.000128417">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="an id &gt; must be a version 7 uuid" time="0.000296">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project&apos;s status &gt; is configured once the code host is connected" time="0.000274792">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project&apos;s status &gt; needs setup with no ids kept" time="0.000321334">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project&apos;s status &gt; needs setup with ids kept but not yet connected" time="0.000398125">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project&apos;s status &gt; is deleting once a deletion has started, whatever the connection" time="0.00025025">
+        </testcase>
+        <testcase classname="src/project/model.test.ts" name="a project&apos;s status &gt; is deletion failed once a deletion has started, whatever the connection" time="0.0000685">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/project/operations.test.ts" timestamp="2026-11-16T14:05:43.065Z" hostname="IN-MMQW7L2X3J.local" tests="24" failures="0" errors="0" skipped="0" time="0.045715541">
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries the project&apos;s identifier on the work&apos;s spans and logs when deleting it by its address name" time="0.006919958">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries the project&apos;s identifier on the work&apos;s spans when reading it by its identifier" time="0.001696625">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries the project&apos;s identifier on the request&apos;s span when reading it by its address name" time="0.000815833">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries the project&apos;s identifier on the work&apos;s spans and logs for a project it created" time="0.001001417">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries no project when the address names none, and deletes nothing, when reading it" time="0.00095075">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="the work done on a project &gt; carries no project when the address names none, and deletes nothing, when deleting it" time="0.000320875">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; keeps the ids, keeps and checks the key and then connects, leaving the key in place" time="0.00243625">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; removes the key and does not connect when the code host refuses the credentials" time="0.00138975">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; says the key may still be kept when it cannot be removed after a refusal" time="0.013888625">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; removes the key when keeping it was answered busy, since it may have been kept" time="0.000739166">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; removes the key when the connecting is interrupted while the code host is asked" time="0.001437375">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; leaves the key of a project that is already connected, as it did not keep one" time="0.00088075">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="connecting a project to its code host &gt; leaves the key when another call connected the project first, as the key now kept is that call&apos;s" time="0.000271625">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="disconnecting a project from its code host &gt; removes the key and then ends the connection" time="0.000358208">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="disconnecting a project from its code host &gt; leaves the connection as it was and says the key may still be kept when the key cannot be removed" time="0.000184667">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing the repositories of a project &gt; answers what the code host reaches alphabetical by full name ignoring case, and carries the count and no name on the span" time="0.0012005">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing the repositories of a project &gt; answers an empty list for an installation that reaches nothing, which a failed read never does" time="0.001180417">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing the repositories of a project &gt; tells an installation that is gone from a refusal" time="0.001991167">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing the repositories of a project &gt; refuses a project with no connection made, and asks the code host nothing" time="0.001298167">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing one folder of a repository of a project &gt; answers folders before files, each alphabetical by name ignoring case, and carries the count and no name on the span" time="0.001746042">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing one folder of a repository of a project &gt; answers no entries for a folder that holds none, which a level cut short or failed never does" time="0.001010375">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="listing one folder of a repository of a project &gt; refuses a project with no connection made, and asks the code host nothing" time="0.000322125">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="a project whose deletion has started &gt; is refused as deleting, and asks nothing of the broker, when connecting it" time="0.000213041">
+        </testcase>
+        <testcase classname="src/project/operations.test.ts" name="a project whose deletion has started &gt; is refused as deleting, and asks nothing of the broker, when disconnecting it" time="0.000079417">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/sandbox/operations.test.ts" timestamp="2026-11-16T14:05:43.067Z" hostname="IN-MMQW7L2X3J.local" tests="21" failures="0" errors="0" skipped="0" time="0.020113292">
+        <testcase classname="src/sandbox/operations.test.ts" name="the sandbox asked for a Run &gt; takes its size from the organization&apos;s configuration" time="0.004532875">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the sandbox asked for a Run &gt; carries the Run&apos;s own hosts and no host of the product&apos;s" time="0.002247916">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the hosts and secrets of a Run &gt; holds the clone token in the Basic form GitHub accepts over HTTPS" time="0.000249">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the hosts and secrets of a Run &gt; names one secret for each of its own hosts, so another Run&apos;s secret is never named" time="0.001384417">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the hosts and secrets of a Run &gt; refuses a key whose host already has a rule, so no two rules add a header to one host" time="0.002584208">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the hosts and secrets of a Run &gt; refuses a Run id that is not letters, digits and dashes, before naming any secret" time="0.00062675">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the hosts and secrets of a Run &gt; puts a key after its host&apos;s prefix and nowhere else" time="0.000135">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; is named from the three ids alone, the same each time, and differently for another Run" time="0.00023675">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; is not named from an id that holds anything but letters, digits and dashes" time="0.0005195">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; holds the skill under its agents folder, and is laid out by a command that names the image&apos;s skill and the workspace" time="0.000232459">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; tells each step of the layout that failed by the code it ended with, and any other end as a failed command" time="0.000192125">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; gives each repository a folder of its own name beside the agents folder" time="0.000330625">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; gives no folder to a name that is not one level, or that the agents folder or another repository takes" time="0.000203417">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the workspace of a Run &gt; lets GitHub add the one header for git&apos;s two reads of each repository, and for nothing else" time="0.000227875">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the rule that adds the application&apos;s model key &gt; is on the endpoint&apos;s host and the endpoint&apos;s path then the setting&apos;s, for POST only, and follows a changed endpoint" time="0.001662417">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the rule that adds the application&apos;s model key &gt; fills the header after its prefix, from the application&apos;s own key" time="0.000188916">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the rule that adds the application&apos;s model key &gt; refuses an endpoint whose host no egress rule can name, naming the setting" time="0.000750583">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the analysis request of a workspace &gt; writes the source folders, the analysis folder and one reasoned rule for each excluded path" time="0.000232709">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the analysis request of a workspace &gt; anchors each rule to its own repository&apos;s folder when there are several" time="0.000071167">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the analysis request of a workspace &gt; leaves nothing out when nothing is excluded" time="0.000046958">
+        </testcase>
+        <testcase classname="src/sandbox/operations.test.ts" name="the analysis request of a workspace &gt; writes a path with a space, a colon, a glob character, a comment, a leading `!` or `#` or a backslash as one rule that reads back as it" time="0.000134708">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/sandbox/workspace.test.ts" timestamp="2026-11-16T14:05:43.069Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.511031375">
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s workspace &gt; is one folder named from the organization&apos;s, the project&apos;s and the Run&apos;s ids alone, the same one every time" time="0.002717792">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s workspace &gt; is refused, naming the failed layout, when an id holds anything but letters, digits and dashes" time="0.001856834">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s workspace &gt; holds the skill as an exact copy of the disk image&apos;s, under the agents folder" time="0.36731475">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s workspace &gt; is left exactly as it is, with nothing copied beside the skill, when it is laid out again" time="0.10984925">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s workspace &gt; fails laying out with a named cause and the reason `workspace failed` when the disk image holds no skill" time="0.025361292">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s repositories in its workspace &gt; each get a folder of their own inside the workspace, beside the agents folder" time="0.000524166">
+        </testcase>
+        <testcase classname="src/sandbox/workspace.test.ts" name="a Run&apos;s repositories in its workspace &gt; are refused with the reason `clone failed` and a named cause before any is cloned, when two would share a folder" time="0.000344666">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/user/model.test.ts" timestamp="2026-11-16T14:05:43.070Z" hostname="IN-MMQW7L2X3J.local" tests="14" failures="0" errors="0" skipped="0" time="0.011944292">
+        <testcase classname="src/user/model.test.ts" name="an email &gt; is trimmed and lower-cased, so two spellings of one address are one value" time="0.002535458">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;&quot;" time="0.001586166">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;ada&quot;" time="0.00021025">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;ada@&quot;" time="0.000147">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;@example.com&quot;" time="0.000237208">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;a@b@c&quot;" time="0.000100125">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;a da@example.com&quot;" time="0.000104791">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="an email &gt; refuses &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.co&quot;" time="0.003628792">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; accepts a name in any script, up to eighty characters" time="0.000644708">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; refuses &quot;&quot;" time="0.000201833">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; refuses &quot; Ada&quot;" time="0.000100875">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; refuses &quot;Ada &quot;" time="0.000097833">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; refuses &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;" time="0.000087333">
+        </testcase>
+        <testcase classname="src/user/model.test.ts" name="a user display name &gt; refuses &quot;Ada\nLovelace&quot;" time="0.000082917">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,25 @@
+{
+  "kind": "technical",
+  "codebase": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0",
+  "workItemPath": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/work-item/work-item.json",
+  "records": {
+    "trace": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/trace/records.jsonl",
+    "changes": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/changes/records.jsonl",
+    "tests": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/tests/records.jsonl"
+  },
+  "proposedFiles": {
+    "changes": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/changes/files",
+    "tests": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/tests/files"
+  },
+  "handBacks": {
+    "trace": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/trace/hand-back.md",
+    "changes": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/changes/hand-back.md",
+    "tests": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/tests/hand-back.md"
+  },
+  "pages": {
+    "run": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/index.html",
+    "plan": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/plan.html",
+    "code": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/code.html"
+  },
+  "earlierFindings": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/plan-review/rounds/2/findings.jsonl"
+}

@@ -1,0 +1,435 @@
+{
+  "tests": [
+    {
+      "title": "audit-log/read.spec.ts › the audit log › is proved for every operation of the api that changes state",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "audit-log/read.spec.ts › the audit log › holds one entry of kind project created for a project created in an organization through the api, and none from another organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "audit-log/read.spec.ts › the audit log › holds an entry of kind exclusions changed, and no path, for a file excluded and a folder included through the api",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "audit-log/read.spec.ts › the audit log › answers the latest page with a way to read earlier ones when it holds more entries than a page",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/answers-hold-no-cloud-detail.spec.ts › what the api answers about an organization › holds only the organization's own fields, its status and a closed reason code, and nothing about Azure, when it is ready",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/answers-hold-no-cloud-detail.spec.ts › what the api answers about an organization › holds only the organization's own fields, its status and a closed reason code, and nothing about Azure, when it is failed",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/answers-hold-no-cloud-detail.spec.ts › what the api answers about an organization › holds only the organization's own fields, its status and a closed reason code, and nothing about Azure, when it is deleting",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/answers-hold-no-cloud-detail.spec.ts › what the api answers about an organization › holds only the organization's own fields, its status and a closed reason code, and nothing about Azure, when it is deletion failed",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/answers-hold-no-cloud-detail.spec.ts › what the api answers about an organization › holds only a closed code, and nothing about Azure, in every error body about an organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/configuration-failure.spec.ts › an organization that failed because of its configuration › is answered with the stable reason and no text of its own: configuration missing",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/configuration-failure.spec.ts › an organization that failed because of its configuration › is answered with the stable reason and no text of its own: configuration unreadable",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/create.spec.ts › creating an organization › answers 201 with the name, the address name made from it and the status preparing, and no identifier",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/create.spec.ts › creating an organization › answers 422 with the code that tells the person to use letters or digits for a name that makes no address name, and creates nothing",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/create.spec.ts › creating an organization › answers 422 with the code of a kept address for a name that makes a word the product uses, and creates nothing",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/delete.spec.ts › deleting an organization › answers 404 with the code ORGANIZATION_NOT_FOUND for an address that names no organization and for text that is not an address name",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/delete.spec.ts › deleting an organization › answers 409 with the code ORGANIZATION_PREPARING for an organization still preparing, and removes neither it nor another organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/delete.spec.ts › deleting an organization › answers 409 with the code ORGANIZATION_HAS_PROJECTS for a ready organization that has a project, and removes neither",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/delete.spec.ts › deleting an organization › answers 204 for a ready organization with no project, then shows it deleting at its address and in the list, its name and address name still reserved, and another organization with a project untouched",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/delete.spec.ts › deleting an organization › answers 204 for a failed organization with no project, then shows it deleting at its address and in the list, its name and address name still reserved, and another organization with a project untouched",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "organization/lifecycle.spec.ts › an organization from its creation to its deletion › is deleted only when it is ready and has no project, and another organization can be created while it is deleting",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/address-name.spec.ts › creating a project from a name of non-Latin letters › answers 422 with the code that tells the person to use letters or digits",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › holds exactly the saved set, and saving the same set again changes nothing",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › refuses a saved set that holds a repository the connection does not reach and keeps the set it had",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › answers each chosen repository's full name and nothing else about it",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › refuses an exclusion in a repository the project has not chosen and keeps nothing",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › starts a repository chosen again with no exclusions, while the repositories that stayed keep theirs",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/chosen-repositories.spec.ts › the repositories a project analyses › records that repositories were saved once per change and holds no repository name in the audit log",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/code-host.spec.ts › connecting a project's code host through the broker › is answered with 204 and read as connected, with the key in no answer, when the code host accepts the credentials",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/code-host.spec.ts › connecting a project's code host through the broker › is answered with 422 CODE_HOST_REFUSED, the key removed and the project not connected, when the code host refuses the credentials",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/code-host.spec.ts › connecting a project's code host through the broker › is answered with 503 CODE_HOST_BUSY, the key removed and the project not connected, when the code host is busy",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 201 with the created project's name and address name, and no identifier of the project or the organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › lists the created project",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 409 with the code PROJECT_NAME_TAKEN for the name of another project in other letter case",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 400 for a name of more than 20 characters and creates no project",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_PREPARING for an organization still preparing and creates no project",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › creates a project in an organization whose preparation failed",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_DELETING for an organization whose status is deleting and creates no project",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/create.spec.ts › creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_DELETING for an organization whose status is deletion failed and creates no project",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › removes the project's key, connection and exclusions, and the project leaves the list so its name can be used again",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › answers 404 for a project already deleted and for an address that is not a project's address name",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › shows the status deleting and refuses every change to the project while its key is being removed",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › asks to remove the key again after a wait and the project leaves the list once removing it succeeds",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › shows deletion failed without asking again when the secret store refuses in a way only a person can fix, and Retry starts the removal again",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › makes one removal and records one entry when Delete is pressed twice at once",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › makes one removal and records one entry for the attempt when Retry is pressed twice at once",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › deleting a project and removing its secrets › holds an entry for each deletion that starts, fails or finishes, with the attempt number and, for a failure, the reason",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/delete.spec.ts › a deletion when the server restarts › carries on after the restart and the project leaves the list instead of staying deleting for ever",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › answers 204 and removes the key, after which the project reads as not connected and offers no repositories",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › answers 503 CODE_HOST_KEY_NOT_REMOVED and leaves the project connected when the key cannot be removed, and a retry then disconnects it",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › ends two disconnects at once in one disconnected state, both answered 204 and one entry recorded",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › keeps the two ids and lets the project connect again to the same installation",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › changes nothing and answers as for a project that does not exist when asked through another organization's address",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/disconnect-code-host.spec.ts › disconnecting a project's code host through the broker › is read from the project's audit log as one entry of kind code host disconnected, with no key in it",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/exclusions.spec.ts › the exclusions of a project › keeps a folder alone when it is excluded with files excluded inside it before, and lists nothing inside it once it is included again",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/exclusions.spec.ts › the exclusions of a project › answers a folder of a project of another organization exactly as it answers an unknown project, and changes nothing of that organization's exclusions",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/exclusions.spec.ts › the exclusions of a repository whose default branch changes › answers the same excluded paths when the repository's default branch is another branch later",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/folder.spec.ts › one folder of a repository of a project › answers the files and folders directly inside the folder by their own names, folders before files, each alphabetical ignoring case",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/folder.spec.ts › one folder of a repository of a project › answers no entries, and not a failure, for a repository that tracks nothing on its default branch",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/folder.spec.ts › one folder of a repository of a project › answers a failure with its code, and never an empty or shorter folder, when the level cannot be read, the host cut it short or the repository is no longer reached",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/folder.spec.ts › one folder of a repository of a project › leaves the project and its connection exactly as they were after the first level and a folder were read",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/folder.spec.ts › one folder of a repository of a project › answers a folder of a project of another organization exactly as it answers an unknown project and reads nothing from the code host",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/list.spec.ts › the project list › answers the organization's name and its projects, alphabetical ignoring case, including one just created",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › the projects of an organization addressed by name › lists each project with its name and address name and no identifier of the project or the organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › the projects of an organization addressed by name › answers one project with its name and address name and no identifier of the project or the organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › the projects of an organization addressed by name › creates a project from its name, answers its name and address name with no identifier, and lists it in the organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › the projects of an organization addressed by name › answers a project name the organization does not have as a project not found, including a name with capitals or spaces",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › two organizations that each have projects › lists only the organization's own projects, with no name or count from the other",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › two organizations that each have projects › answers a project of the other organization exactly as it answers an unknown project name, to opening it and to deleting it",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › two organizations that each have projects › creates a project of the same name as the other organization's, leaving the other organization's project unchanged",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/named.spec.ts › two organizations that each have projects › answers each organization's list with the name of the organization it acts for",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/no-organization.spec.ts › an address that names no organization › is refused as an organization not found for every call, and nothing is created or deleted in any organization",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/no-organization.spec.ts › an address that names no organization › is refused when a call names no organization at all, the way the removed addresses did, and nothing is acted on",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › lists exactly the repositories the code host reaches with their default branches, alphabetical by name ignoring case",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › reads the code host again on every request, so a changed installation shows its new set and a repository that left it is gone",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › lists all 250 repositories of a large installation, none cut off",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers an empty list, and not a failure, for an installation that reaches no repository",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers 503 CODE_HOST_BUSY and never an empty list when the code host is busy or unreachable",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers 422 CODE_HOST_REFUSED and never an empty list when the code host refuses the project's credentials",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers 422 CODE_HOST_GONE, told apart from a refusal and never an empty list, when the App was uninstalled or suspended",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers 409 CODE_HOST_NOT_CONNECTED and reads nothing from the code host for a project with no connection",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/repositories.spec.ts › the repositories a project's installation reaches › answers a project of another organization exactly as it answers an unknown project and reads nothing from the code host",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/status.spec.ts › a project's status › is configured in the list and in the project's own answer once its code host is connected",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "project/status.spec.ts › a project's status › needs setup in the list and in the project's own answer when no code host is connected, and again after it is disconnected",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "system/application-settings.spec.ts › the server's settings › stop the start with a message naming the setting and what to do when the environment is missing, and never print a secret",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "system/application-settings.spec.ts › the server's settings › stop the start the same way when the environment is neither development nor production, without repeating what was set",
+      "acs": [],
+      "passed": true
+    },
+    {
+      "title": "system/health.spec.ts › the api › answers /health while it can serve requests",
+      "acs": [],
+      "passed": true
+    }
+  ],
+  "thresholds": []
+}

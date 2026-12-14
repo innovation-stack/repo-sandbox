@@ -1,0 +1,12 @@
+{
+ "batch": "plan-review-8fc5cb75",
+ "agent": "review-delivery",
+ "job": "plan-review",
+ "brief": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/review-delivery.md",
+ "prompt": "You are the `review-delivery` agent. Read the shared brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/shared.md`, then your brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/review-delivery.md`. Named arguments: scriptsCommand=bun /Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/scripts, checkCommand=bun /Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/scripts/review-delivery.ts check '.artifacts/shape-and-deliver/story-412' 'plan', codebase=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0, checklistPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/references/review-checklist.md, briefPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/plan-review/brief.json, outputPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/plan-review/findings.jsonl, handBackPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/plan-review/hand-back.md",
+ "startedAt": "2026-11-16T10:09:13.244Z",
+ "endedAt": "2026-11-16T10:11:31.661Z",
+ "model": "sonnet",
+ "transcript": "a62c6719f8843c0fe",
+ "outcome": "finished"
+}

@@ -1,0 +1,557 @@
+{
+  "tests": [
+    {
+      "title": "journeys/choose-a-theme.spec.ts › Dark is the default › a person who never chose a theme sees the dark look whatever their system asks for, and Dark is the checked choice",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Da-6f02c--Dark-is-the-checked-choice/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › a project with no connection in a ready organization offers GitHub as the only code host and opens its steps when picked",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-7ab2f-opens-its-steps-when-picked/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › the project list and the invitation to create a first project both open the create form over the list",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video.webm"
+    },
+    {
+      "title": "journeys/create-an-organization.spec.ts › Create an organization with a name alone › a valid free name lands the person at the organization's address, made from the name, where its name and the status preparing show",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video.webm"
+    },
+    {
+      "title": "journeys/choose-a-theme.spec.ts › Choosing a theme applies it at once › Dark paints the dark colours and Light the light ones, whatever the system asks for",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Ch-99748-hatever-the-system-asks-for/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › the form shows the name rules and that a name cannot be changed, so to correct it the project is deleted and created again",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--bc270-s-deleted-and-created-again/video.webm"
+    },
+    {
+      "title": "journeys/create-an-organization.spec.ts › Create an organization with a name alone › a name another organization has, in other letter case, cannot be created, and the reason shows beside the field and it stays typed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-an-organiz-17a19-he-field-and-it-stays-typed/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › the person who enters the credentials is shown the project as connected to GitHub with the ids",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-084a6-cted-to-GitHub-with-the-ids/video.webm"
+    },
+    {
+      "title": "journeys/choose-a-theme.spec.ts › The choice is kept and shows from the first paint › after a reload the Light choice is shown, and was already applied when the page was parsed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Th-6552d-ed-when-the-page-was-parsed/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › a name taken by another project in other letter case cannot be created, and the reason shows beside the field and it stays typed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--19615-he-field-and-it-stays-typed/video.webm"
+    },
+    {
+      "title": "journeys/create-an-organization.spec.ts › Create an organization with a name alone › when the server cannot store the organization the form says so above its buttons, stays open and does not leave the start",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-an-organiz-768cb-nd-does-not-leave-the-start/video.webm"
+    },
+    {
+      "title": "journeys/choose-a-theme.spec.ts › The choice is kept and shows from the first paint › after a reload the Dark choice is shown, and was already applied when the page was parsed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Th-13949-ed-when-the-page-was-parsed/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › connecting a project shows it as configured, and disconnecting it as needing setup, in its row of the Projects tab and in its own tab alike",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-4c34b-ab-and-in-its-own-tab-alike/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › a valid free name opens the new project in its own tab, titled with its name",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--a71f1-wn-tab-titled-with-its-name/video.webm"
+    },
+    {
+      "title": "journeys/choose-a-theme.spec.ts › The choice is kept and shows from the first paint › after a reload the System choice is shown, and was already applied when the page was parsed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Th-d97cb-ed-when-the-page-was-parsed/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › a connected project never shows the private key, not when it is returned to nor in its page",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-e8554-returned-to-nor-in-its-page/video.webm"
+    },
+    {
+      "title": "journeys/choose-a-theme.spec.ts › System follows the person's system › with System chosen, the frame turns dark when the system does, with no reload",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-choose-a-theme-Sy-eb7a6--system-does-with-no-reload/video.webm"
+    },
+    {
+      "title": "journeys/delete-a-project.spec.ts › A project deleted from its tab › the Projects tab shows the project deleting, then without it once it is gone, and its tab closes",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-a-project--d2acd--is-gone-and-its-tab-closes/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › a code host that refuses the credentials or is busy is explained in plain words, the key is emptied and the project stays unconnected",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-6ab67-e-project-stays-unconnected/video.webm"
+    },
+    {
+      "title": "journeys/delete-a-project.spec.ts › Delete a project › asks for a confirmation that names the project and changes nothing until it is confirmed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-a-project--24468-thing-until-it-is-confirmed/video.webm"
+    },
+    {
+      "title": "journeys/delete-an-organization.spec.ts › Delete an organization › says how many projects to delete first and offers no Delete while the organization has a project",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-an-organiz-89705--organization-has-a-project/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › each created project opens in a tab placed first after the Projects tab, and the tabs already open stay",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--60da0--the-tabs-already-open-stay/video.webm"
+    },
+    {
+      "title": "journeys/delete-an-organization.spec.ts › Delete an organization › opens a confirmation that names the organization and says it cannot be undone, enables Delete organization only for the exact name, and keeps everything when cancelled or escaped",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-an-organiz-ebed1-g-when-cancelled-or-escaped/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › a project whose deletion started meanwhile is explained when connecting is refused, and nothing is connected",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-e426d-ed-and-nothing-is-connected/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › a name of non-Latin letters that the name rules accept is explained on the form and creates nothing",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--25b22-he-form-and-creates-nothing/video.webm"
+    },
+    {
+      "title": "journeys/delete-a-project.spec.ts › Delete a project › keeps the person on the project's page, which shows deleting and offers nothing to change, until the project is gone and its tab closes",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-a-project--5608d--is-gone-and-its-tab-closes/video.webm"
+    },
+    {
+      "title": "journeys/delete-an-organization.spec.ts › Delete an organization › offers no Delete while the organization is preparing and says when it comes, then offers it once it is ready",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-an-organiz-8df4b--offers-it-once-it-is-ready/video.webm"
+    },
+    {
+      "title": "journeys/connect-a-code-host.spec.ts › Connect a code host › an organization that is still being prepared shows that it is being prepared and offers no way to submit credentials",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-connect-a-code-ho-de86b-o-way-to-submit-credentials/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › is unavailable while the organization is preparing, and says why",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--3a47f-n-is-preparing-and-says-why/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › is unavailable while the organization is being deleted, and says why",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--5b395--being-deleted-and-says-why/video.webm"
+    },
+    {
+      "title": "journeys/disconnect-the-code-host.spec.ts › Disconnect the code host › choosing to disconnect asks for confirmation that says what goes, what stays, that deleting the project removes everything and that nothing on GitHub changes",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-disconnect-the-co-2ffe5-t-nothing-on-GitHub-changes/video.webm"
+    },
+    {
+      "title": "journeys/disconnect-the-code-host.spec.ts › Disconnect the code host › confirming disconnects the project: no repositories are shown and Connect to GitHub is offered again",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-disconnect-the-co-bee8a--to-GitHub-is-offered-again/video.webm"
+    },
+    {
+      "title": "journeys/create-a-project.spec.ts › Create a project with a name alone › shows why a create is refused when the page was out of date, and creates nothing",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-create-a-project--18219-of-date-and-creates-nothing/video.webm"
+    },
+    {
+      "title": "journeys/disconnect-the-code-host.spec.ts › Disconnect the code host › a key that cannot be removed is explained with Try again, the project stays connected, and trying again disconnects it",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-disconnect-the-co-932c3-trying-again-disconnects-it/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › choosing a repository opens a panel on the right, as tall as the window, headed with the repository and the default branch, and the list of repositories stays as it was",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-6b720-epositories-stays-as-it-was/video.webm"
+    },
+    {
+      "title": "journeys/delete-a-project.spec.ts › Delete a project › shows deletion failed with Retry and nothing else to change, and Retry shows deleting again until the project is gone",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-a-project--a175e-n-until-the-project-is-gone/video.webm"
+    },
+    {
+      "title": "journeys/disconnect-the-code-host.spec.ts › Disconnect the code host › a disconnection that could not be finished says the key may already be deleted, with Try again, and trying again finishes it",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-disconnect-the-co-cf662-nd-trying-again-finishes-it/video.webm"
+    },
+    {
+      "title": "journeys/delete-a-project.spec.ts › Delete a project › keeps the project as it was and still listed when the confirmation is cancelled",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-a-project--a6d76-e-confirmation-is-cancelled/video.webm"
+    },
+    {
+      "title": "journeys/delete-an-organization.spec.ts › Delete an organization › shows a failed deletion in the confirmation and tries again when Delete is pressed again, then shows the organization deleting on its page, and leaves the person on the list of organizations without it, which shows its empty state, once its removal is over",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-an-organiz-81e7f-te-once-its-removal-is-over/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › opening a folder shows its own loading state at once and then its files and folders directly inside it, folders before files, while the rest of the tree stays usable",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-2f486-st-of-the-tree-stays-usable/video.webm"
+    },
+    {
+      "title": "journeys/navigate-the-application.spec.ts › An open navigation shows an icon and a name, and the choice is remembered › open it shows an icon and a name, folded it is a rail of icons, and it opens again",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-navigate-the-appl-b3819-of-icons-and-it-opens-again/video.webm"
+    },
+    {
+      "title": "journeys/open-a-project.spec.ts › A project opens in a tab of its organization › a saved address of a project opens the workspace with the project's tab shown, with Delete in its Danger zone",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-a-project-A--4344e-h-Delete-in-its-Danger-zone/video.webm"
+    },
+    {
+      "title": "journeys/navigate-the-application.spec.ts › A narrow window starts folded and opens as an overlay › it opens over the page, and closes on Escape and on picking an organization",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-navigate-the-appl-0e2bf--on-picking-an-organization/video.webm"
+    },
+    {
+      "title": "journeys/delete-an-organization.spec.ts › Delete an organization › deletes a ready organization through the real server, which shows it deleting on its page with its name still reserved",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-delete-an-organiz-7a32e-ith-its-name-still-reserved/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a folder with 10,000 files directly inside it draws only the rows in view while it is scrolled through, and every file can be reached by keyboard",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-55bb3--can-be-reached-by-keyboard/video.webm"
+    },
+    {
+      "title": "journeys/open-a-project.spec.ts › Opening a project from the list › opening a project from the list adds a tab titled with its name, with a loading state until its content arrives, and the Projects tab stays one click away",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-a-project-Op-2eff1-ts-tab-stays-one-click-away/video.webm"
+    },
+    {
+      "title": "journeys/open-an-organization.spec.ts › Opening an organization from the start › picking an organization from the list lands at its address and lists its projects",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-an-organizat-e2edc-ress-and-lists-its-projects/video.webm"
+    },
+    {
+      "title": "journeys/navigate-the-application.spec.ts › The choice is remembered › a folded navigation is still a rail after a reload, and an opened one is open",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-navigate-the-appl-385a2-d-and-an-opened-one-is-open/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a repository that tracks nothing shows the no-data state with its icon and a short explanation",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-29570-con-and-a-short-explanation/video.webm"
+    },
+    {
+      "title": "journeys/open-a-project.spec.ts › An unknown organization says so › an old address by identifier says the address does not exist and leads back to the start",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-a-project-An-76135-and-leads-back-to-the-start/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › Every screen shows the frame › the first page shows a navigation area, a header with the organization's name and a content area",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-1b911-n-s-name-and-a-content-area/video.webm"
+    },
+    {
+      "title": "journeys/navigate-the-application.spec.ts › A key folds and opens the navigation › Control or Command and B fold and open it on a wide window, and open and close the overlay on a narrow one",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-navigate-the-appl-a6fc4-the-overlay-on-a-narrow-one/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a level that cannot be read, that the host cut short or that the installation no longer reaches shows an error for that level with a retry, never an empty folder, while every other level keeps working",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-f0328-y-other-level-keeps-working/video.webm"
+    },
+    {
+      "title": "journeys/open-a-project.spec.ts › A project that fails shows its failure in its own tab › a project that does not exist or cannot be loaded shows the reason and the way to try again in its tab, while the header, the navigation, the project list and the other tabs keep working",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-a-project-A--c7d25-the-other-tabs-keep-working/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › Opening an organization shows its project list › with no project, a no-data state invites the person to create a first project",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-bb90b-n-to-create-a-first-project/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › an organization's page shows its status as preparing, ready or failed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-235a7-s-preparing-ready-or-failed/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › Opening an organization shows its project list › when the storage cannot be reached, the project list shows the message for that failure and a Try again control",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-41b4d-ure-and-a-Try-again-control/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › a connected project whose installation reaches 45 repositories shows the first 20 A to Z with none chosen and moves through the rest 20 at a time",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-3b491-rough-the-rest-20-at-a-time/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › the panel opens from the list, moves through its entries and opens and closes folders by keyboard alone, keeps the keyboard inside, returns focus to the repository, and a screen reader hears each entry's name, kind and whether a folder is open",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-29732-nd-whether-a-folder-is-open/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › a failed organization's page shows failed with the reason it failed, in words, and nothing else of the failure",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-9182e-nothing-else-of-the-failure/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › an organization's page tells in the catalog's words what is happening and what to do, with no ids, addresses or Azure names, when its status is deleting",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-35733-when-its-status-is-deleting/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › Opening an organization shows the project list while it loads › while the projects load, the list shows a loading status in place of the no-data and failed-load states, then the rows",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-4c6f7-d-load-states-then-the-rows/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a file or folder is excluded with one click on the mark in front of it and included with one click, each shown at once with no reason asked and no confirmation, before the save is answered",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-8b289-before-the-save-is-answered/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › typing in the search shows only the repositories whose name matches, 20 at a time, and clearing it brings the full list back",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-ed9f5-t-brings-the-full-list-back/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › an organization's page tells in the catalog's words what is happening and what to do, with no ids, addresses or Azure names, when its status is deletion failed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-30df5-s-status-is-deletion-failed/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a folder excluded shows the red mark on everything inside it at once, opened before or not, even with 10,000 files in it, and including the folder clears the marks inside",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-c91a0-der-clears-the-marks-inside/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › a repository chosen or unchosen stays as made while the person changes page or search, and the count of chosen repositories stays shown",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-bf7f7-en-repositories-stays-shown/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › a failed organization's page tells in the catalog's words what happened and what to do when its configuration failed: configuration missing",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-9ff8c-ailed-configuration-missing/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › The screens hold on a narrow window › on a narrow window the project list, a project's tab, its confirmation window and the create form window fit the width and pass the accessibility check",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › saving makes exactly the chosen repositories the project's repositories, A to Z, and a project with none chosen says so with the way to choose",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-ed216-s-so-with-the-way-to-choose/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › a failed organization's page tells in the catalog's words what happened and what to do when its configuration failed: configuration unreadable",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-4c355-ed-configuration-unreadable/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › what was excluded still shows as excluded after the panel is closed and opened again and after the project's tab is left and opened again",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-2e783-ab-is-left-and-opened-again/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › The start of the application lists the organizations › opening the application lists the organizations by name, each opening at its own address",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-09d47--opening-at-its-own-address/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › the person opens the step again, adds one repository, removes one and saves, and the project's repositories are the new choice",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-b5a44-sitories-are-the-new-choice/video.webm"
+    },
+    {
+      "title": "journeys/open-the-application.spec.ts › The start of the application lists the organizations › with no organization the start says there are none and offers Create organization",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-open-the-applicat-b97be--offers-Create-organization/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a change that cannot be saved returns its mark to what was saved, shows an error with a retry above the tree, and the retry makes the change again",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-1c2c1-etry-makes-the-change-again/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › an open page of a preparing organization shows the new status when it turns ready or failed, without a manual reload: it turns ready",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-3b66b-anual-reload-it-turns-ready/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › the files of a repository the project has not chosen cannot be opened, and once it is chosen they can",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-aa855--once-it-is-chosen-they-can/video.webm"
+    },
+    {
+      "title": "journeys/work-on-several-projects.spec.ts › Several projects stay open in tabs › opening a second project shows both tabs and the Projects tab, switches between them, and shows each project's own content",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-work-on-several-p-3e6b7--each-project-s-own-content/video.webm"
+    },
+    {
+      "title": "journeys/see-an-organization-s-status.spec.ts › See an organization's status › an open page of a preparing organization shows the new status when it turns ready or failed, without a manual reload: it turns failed",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-an-organizati-423f6-nual-reload-it-turns-failed/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › with only a keyboard and a screen reader the person searches, moves between pages, chooses, unchooses and saves, and the count is announced as a status",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-8f279-nt-is-announced-as-a-status/video.webm"
+    },
+    {
+      "title": "journeys/work-on-several-projects.spec.ts › Several projects stay open in tabs › a project already open is brought forward by its icon or its link and never gets a second tab, and the icon of another project leaves the person on the current tab",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-work-on-several-p-27e89-e-person-on-the-current-tab/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a repository the installation does not reach shows none of its exclusions and none is asked for, and when it is reached again the same exclusions show",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-0cf82-in-the-same-exclusions-show/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › refreshing the list after the installation changed shows the new set of available repositories and a repository that left the installation is gone from the choice",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-426d8-ion-is-gone-from-the-choice/video.webm"
+    },
+    {
+      "title": "journeys/work-on-several-projects.spec.ts › Several projects stay open in tabs › closing the active project tab shows the next open tab, or the Projects tab when none is left, and the Projects tab has no close control",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-work-on-several-p-e0035-ts-tab-has-no-close-control/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › a folder with something excluded inside it shows as partly excluded, opened or not, a click or X on it includes everything inside, and a further click excludes the folder",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-51581-r-click-excludes-the-folder/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › a code host that is busy is explained in plain words with a retry, never as an empty list, and trying again shows the repositories",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-a4463-gain-shows-the-repositories/video.webm"
+    },
+    {
+      "title": "journeys/work-on-several-projects.spec.ts › Several projects stay open in tabs › selecting a tab changes the address, and a reload or the same address elsewhere shows the same tabs with the same one active",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-work-on-several-p-ab23a-bs-with-the-same-one-active/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › excluding the last included thing of an opened folder excludes the folder and each folder above it with nothing left included, and never for a folder not opened",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-d106f-ver-for-a-folder-not-opened/video.webm"
+    },
+    {
+      "title": "journeys/see-the-repositories-the-installation-reaches.spec.ts › See the repositories the installation reaches › a project with no connection shows no repositories to choose and nothing is read from the code host",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-see-the-repositor-c0a17--is-read-from-the-code-host/video.webm"
+    },
+    {
+      "title": "journeys/work-on-several-projects.spec.ts › Several projects stay open in tabs › the tabs can be reached, switched to and closed with the keyboard alone, and a screen reader hears the tabs and which one is active",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-work-on-several-p-24b7a-abs-and-which-one-is-active/video.webm"
+    },
+    {
+      "title": "journeys/exclude-files-and-folders-from-analysis.spec.ts › Exclude files and folders from analysis › an exclusion of a file the repository no longer has still shows its folder as partly excluded",
+      "acs": [],
+      "passed": true,
+      "video": "artifacts/journeys-exclude-files-and-9bd92-s-folder-as-partly-excluded/video.webm"
+    }
+  ],
+  "thresholds": []
+}

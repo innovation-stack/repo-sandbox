@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="36" failures="0" errors="0" time="0.056417709">
+    <testsuite name="src/features/organization/organization-details.test.tsx" timestamp="2026-11-16T14:08:38.562Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.027553875">
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; show no cloud resource detail when the organization is preparing" time="0.020452459">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; show no cloud resource detail when the organization is ready" time="0.002171708">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; show no cloud resource detail when the organization is failed" time="0.000801583">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; show no cloud resource detail when the organization is deleting" time="0.000503625">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; show no cloud resource detail when the organization is deletion failed" time="0.000595">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; shows the general word for a status it has no word for, never the status itself" time="0.000805">
+        </testcase>
+        <testcase classname="src/features/organization/organization-details.test.tsx" name="an organization&apos;s details &gt; shows the general reason for a reason it has no words for, never the code itself" time="0.000680042">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/project/answers-by-name.test.ts" timestamp="2026-11-16T14:08:38.563Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.006372417">
+        <testcase classname="src/features/project/answers-by-name.test.ts" name="an organization and its projects are read, and a project opened and deleted, by address names alone, each project keeping the address name the api gives it" time="0.004898666">
+        </testcase>
+        <testcase classname="src/features/project/answers-by-name.test.ts" name="a folder is read by the project&apos;s address names and the repository&apos;s full name, the first level with no folder, and each entry is told by its kind" time="0.000292166">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/project/name-rules.test.ts" timestamp="2026-11-16T14:08:38.563Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.006816959">
+        <testcase classname="src/features/project/name-rules.test.ts" name="each rule of the domain&apos;s project name maps to its own reason" time="0.005751541">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/project/repository-choice/state.test.ts" timestamp="2026-11-16T14:08:38.563Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="0.003980458">
+        <testcase classname="src/features/project/repository-choice/state.test.ts" name="45 repositories come 20 at a time, the last page holds the rest, and a page past either end is the nearest one" time="0.00255075">
+        </testcase>
+        <testcase classname="src/features/project/repository-choice/state.test.ts" name="a search keeps the repositories whose name contains it whatever the case, and is blank-proof" time="0.000327916">
+        </testcase>
+        <testcase classname="src/features/project/repository-choice/state.test.ts" name="ticks survive searching and paging, opening starts from what the project keeps, and a repository no longer reached is found among the ticks" time="0.000354916">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/project/repository-files/model.test.ts" timestamp="2026-11-16T14:08:38.564Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.003926916">
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what is excluded &gt; marks a line a folder above it covers, however deep, and leaves the others alone" time="0.00141725">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what is excluded &gt; drops what was excluded inside a folder when the folder is excluded, so including it again shows nothing inside" time="0.000596083">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what is excluded &gt; keeps nothing for a path inside an excluded folder, as the api does" time="0.000087417">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what is excluded &gt; marks every folder above an excluded path as partly excluded, however deep, and no other" time="0.000153666">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what a click on a line changes &gt; includes an excluded line, and excludes then includes a partly excluded folder so what is inside is cleared" time="0.000147417">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what a click on a line changes &gt; excludes the folder instead when the last included thing of a read folder is excluded, and the folder above it in turn" time="0.00024425">
+        </testcase>
+        <testcase classname="src/features/project/repository-files/model.test.ts" name="what a click on a line changes &gt; excludes only the line when something in its folder stays included, its level is not read or it is the top level" time="0.000142375">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/error-message.test.ts" timestamp="2026-11-16T14:08:38.564Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="0.002417334">
+        <testcase classname="src/lib/error-message.test.ts" name="errorMessage &gt; shows the message of a known code" time="0.001176083">
+        </testcase>
+        <testcase classname="src/lib/error-message.test.ts" name="errorMessage &gt; shows the generic message for { code: &apos;A_CODE_ADDED_LATER&apos; }" time="0.000101417">
+        </testcase>
+        <testcase classname="src/lib/error-message.test.ts" name="errorMessage &gt; shows the generic message for { code: 503 }" time="0.000062125">
+        </testcase>
+        <testcase classname="src/lib/error-message.test.ts" name="errorMessage &gt; shows the generic message for [Error: fetch failed]" time="0.000063875">
+        </testcase>
+        <testcase classname="src/lib/error-message.test.ts" name="errorMessage &gt; shows the generic message for undefined" time="0.000062209">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/sidebar-state.test.ts" timestamp="2026-11-16T14:08:38.565Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="0.001704583">
+        <testcase classname="src/lib/sidebar-state.test.ts" name="whether the navigation starts open &gt; is open with no cookie, or none of the sidebar&apos;s" time="0.000813917">
+        </testcase>
+        <testcase classname="src/lib/sidebar-state.test.ts" name="whether the navigation starts open &gt; follows the sidebar&apos;s own cookie among others" time="0.000131709">
+        </testcase>
+        <testcase classname="src/lib/sidebar-state.test.ts" name="whether the navigation starts open &gt; is open for a value the sidebar did not write" time="0.000076334">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/theme.test.ts" timestamp="2026-11-16T14:08:38.565Z" hostname="IN-MMQW7L2X3J.local" tests="8" failures="0" errors="0" skipped="0" time="0.003645167">
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; reads light as it was kept" time="0.000792">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; reads dark as it was kept" time="0.000079166">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; reads system as it was kept" time="0.000231209">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; reads dark when nothing is kept, a value the app did not write, or storage is blocked" time="0.000252292">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; keeps a choice under the key the first-paint script reads, and survives blocked storage" time="0.000870292">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="the kept theme &gt; tells a theme from anything else" time="0.000122917">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="applying a theme &gt; sets data-theme for light and dark" time="0.000096458">
+        </testcase>
+        <testcase classname="src/lib/theme.test.ts" name="applying a theme &gt; removes data-theme for system, so the CSS follows the system" time="0.000060334">
+        </testcase>
+    </testsuite>
+</testsuites>

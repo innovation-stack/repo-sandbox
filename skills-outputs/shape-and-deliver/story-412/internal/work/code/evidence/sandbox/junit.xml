@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="64" failures="0" errors="0" time="0.720442543">
+    <testsuite name="__tests__/labelled-resources.test.ts" timestamp="2026-11-16T11:39:32.834Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="0.0241545">
+        <testcase classname="__tests__/labelled-resources.test.ts" name="the labels of a Run&apos;s resources &gt; refuse a create without its required labels and name the missing label: sandbox" time="0.013336583">
+        </testcase>
+        <testcase classname="__tests__/labelled-resources.test.ts" name="the labels of a Run&apos;s resources &gt; refuse a create without its required labels and name the missing label: volume" time="0.001050333">
+        </testcase>
+        <testcase classname="__tests__/labelled-resources.test.ts" name="the labels of a Run&apos;s resources &gt; are named as the Azure rule names them, whichever provider holds the sandbox" time="0.00020425">
+        </testcase>
+        <testcase classname="__tests__/labelled-resources.test.ts" name="the labels of a Run&apos;s resources &gt; find the sandbox of a Run by its run label, and nothing of another Run" time="0.006694042">
+        </testcase>
+        <testcase classname="__tests__/labelled-resources.test.ts" name="the labels of a Run&apos;s resources &gt; find the sandboxes of an organization by its label, and none of another organization" time="0.001569458">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/sandbox-door.test.ts" timestamp="2026-11-16T11:39:32.834Z" hostname="IN-MMQW7L2X3J.local" tests="10" failures="0" errors="0" skipped="0" time="0.03229125">
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox made for a Run &gt; is made with open outbound traffic and a rule for each key&apos;s host in the creating call, and read back before anything runs" time="0.012330459">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox made for a Run &gt; carries a key&apos;s rule as the name of a secret and never holds the secret&apos;s value" time="0.007867">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox made for a Run &gt; is offered no way to open a port, take a snapshot, commit an image, stop or suspend it" time="0.000483083">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a customer&apos;s sandbox group &gt; is the only place its sandbox is made, and another customer&apos;s group is reached only by its own address" time="0.001139792">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a customer&apos;s sandbox group &gt; cannot be reached at an address that is not a sandbox group&apos;s, so nothing else can be made or asked" time="0.000610791">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox used for work &gt; is still there when the work succeeds, fails or is interrupted" time="0.002407625">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox used for work &gt; keeps the Run&apos;s secrets in the group before the sandbox is made, and with it after the work" time="0.002515583">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox used for work &gt; makes no sandbox and runs no work when it cannot be made, and leaves none of the Run&apos;s secrets" time="0.001581708">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox used for work &gt; records once that it exists" time="0.000832917">
+        </testcase>
+        <testcase classname="__tests__/sandbox-door.test.ts" name="a sandbox used for work &gt; records a sandbox it finds, before the work" time="0.000949667">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/service-api.test.ts" timestamp="2026-11-16T11:39:32.835Z" hostname="IN-MMQW7L2X3J.local" tests="8" failures="0" errors="0" skipped="0" time="0.02648475">
+        <testcase classname="__tests__/service-api.test.ts" name="a command in a sandbox &gt; is reported still running, and not as failed, when it runs past the service&apos;s 600 seconds" time="0.009533667">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a command in a sandbox &gt; is refused, saying so, when its output passes 1 MiB" time="0.002768958">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a file written into a sandbox &gt; is refused before anything is sent when it is larger than 1 GB" time="0.00141925">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a sandbox made for a run &gt; is still there when the call that made it has ended, whether its work succeeded or failed" time="0.001949167">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a sandbox made for a run &gt; is made from its image with its size, network connection, labels and mount, and a mount past 90 seconds ends with a named reason" time="0.004341791">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a sandbox made for a run &gt; is created with its egress policy set, one transform rule per key naming the exact host, path and method, and a key with no path is refused" time="0.002201458">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="a refusal the service gives with nothing in it &gt; names the version, route and token audience the call was set up with, and is not an empty failure" time="0.001346458">
+        </testcase>
+        <testcase classname="__tests__/service-api.test.ts" name="every operation of the sandbox layer &gt; is answered by a real answer of the service recorded for the same route and version" time="0.001554334">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/azure-sandboxes.test.ts" timestamp="2026-11-16T11:39:32.836Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.017158084">
+        <testcase classname="src/azure-sandboxes.test.ts" name="the sandbox provider opened at an organization&apos;s group &gt; is opened once for each address and reaches only that address&apos;s group" time="0.01341325">
+        </testcase>
+        <testcase classname="src/azure-sandboxes.test.ts" name="the sandbox provider opened at an organization&apos;s group &gt; refuses an address that is not a sandbox group&apos;s, so no token can be sent anywhere else" time="0.002612333">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/interface-imports.test.ts" timestamp="2026-11-16T11:39:32.837Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.004654084">
+        <testcase classname="src/interface-imports.test.ts" name="the sandbox layer&apos;s interface files &gt; import nothing of the Azure layer, an Azure SDK or an Azure provider" time="0.003642292">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/providers/azure-sandbox-service.test.ts" timestamp="2026-11-16T11:39:32.837Z" hostname="IN-MMQW7L2X3J.local" tests="38" failures="0" errors="0" skipped="0" time="0.615699875">
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="opening a sandbox group &gt; reads its data plane from Azure and sends every call there, at the pinned version" time="0.005394458">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="opening a sandbox group &gt; refuses a data plane that is not the service&apos;s own host, so no token goes anywhere else" time="0.001984791">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="opening a sandbox group &gt; accepts only a sandbox group&apos;s id as a place to send a token" time="0.000149083">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; sends the image, size, labels, network, mount and egress policy, outbound open, as the recording did, in one call" time="0.004491834">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; writes one transform rule per key naming its host, path and method, as the recorded rule is spelled" time="0.001170833">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when a rule is missing in what the service holds" time="0.001040084">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when outbound traffic is closed in what the service holds" time="0.000621042">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when a port is open in what the service holds" time="0.001019042">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when it has an identity in what the service holds" time="0.000706916">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when the mount was dropped in what the service holds" time="0.005636334">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; deletes the sandbox and runs nothing when a label was dropped in what the service holds" time="0.000853584">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; ends a create whose mount hangs past 90 seconds with a named reason, and never repeats it" time="0.000932958">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="making a sandbox &gt; is refused as misconfigured when the service refuses the image or the size" time="0.004223667">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="finding sandboxes by a label &gt; asks the service for the sandboxes that carry the label, and keeps only those it answers that do" time="0.001031084">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="finding sandboxes by a label &gt; finds none when the service holds none that carry it" time="0.000821542">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; sends one quoted shell line to the service&apos;s own route and gives back what it printed" time="0.001380458">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; gives back a command&apos;s own failure as finished with its exit code" time="0.000825583">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; reports a command still running when the service ends the call at 600 seconds, and not as failed" time="0.000740167">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; refuses to rely on an output past 1 MiB and says so, and takes one of exactly 1 MiB" time="0.003133625">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; tells a stopped or gone sandbox apart from an outage" time="0.001919583">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="running a command &gt; never repeats a command the service did not answer, as it may have started" time="0.00047875">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="files in a sandbox &gt; writes a file as its bytes, making its folders" time="0.001567875">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="files in a sandbox &gt; refuses a file larger than 1 GB before sending anything" time="0.000436291">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="files in a sandbox &gt; reads the service&apos;s own refusal of a file too large as too large" time="0.001728916">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="files in a sandbox &gt; reads a file byte for byte, and says when it is missing" time="0.002139834">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="files in a sandbox &gt; lists a folder as files and folders" time="0.002239959">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="the group&apos;s secrets &gt; puts a secret&apos;s value in the body the service takes, under a name it accepts" time="0.002039292">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="the group&apos;s secrets &gt; refuses a name longer than the service&apos;s 64 characters before sending it" time="0.000324584">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="the group&apos;s secrets &gt; deletes a secret, and one already gone, but not one a sandbox&apos;s rule still names" time="0.003079209">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service refuses &gt; names the version, route and token audience it was set up with when the service answers 401 with nothing" time="0.002226333">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service refuses &gt; holds ids and counts and never the command, the path, the output or the service&apos;s words" time="0.000487208">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service refuses &gt; is tried again for two minutes when the service refuses a group that has just become ready" time="0.055196167">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service refuses &gt; tells a refusal of a group made ten minutes ago at the first attempt, as its role is wrong" time="0.001879">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service is too busy for or does not answer &gt; repeats a call refused as busy after the wait asked, and one answered 5xx, until it is answered" time="0.051745541">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service is too busy for or does not answer &gt; repeats a call that may run twice while it goes unanswered, and ends it as unreachable once that gives up" time="0.055077917">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service is too busy for or does not answer &gt; repeats a create or a command refused as busy, as the service did nothing, but not one answered 503" time="0.18698075">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="a call the service is too busy for or does not answer &gt; refuses a command whose answer was cut off at the read limit as too large" time="0.000924">
+        </testcase>
+        <testcase classname="src/providers/azure-sandbox-service.test.ts" name="the request to a service that never answers &gt; is aborted when its time is up, instead of waiting for ever" time="0.206845208">
+        </testcase>
+    </testsuite>
+</testsuites>

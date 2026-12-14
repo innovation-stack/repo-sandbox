@@ -1,0 +1,35 @@
+{
+  "id": "357",
+  "kind": "technical",
+  "title": "Give each organization a file store the sandboxes can mount",
+  "criteria": [
+    {
+      "ac": "AC-1",
+      "text": "Given a new organization with its own network, when its file store is prepared, then its storage account is default-deny with shared-key access off, and its container, subnet rule, volume and data role exist."
+    },
+    {
+      "ac": "AC-2",
+      "text": "Given two prepared organizations, when each is read back from the cloud, then its storage account's network rule names its own subnet and no other, and its volume is of its own sandbox group."
+    },
+    {
+      "ac": "AC-3",
+      "text": "Given two prepared organizations, when a sandbox of one tries to reach the other's storage, then it is refused at the network and by the other's role."
+    },
+    {
+      "ac": "AC-4",
+      "text": "Given a prepared organization, when it is prepared again, then nothing changes."
+    },
+    {
+      "ac": "AC-5",
+      "text": "Given a wrong setting anywhere in the chain or a role not yet applied, when the test mount hangs, then it is cut off at 90 seconds and the organization is not marked ready, with the reason `timeout`."
+    },
+    {
+      "ac": "AC-6",
+      "text": "Given this story's live checks, when the live check is run from the command line, then it reads back the organization's file store, its rule and its connection and checks they are gone after the organization is removed."
+    },
+    {
+      "ac": "AC-7",
+      "text": "Given this story's tests, when they run, then each reaches the real cloud and none uses an in-memory implementation or a stand-in."
+    }
+  ]
+}

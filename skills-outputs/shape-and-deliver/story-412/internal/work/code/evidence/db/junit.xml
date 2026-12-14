@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="103" failures="0" errors="0" time="28.651924919">
+    <testsuite name="__tests__/audit-log/audit-log.test.ts" timestamp="2026-11-16T11:35:26.277Z" hostname="IN-MMQW7L2X3J.local" tests="4" failures="0" errors="0" skipped="0" time="1.660385292">
+        <testcase classname="__tests__/audit-log/audit-log.test.ts" name="the audit log &gt; holds no entry for a project change that fails part way" time="0.056945709">
+        </testcase>
+        <testcase classname="__tests__/audit-log/audit-log.test.ts" name="the audit log &gt; refuses an entry whose kind or reason is outside the closed sets" time="0.007389125">
+        </testcase>
+        <testcase classname="__tests__/audit-log/audit-log.test.ts" name="the audit log &gt; refuses to change, remove or empty an existing entry, even for the account that created the database" time="0.009823458">
+        </testcase>
+        <testcase classname="__tests__/audit-log/audit-log.test.ts" name="the audit log &gt; holds nothing of another organization when an organization reads its own" time="0.036678209">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/cloud-resources.test.ts" timestamp="2026-11-16T11:35:26.278Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.654821584">
+        <testcase classname="__tests__/organization/cloud-resources.test.ts" name="an organization&apos;s cloud resources &gt; keep the first address when the same kind is recorded twice, and another organization sees none of them" time="0.038556583">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-configuration-limits.test.ts" timestamp="2026-11-16T11:35:26.279Z" hostname="IN-MMQW7L2X3J.local" tests="6" failures="0" errors="0" skipped="0" time="1.1195025">
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; is created with the organization, in the same transaction, with the defaults, and no organization is left without one" time="0.023830625">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; holds explicit numbers with their units and no mode, no named size and no override" time="0.016093917">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; refuses a value that is zero, negative or beyond what the platform allows, whichever number it is" time="0.017818042">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; keeps the cloud and the region of an organization&apos;s placement and no size" time="0.008781458">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; is removed with its organization, and the audit log still records the removal" time="0.052406584">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-limits.test.ts" name="an organization&apos;s configuration in the database &gt; offers no way in to change a value: the reader only reads and the directory has no change of it" time="0.001676208">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-configuration-migration.test.ts" timestamp="2026-11-16T11:35:26.279Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.987097417">
+        <testcase classname="__tests__/organization/organization-configuration-migration.test.ts" name="the migration that gives organizations their configuration &gt; gives each organization that exists when it runs a configuration with the defaults, and removes the size from placements" time="0.904887667">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-configuration-settings-removal.test.ts" timestamp="2026-11-16T11:35:26.279Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="1.633990458">
+        <testcase classname="__tests__/organization/organization-configuration-settings-removal.test.ts" name="removing the assumed sandbox settings from a database that holds them &gt; leaves an organization that stored the settings openable and working, with the settings gone" time="0.00906875">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-settings-removal.test.ts" name="removing the assumed sandbox settings from a database that holds them &gt; keeps every other column and value of the configuration and drops only the removed settings" time="0.000154167">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-configuration-unavailable.test.ts" timestamp="2026-11-16T11:35:26.280Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="1.037280209">
+        <testcase classname="__tests__/organization/organization-configuration-unavailable.test.ts" name="reading an organization&apos;s configuration that is not usable &gt; fails with a named error when the organization has no configuration" time="0.010637959">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration-unavailable.test.ts" name="reading an organization&apos;s configuration that is not usable &gt; fails with a named error when the stored configuration holds a value a configuration may not" time="0.007556833">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-configuration.test.ts" timestamp="2026-11-16T11:35:26.281Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="1.009496375">
+        <testcase classname="__tests__/organization/organization-configuration.test.ts" name="an organization&apos;s configuration &gt; is created with the organization, holds explicit numbers and goes with it" time="0.058239916">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-configuration.test.ts" name="an organization&apos;s configuration &gt; refuses a number that is zero, negative or above its ceiling, and a missing configuration is named" time="0.01747875">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-creation.test.ts" timestamp="2026-11-16T11:35:26.282Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.651960958">
+        <testcase classname="__tests__/organization/organization-creation.test.ts" name="creating an organization in the store &gt; holds an entry for its creation in the new organization&apos;s own audit log, and none for a refusal" time="0.03377975">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-creation.test.ts" name="creating an organization in the store &gt; refuses all but one of several organizations created at the same moment with the same address name, so the operation can take the next one" time="0.009121792">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-deletion.test.ts" timestamp="2026-11-16T11:35:26.282Z" hostname="IN-MMQW7L2X3J.local" tests="9" failures="0" errors="0" skipped="0" time="1.662823083">
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; starts the deletion of a ready organization with no project: it stays, deleting, with its name reserved and listed for the provisioner" time="0.040730417">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; starts the deletion of an organization that failed, and refuses one that is still preparing with nothing changed" time="0.034425042">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; refuses an organization that has a project, whatever the organization&apos;s status, and changes nothing" time="0.035921125">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; moves a failed deletion to deletion failed with its reason and entry, and a new Delete starts the deletion again" time="0.064259042">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; refuses to finish or fail the removal of an organization that is not deleting" time="0.036305375">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; finishes the removal in one step: its resources and record go, its name and address name can be used again, and the entry that it finished is kept" time="0.045745042">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; refuses to finish the removal when a project was made in the organization meanwhile, and keeps the organization, its resources and no finished entry" time="0.016589917">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; leaves every project and name of another organization untouched when one is deleted" time="0.0185105">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-deletion.test.ts" name="deleting an organization in the store &gt; never leaves a project without its organization when one is created at the same moment the deletion starts" time="0.158358791">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-name.test.ts" timestamp="2026-11-16T11:35:26.283Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.908799459">
+        <testcase classname="__tests__/organization/organization-name.test.ts" name="an organization name &gt; that repeats another ignoring case is refused, as a project name that does is" time="0.005174625">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-placement.test.ts" timestamp="2026-11-16T11:35:26.283Z" hostname="IN-MMQW7L2X3J.local" tests="4" failures="0" errors="0" skipped="0" time="0.995021917">
+        <testcase classname="__tests__/organization/organization-placement.test.ts" name="an organization&apos;s placement and status &gt; start as preparing, and the organization keeps the placement it was given" time="0.040375">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-placement.test.ts" name="an organization&apos;s placement and status &gt; refuse a placement naming an unknown cloud, and take any region the cloud may accept" time="0.013388416">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-placement.test.ts" name="an organization&apos;s placement and status &gt; leave neither a placement nor a status when creating the organization fails part way" time="0.046317833">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-placement.test.ts" name="an organization&apos;s placement and status &gt; refuse moving a ready organization back to preparing and a failure reason outside the eight" time="0.05699425">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization/organization-preparation.test.ts" timestamp="2026-11-16T11:35:26.283Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.883526208">
+        <testcase classname="__tests__/organization/organization-preparation.test.ts" name="preparing an organization in the store &gt; lists the organizations that are preparing, and one that finished no more" time="0.02882175">
+        </testcase>
+        <testcase classname="__tests__/organization/organization-preparation.test.ts" name="preparing an organization in the store &gt; saves the end with the same attempt and the reason of a failure, or leaves nothing when the organization is no longer preparing" time="0.03527475">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/address-name.test.ts" timestamp="2026-11-16T11:35:26.283Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="1.064987417">
+        <testcase classname="__tests__/project/address-name.test.ts" name="a project&apos;s address name &gt; is billing-team-2 for Billing Team when the organization already has a project addressed billing-team" time="0.022510083">
+        </testcase>
+        <testcase classname="__tests__/project/address-name.test.ts" name="a project&apos;s address name &gt; is unchanged when the project is read though its name would now make another" time="0.011991417">
+        </testcase>
+        <testcase classname="__tests__/project/address-name.test.ts" name="a project&apos;s address name &gt; is the same as before for a new project that takes the name of a deleted one" time="0.025181167">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/chosen-repositories.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="1.051111">
+        <testcase classname="__tests__/project/chosen-repositories.test.ts" name="the set of repositories a project analyses, kept in the store &gt; is gone with the project&apos;s code host connection when it is disconnected, and with the project when it is deleted" time="0.070913917">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/code-host-connection.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="1.655105291">
+        <testcase classname="__tests__/project/code-host-connection.test.ts" name="a project&apos;s code host connection &gt; keeps each id as it is given, reads them back, and records that the connection started only once" time="0.042447917">
+        </testcase>
+        <testcase classname="__tests__/project/code-host-connection.test.ts" name="a project&apos;s code host connection &gt; records that the connection started once when two calls keep the first ids at the same time" time="0.025062708">
+        </testcase>
+        <testcase classname="__tests__/project/code-host-connection.test.ts" name="a project&apos;s code host connection &gt; is connected once, with its entry, and then refuses new ids" time="0.03405775">
+        </testcase>
+        <testcase classname="__tests__/project/code-host-connection.test.ts" name="a project&apos;s code host connection &gt; refuses a second connection of a connected project, and records no second entry" time="0.063410459">
+        </testcase>
+        <testcase classname="__tests__/project/code-host-connection.test.ts" name="a project&apos;s code host connection &gt; refuses, by the table itself, a connection made without both ids" time="0.056061083">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/project-creation-lock.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="1.64778625">
+        <testcase classname="__tests__/project/project-creation-lock.test.ts" name="creating a project while the organization&apos;s removal is starting &gt; waits for the removal, then is refused as not taking projects, and leaves no project" time="0.330217375">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/project-deletion.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="1.064452625">
+        <testcase classname="__tests__/project/project-deletion.test.ts" name="deleting a project in the store &gt; removes the project with its code host connection and its exclusions, and leaves it out of the list" time="0.075484416">
+        </testcase>
+        <testcase classname="__tests__/project/project-deletion.test.ts" name="deleting a project in the store &gt; starts one removal and records one entry when two presses of Delete come at once" time="0.053753542">
+        </testcase>
+        <testcase classname="__tests__/project/project-deletion.test.ts" name="deleting a project in the store &gt; records each attempt that starts, fails or finishes, with its number and, for a failure, its reason" time="0.055574417">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/project/project-name.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.723432833">
+        <testcase classname="__tests__/project/project-name.test.ts" name="a project name &gt; is refused as taken when another project differs from it only by case" time="0.042909042">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run/run-state-changes.test.ts" timestamp="2026-11-16T11:35:26.284Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="1.867960708">
+        <testcase classname="__tests__/run/run-state-changes.test.ts" name="a run&apos;s state in the store &gt; refuses a move not allowed from the run&apos;s state, and leaves the run and its recorded changes as they were" time="0.115962584">
+        </testcase>
+        <testcase classname="__tests__/run/run-state-changes.test.ts" name="a run&apos;s state in the store &gt; records each change of a run&apos;s state with the run, the state it left, the state it entered, when it happened and a failure&apos;s named reason" time="0.340956">
+        </testcase>
+        <testcase classname="__tests__/run/run-state-changes.test.ts" name="a run&apos;s state in the store &gt; ends a failed run with one of the named reasons, and the store refuses a failed run with any other reason or none" time="0.374301625">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/schema/chosen-repositories-migration.test.ts" timestamp="2026-11-16T11:35:26.285Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.960331792">
+        <testcase classname="__tests__/schema/chosen-repositories-migration.test.ts" name="the migrations that give projects their chosen repositories &gt; put each repository of the exclusions kept before into its project&apos;s chosen set and lose no exclusion" time="0.817927916">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/schema/constraints.test.ts" timestamp="2026-11-16T11:35:26.285Z" hostname="IN-MMQW7L2X3J.local" tests="24" failures="0" errors="0" skipped="0" time="0.906846917">
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;Alpha&quot; is accepted" time="0.023529416">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;支付系统&quot; is accepted" time="0.009228458">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;aaaaaaaaaaaaaaaaaaaa&quot; is accepted" time="0.003839625">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;&quot; is projects_name_valid" time="0.002836292">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot; Alpha&quot; is projects_name_valid" time="0.00238875">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;Alpha &quot; is projects_name_valid" time="0.002533875">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;aaaaaaaaaaaaaaaaaaaaa&quot; is projects_name_valid" time="0.004229167">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;é&quot; is projects_name_valid" time="0.005776417">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the project name check &gt; name &quot;Alpha\u0001&quot; is projects_name_valid" time="0.005180708">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;Ada&quot; is accepted" time="0.017952334">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;王小明&quot; is accepted" time="0.00953275">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot; is accepted" time="0.006134792">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;&quot; is users_display_name_valid" time="0.002433625">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot; Ada&quot; is users_display_name_valid" time="0.005426959">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot; is users_display_name_valid" time="0.004921042">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; display name &quot;Ada\nLovelace&quot; is users_display_name_valid" time="0.007537708">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;ada@example.com&quot; is accepted" time="0.003208458">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email null is accepted" time="0.002961959">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;Ada@example.com&quot; is users_email_valid" time="0.002203">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot; ada@example.com&quot; is users_email_valid" time="0.002095292">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;ada&quot; is users_email_valid" time="0.004247041">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;a@b@c&quot; is users_email_valid" time="0.002414667">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;a da@example.com&quot; is users_email_valid" time="0.002190542">
+        </testcase>
+        <testcase classname="__tests__/schema/constraints.test.ts" name="the user checks &gt; email &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@b.co&quot; is users_email_valid" time="0.001764875">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/schema/tenant-columns.test.ts" timestamp="2026-11-16T11:35:26.289Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.647214834">
+        <testcase classname="__tests__/schema/tenant-columns.test.ts" name="the tables of an organization &gt; every table with an organization column requires it and, but for those that outlive it, refers to an organization" time="0.014236417">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/client/failures.test.ts" timestamp="2026-11-16T11:35:26.289Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.005921333">
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; effect/sql/SqlError/ConnectionError is storage unavailable, unreachable" time="0.0037825">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; effect/sql/SqlError/AuthenticationError is storage unavailable, unauthorized" time="0.000231084">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; effect/sql/SqlError/StatementTimeoutError is storage unavailable, busy" time="0.000118166">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; effect/sql/SqlError/DeadlockError is storage unavailable, busy" time="0.000095209">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; is a defect when it is not the database&apos;s availability" time="0.000182125">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; finds a unique violation of the named index only" time="0.000166375">
+        </testcase>
+        <testcase classname="src/client/failures.test.ts" name="what a failed query means &gt; finds a foreign key violation by the state code of the driver&apos;s failure" time="0.000210541">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/organization/repository.test.ts" timestamp="2026-11-16T11:35:26.289Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.639678583">
+        <testcase classname="src/organization/repository.test.ts" name="the organization directory &gt; reads the organization in scope, whichever it is" time="0.0283855">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/project/repository.test.ts" timestamp="2026-11-16T11:35:26.289Z" hostname="IN-MMQW7L2X3J.local" tests="13" failures="0" errors="0" skipped="0" time="1.828598875">
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; lists only the projects of the organization in scope" time="0.034212958">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; gets a project of the organization in scope by its id, and finds none of another organization" time="0.014651958">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; gets a project of the organization in scope by its address name, and finds none that only another organization has" time="0.012122541">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; lists projects alphabetically by name ignoring case" time="0.017134334">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; refuses a name that differs only by case in the same organization" time="0.017283084">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; accepts the same name in another organization" time="0.013692417">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; creates a project needing setup, and refuses its name to any other project" time="0.012505584">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; gives two projects made at once from names with one address name the address name and its -2" time="0.013568125">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; deletes a project of the organization in scope, which frees its name and leaves the others" time="0.024165208">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; finds no project of another organization to delete, and one that is gone is not found again" time="0.066072083">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; records one entry with the project it created and one with the project it deleted" time="0.013353667">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; claims a deletion once, keeps it visible, numbers a retry&apos;s attempt and refuses a retry of what has not failed" time="0.027104458">
+        </testcase>
+        <testcase classname="src/project/repository.test.ts" name="the project repository &gt; creates no project and deletes none when its entry cannot be recorded" time="0.019628833">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/provisioner-lock.test.ts" timestamp="2026-11-16T11:35:26.290Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.750927167">
+        <testcase classname="src/provisioner-lock.test.ts" name="the provisioner lock &gt; refuses a second holder at once, and is free again once the first has let go" time="0.014615">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/user/repository.test.ts" timestamp="2026-11-16T11:35:26.290Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.632863834">
+        <testcase classname="src/user/repository.test.ts" name="the user repository &gt; refuses an email another user of the organization has, whatever its case, and stores nothing" time="0.01416025">
+        </testcase>
+        <testcase classname="src/user/repository.test.ts" name="the user repository &gt; accepts the same email in another organization, and any number of users without one" time="0.031838625">
+        </testcase>
+    </testsuite>
+</testsuites>

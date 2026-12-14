@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="20" failures="0" errors="0" time="0.407115208">
+    <testsuite name="src/code-host-broker.test.ts" timestamp="2026-11-16T14:07:08.280Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.048227625">
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; tells a code host that refused the credentials from one that could not answer" time="0.017366959">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; takes an organization whose secret store is not prepared as not ready, and not as a failure of the broker" time="0.001846875">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; takes a secret store that could not answer as busy, and a saved key as done" time="0.003730708">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; tells an installation that is gone from a refusal and from a code host that could not answer when listing, and a check never tells gone" time="0.008322417">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; answers the repositories the broker lists with their default branches, and an organization not prepared as not ready" time="0.006241625">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; tells a folder cut short, a repository no longer reached and a refusal apart when listing a folder, and names each entry by its own name" time="0.007337167">
+        </testcase>
+        <testcase classname="src/code-host-broker.test.ts" name="the broker as the domain&apos;s port &gt; starts no span of the call for a folder, whose address holds the repository&apos;s name and the folder&apos;s path" time="0.001167459">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/server.test.ts" timestamp="2026-11-16T14:07:08.282Z" hostname="IN-MMQW7L2X3J.local" tests="8" failures="0" errors="0" skipped="0" time="0.025797791">
+        <testcase classname="src/server.test.ts" name="the request&apos;s trace and log &gt; carry no organization&apos;s identifier when the work names none, as a call whose address names no organization" time="0.013111583">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="the request&apos;s trace and log &gt; carry the identifier of the organization the work named, and none of the address name" time="0.003736125">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="the request&apos;s trace and log &gt; carry the project&apos;s identifier too, once the work names a project" time="0.003425084">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="the request&apos;s trace and log &gt; hold nothing a person typed in the address or the query when the request succeeds" time="0.000953125">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="the request&apos;s trace and log &gt; hold nothing a person typed in the address or the query when the request fails with a cause that holds the text" time="0.00039725">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="the database driver&apos;s statement spans &gt; keep the SQL text off, and the rest of what the driver records on" time="0.000851833">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="a span that ends in a failure &gt; is exported with the failure&apos;s name and none of the customer text its message holds" time="0.00096">
+        </testcase>
+        <testcase classname="src/server.test.ts" name="a span that ends in a failure &gt; keeps its interrupted exit when a client disconnects, never a failure" time="0.000370583">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/shared/deletion.test.ts" timestamp="2026-11-16T14:07:08.285Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="0.333089792">
+        <testcase classname="src/shared/deletion.test.ts" name="carrying a deletion out after Delete has answered &gt; asks the secret store again after growing waits and finishes the project once it removes the key" time="0.115235">
+        </testcase>
+        <testcase classname="src/shared/deletion.test.ts" name="carrying a deletion out after Delete has answered &gt; marks the deletion failed as unreachable once the waits, about ten minutes, are spent and removing the key still fails" time="0.108555375">
+        </testcase>
+        <testcase classname="src/shared/deletion.test.ts" name="carrying a deletion out after Delete has answered &gt; asks the secret store once and marks the deletion failed with the reason when it refuses in a way only a person can fix" time="0.103086">
+        </testcase>
+        <testcase classname="src/shared/deletion.test.ts" name="carrying a deletion out after Delete has answered &gt; asks the secret store for nothing when another call already has the removal" time="0.001190084">
+        </testcase>
+        <testcase classname="src/shared/deletion.test.ts" name="carrying on after the server restarts &gt; carries on every deletion left under way, each as its own organization, so none stays deleting for ever" time="0.001976333">
+        </testcase>
+    </testsuite>
+</testsuites>

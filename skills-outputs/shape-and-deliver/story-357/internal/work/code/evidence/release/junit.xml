@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="21" failures="0" errors="0" time="72.792427084">
+    <testsuite name="src/release.test.ts" timestamp="2026-11-16T14:16:26.431Z" hostname="IN-MMQW7L2X3J.local" tests="9" failures="0" errors="0" skipped="0" time="0.00883525">
+        <testcase classname="src/release.test.ts" name="a release &gt; is versioned by the UTC day it was built and the commit&apos;s short id" time="0.001236166">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes and records the image when every check passes" time="0.003469">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; builds nothing from a checkout with uncommitted changes" time="0.000542958">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; builds and publishes nothing when its version is already recorded" time="0.000220834">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes nothing when the image holds a path the Dockerfile does not name" time="0.000548625">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes the files of a named package and of what it needs, through other packages too" time="0.000281417">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes nothing when the image adds a package the Dockerfile neither names nor needs" time="0.00022225">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes nothing when the scan finds a blocking issue" time="0.000284417">
+        </testcase>
+        <testcase classname="src/release.test.ts" name="a release &gt; publishes nothing when the scan&apos;s report cannot be read" time="0.00073725">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/scan.test.ts" timestamp="2026-11-16T14:16:26.433Z" hostname="IN-MMQW7L2X3J.local" tests="7" failures="0" errors="0" skipped="0" time="0.007036584">
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; a critical weakness with a fix" time="0.004584458">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; a high weakness with a fix" time="0.000267542">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; a high weakness with no fix yet" time="0.000181583">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; a high weakness the scanner gives no fixed version" time="0.000205291">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; a medium weakness with a fix" time="0.000141542">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; counts every key, token or password found, whatever its severity" time="0.000467833">
+        </testcase>
+        <testcase classname="src/scan.test.ts" name="what blocks a release &gt; finds nothing in a report with no results" time="0.000132791">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tools.test.ts" timestamp="2026-11-16T14:16:26.434Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="72.77655525">
+        <testcase classname="src/tools.test.ts" name="the run image &gt; holds the code-analysis skill as committed and no other skill" time="4.125735292">
+        </testcase>
+        <testcase classname="src/tools.test.ts" name="the run image &gt; adds nothing to its base beyond the paths its Dockerfile holds and the packages it installs own" time="0.010839667">
+        </testcase>
+        <testcase classname="src/tools.test.ts" name="the run image &gt; lets a run, as the user it is made as, clone with git into a workspace of its own" time="0.587284541">
+        </testcase>
+        <testcase classname="src/tools.test.ts" name="the run image &gt; holds no key, no token and no customer data" time="26.063776667">
+        </testcase>
+        <testcase classname="src/tools.test.ts" name="a release whose image holds a key &gt; publishes nothing and records nothing when the scan finds a blocking issue" time="20.532795125">
+        </testcase>
+    </testsuite>
+</testsuites>

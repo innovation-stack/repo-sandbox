@@ -1,0 +1,4 @@
+{
+ "kind": "other",
+ "said": "The repair needs a choice the plan does not make. For the approver: The sandbox service reports a file store's volume as ready (provisioning state Succeeded) at once, even when its container does not exist, its account does not exist or the group's identity holds no role on it. May an organization still be marked ready when its volume is ready, with a mount proved only by the live check's sandbox reading the container?. Their answers go into the implement request's Custom Instructions."
+}

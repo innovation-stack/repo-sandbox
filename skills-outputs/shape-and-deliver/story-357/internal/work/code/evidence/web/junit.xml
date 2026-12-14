@@ -1,0 +1,1060 @@
+<testsuites id="" name="" tests="92" failures="0" skipped="0" errors="0" time="268.53567499999997">
+<testsuite name="journeys/choose-a-theme.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="6" failures="0" skipped="0" time="59.913" errors="0">
+<testcase name="Dark is the default › a person who never chose a theme sees the dark look whatever their system asks for, and Dark is the checked choice" classname="journeys/choose-a-theme.spec.ts" time="10.75">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Da-6f02c--Dark-is-the-checked-choice/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Da-6f02c--Dark-is-the-checked-choice/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Da-6f02c--Dark-is-the-checked-choice/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Choosing a theme applies it at once › Dark paints the dark colours and Light the light ones, whatever the system asks for" classname="journeys/choose-a-theme.spec.ts" time="8.946">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Ch-99748-hatever-the-system-asks-for/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Ch-99748-hatever-the-system-asks-for/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Ch-99748-hatever-the-system-asks-for/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The choice is kept and shows from the first paint › after a reload the Light choice is shown, and was already applied when the page was parsed" classname="journeys/choose-a-theme.spec.ts" time="10.671">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-6552d-ed-when-the-page-was-parsed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-6552d-ed-when-the-page-was-parsed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-6552d-ed-when-the-page-was-parsed/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The choice is kept and shows from the first paint › after a reload the Dark choice is shown, and was already applied when the page was parsed" classname="journeys/choose-a-theme.spec.ts" time="7.326">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-13949-ed-when-the-page-was-parsed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-13949-ed-when-the-page-was-parsed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-13949-ed-when-the-page-was-parsed/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The choice is kept and shows from the first paint › after a reload the System choice is shown, and was already applied when the page was parsed" classname="journeys/choose-a-theme.spec.ts" time="11.699">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-d97cb-ed-when-the-page-was-parsed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-d97cb-ed-when-the-page-was-parsed/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Th-d97cb-ed-when-the-page-was-parsed/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="System follows the person&apos;s system › with System chosen, the frame turns dark when the system does, with no reload" classname="journeys/choose-a-theme.spec.ts" time="10.521">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Sy-eb7a6--system-does-with-no-reload/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Sy-eb7a6--system-does-with-no-reload/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-choose-a-theme-Sy-eb7a6--system-does-with-no-reload/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/connect-a-code-host.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="7" failures="0" skipped="0" time="91.696" errors="0">
+<testcase name="Connect a code host › a project with no connection in a ready organization offers GitHub as the only code host and opens its steps when picked" classname="journeys/connect-a-code-host.spec.ts" time="10.797">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-7ab2f-opens-its-steps-when-picked/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-7ab2f-opens-its-steps-when-picked/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-7ab2f-opens-its-steps-when-picked/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › the person who enters the credentials is shown the project as connected to GitHub with the ids" classname="journeys/connect-a-code-host.spec.ts" time="10.582">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-084a6-cted-to-GitHub-with-the-ids/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-084a6-cted-to-GitHub-with-the-ids/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-084a6-cted-to-GitHub-with-the-ids/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › connecting a project shows it as configured, and disconnecting it as needing setup, in its row of the Projects tab and in its own tab alike" classname="journeys/connect-a-code-host.spec.ts" time="12.187">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-4c34b-ab-and-in-its-own-tab-alike/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-4c34b-ab-and-in-its-own-tab-alike/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-4c34b-ab-and-in-its-own-tab-alike/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › a connected project never shows the private key, not when it is returned to nor in its page" classname="journeys/connect-a-code-host.spec.ts" time="17.359">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e8554-returned-to-nor-in-its-page/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e8554-returned-to-nor-in-its-page/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e8554-returned-to-nor-in-its-page/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › a code host that refuses the credentials or is busy is explained in plain words, the key is emptied and the project stays unconnected" classname="journeys/connect-a-code-host.spec.ts" time="11.576">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-6ab67-e-project-stays-unconnected/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-6ab67-e-project-stays-unconnected/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-6ab67-e-project-stays-unconnected/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › a project whose deletion started meanwhile is explained when connecting is refused, and nothing is connected" classname="journeys/connect-a-code-host.spec.ts" time="10.835">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e426d-ed-and-nothing-is-connected/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e426d-ed-and-nothing-is-connected/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-e426d-ed-and-nothing-is-connected/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Connect a code host › an organization that is still being prepared shows that it is being prepared and offers no way to submit credentials" classname="journeys/connect-a-code-host.spec.ts" time="18.36">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-de86b-o-way-to-submit-credentials/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-de86b-o-way-to-submit-credentials/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-connect-a-code-ho-de86b-o-way-to-submit-credentials/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/create-a-project.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="9" failures="0" skipped="0" time="108.655" errors="0">
+<testcase name="Create a project with a name alone › the project list and the invitation to create a first project both open the create form over the list" classname="journeys/create-a-project.spec.ts" time="13.743">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video-3.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video-4.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--6b5bb-e-create-form-over-the-list/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › the form shows the name rules and that a name cannot be changed, so to correct it the project is deleted and created again" classname="journeys/create-a-project.spec.ts" time="7.657">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--bc270-s-deleted-and-created-again/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--bc270-s-deleted-and-created-again/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--bc270-s-deleted-and-created-again/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › a name taken by another project in other letter case cannot be created, and the reason shows beside the field and it stays typed" classname="journeys/create-a-project.spec.ts" time="12.126">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--19615-he-field-and-it-stays-typed/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--19615-he-field-and-it-stays-typed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--19615-he-field-and-it-stays-typed/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › a valid free name opens the new project in its own tab, titled with its name" classname="journeys/create-a-project.spec.ts" time="14.423">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--a71f1-wn-tab-titled-with-its-name/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--a71f1-wn-tab-titled-with-its-name/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--a71f1-wn-tab-titled-with-its-name/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › each created project opens in a tab placed first after the Projects tab, and the tabs already open stay" classname="journeys/create-a-project.spec.ts" time="13.93">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--60da0--the-tabs-already-open-stay/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--60da0--the-tabs-already-open-stay/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--60da0--the-tabs-already-open-stay/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › a name of non-Latin letters that the name rules accept is explained on the form and creates nothing" classname="journeys/create-a-project.spec.ts" time="10.4">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--25b22-he-form-and-creates-nothing/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--25b22-he-form-and-creates-nothing/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--25b22-he-form-and-creates-nothing/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › is unavailable while the organization is preparing, and says why" classname="journeys/create-a-project.spec.ts" time="15.893">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--3a47f-n-is-preparing-and-says-why/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--3a47f-n-is-preparing-and-says-why/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--3a47f-n-is-preparing-and-says-why/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › is unavailable while the organization is being deleted, and says why" classname="journeys/create-a-project.spec.ts" time="10.338">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--5b395--being-deleted-and-says-why/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--5b395--being-deleted-and-says-why/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--5b395--being-deleted-and-says-why/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create a project with a name alone › shows why a create is refused when the page was out of date, and creates nothing" classname="journeys/create-a-project.spec.ts" time="10.145">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-a-project--18219-of-date-and-creates-nothing/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--18219-of-date-and-creates-nothing/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-a-project--18219-of-date-and-creates-nothing/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/create-an-organization.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="3" failures="0" skipped="0" time="32.992" errors="0">
+<testcase name="Create an organization with a name alone › a valid free name lands the person at the organization&apos;s address, made from the name, where its name and the status preparing show" classname="journeys/create-an-organization.spec.ts" time="14.687">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video-3.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-4f0c3-d-the-status-preparing-show/video-4.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create an organization with a name alone › a name another organization has, in other letter case, cannot be created, and the reason shows beside the field and it stays typed" classname="journeys/create-an-organization.spec.ts" time="9.163">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-17a19-he-field-and-it-stays-typed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-17a19-he-field-and-it-stays-typed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-17a19-he-field-and-it-stays-typed/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Create an organization with a name alone › when the server cannot store the organization the form says so above its buttons, stays open and does not leave the start" classname="journeys/create-an-organization.spec.ts" time="9.142">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-768cb-nd-does-not-leave-the-start/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-768cb-nd-does-not-leave-the-start/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-create-an-organiz-768cb-nd-does-not-leave-the-start/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/delete-a-project.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="5" failures="0" skipped="0" time="70.703" errors="0">
+<testcase name="A project deleted from its tab › the Projects tab shows the project deleting, then without it once it is gone, and its tab closes" classname="journeys/delete-a-project.spec.ts" time="16.256">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-a-project--d2acd--is-gone-and-its-tab-closes/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--d2acd--is-gone-and-its-tab-closes/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--d2acd--is-gone-and-its-tab-closes/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete a project › asks for a confirmation that names the project and changes nothing until it is confirmed" classname="journeys/delete-a-project.spec.ts" time="9.991">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-a-project--24468-thing-until-it-is-confirmed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--24468-thing-until-it-is-confirmed/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--24468-thing-until-it-is-confirmed/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete a project › keeps the person on the project&apos;s page, which shows deleting and offers nothing to change, until the project is gone and its tab closes" classname="journeys/delete-a-project.spec.ts" time="12.801">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-a-project--5608d--is-gone-and-its-tab-closes/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--5608d--is-gone-and-its-tab-closes/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--5608d--is-gone-and-its-tab-closes/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete a project › shows deletion failed with Retry and nothing else to change, and Retry shows deleting again until the project is gone" classname="journeys/delete-a-project.spec.ts" time="21.653">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a175e-n-until-the-project-is-gone/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a175e-n-until-the-project-is-gone/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a175e-n-until-the-project-is-gone/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete a project › keeps the project as it was and still listed when the confirmation is cancelled" classname="journeys/delete-a-project.spec.ts" time="10.002">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a6d76-e-confirmation-is-cancelled/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a6d76-e-confirmation-is-cancelled/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-a-project--a6d76-e-confirmation-is-cancelled/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/delete-an-organization.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="5" failures="0" skipped="0" time="69.094" errors="0">
+<testcase name="Delete an organization › says how many projects to delete first and offers no Delete while the organization has a project" classname="journeys/delete-an-organization.spec.ts" time="10.044">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-89705--organization-has-a-project/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-89705--organization-has-a-project/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-89705--organization-has-a-project/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete an organization › opens a confirmation that names the organization and says it cannot be undone, enables Delete organization only for the exact name, and keeps everything when cancelled or escaped" classname="journeys/delete-an-organization.spec.ts" time="10.737">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-ebed1-g-when-cancelled-or-escaped/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-ebed1-g-when-cancelled-or-escaped/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-ebed1-g-when-cancelled-or-escaped/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete an organization › offers no Delete while the organization is preparing and says when it comes, then offers it once it is ready" classname="journeys/delete-an-organization.spec.ts" time="12.119">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-8df4b--offers-it-once-it-is-ready/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-8df4b--offers-it-once-it-is-ready/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-8df4b--offers-it-once-it-is-ready/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete an organization › shows a failed deletion in the confirmation and tries again when Delete is pressed again, then shows the organization deleting on its page, and leaves the person on the list of organizations without it, which shows its empty state, once its removal is over" classname="journeys/delete-an-organization.spec.ts" time="24.07">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-81e7f-te-once-its-removal-is-over/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-81e7f-te-once-its-removal-is-over/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-81e7f-te-once-its-removal-is-over/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Delete an organization › deletes a ready organization through the real server, which shows it deleting on its page with its name still reserved" classname="journeys/delete-an-organization.spec.ts" time="12.124">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-7a32e-ith-its-name-still-reserved/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-7a32e-ith-its-name-still-reserved/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-delete-an-organiz-7a32e-ith-its-name-still-reserved/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/disconnect-the-code-host.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="4" failures="0" skipped="0" time="38.545" errors="0">
+<testcase name="Disconnect the code host › choosing to disconnect asks for confirmation that says what goes, what stays, that deleting the project removes everything and that nothing on GitHub changes" classname="journeys/disconnect-the-code-host.spec.ts" time="10.29">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-2ffe5-t-nothing-on-GitHub-changes/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-2ffe5-t-nothing-on-GitHub-changes/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-2ffe5-t-nothing-on-GitHub-changes/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Disconnect the code host › confirming disconnects the project: no repositories are shown and Connect to GitHub is offered again" classname="journeys/disconnect-the-code-host.spec.ts" time="11.47">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-bee8a--to-GitHub-is-offered-again/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-bee8a--to-GitHub-is-offered-again/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-bee8a--to-GitHub-is-offered-again/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Disconnect the code host › a key that cannot be removed is explained with Try again, the project stays connected, and trying again disconnects it" classname="journeys/disconnect-the-code-host.spec.ts" time="7.893">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-932c3-trying-again-disconnects-it/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-932c3-trying-again-disconnects-it/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-932c3-trying-again-disconnects-it/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Disconnect the code host › a disconnection that could not be finished says the key may already be deleted, with Try again, and trying again finishes it" classname="journeys/disconnect-the-code-host.spec.ts" time="8.892">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-cf662-nd-trying-again-finishes-it/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-cf662-nd-trying-again-finishes-it/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-disconnect-the-co-cf662-nd-trying-again-finishes-it/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/exclude-files-and-folders-from-analysis.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="14" failures="0" skipped="0" time="156.26" errors="0">
+<testcase name="Exclude files and folders from analysis › choosing a repository opens a panel on the right, as tall as the window, headed with the repository and the default branch, and the list of repositories stays as it was" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="12.895">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-6b720-epositories-stays-as-it-was/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-6b720-epositories-stays-as-it-was/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-6b720-epositories-stays-as-it-was/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › opening a folder shows its own loading state at once and then its files and folders directly inside it, folders before files, while the rest of the tree stays usable" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="12.672">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2f486-st-of-the-tree-stays-usable/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2f486-st-of-the-tree-stays-usable/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2f486-st-of-the-tree-stays-usable/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a folder with 10,000 files directly inside it draws only the rows in view while it is scrolled through, and every file can be reached by keyboard" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="12.701">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-55bb3--can-be-reached-by-keyboard/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-55bb3--can-be-reached-by-keyboard/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-55bb3--can-be-reached-by-keyboard/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a repository that tracks nothing shows the no-data state with its icon and a short explanation" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="7.191">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29570-con-and-a-short-explanation/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29570-con-and-a-short-explanation/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29570-con-and-a-short-explanation/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a level that cannot be read, that the host cut short or that the installation no longer reaches shows an error for that level with a retry, never an empty folder, while every other level keeps working" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="14.513">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-f0328-y-other-level-keeps-working/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-f0328-y-other-level-keeps-working/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-f0328-y-other-level-keeps-working/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › the panel opens from the list, moves through its entries and opens and closes folders by keyboard alone, keeps the keyboard inside, returns focus to the repository, and a screen reader hears each entry&apos;s name, kind and whether a folder is open" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="12.63">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29732-nd-whether-a-folder-is-open/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29732-nd-whether-a-folder-is-open/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-29732-nd-whether-a-folder-is-open/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a file or folder is excluded with one click on the mark in front of it and included with one click, each shown at once with no reason asked and no confirmation, before the save is answered" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="13.806">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-8b289-before-the-save-is-answered/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-8b289-before-the-save-is-answered/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-8b289-before-the-save-is-answered/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a folder excluded shows the red mark on everything inside it at once, opened before or not, even with 10,000 files in it, and including the folder clears the marks inside" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="13.646">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-c91a0-der-clears-the-marks-inside/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-c91a0-der-clears-the-marks-inside/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-c91a0-der-clears-the-marks-inside/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › what was excluded still shows as excluded after the panel is closed and opened again and after the project&apos;s tab is left and opened again" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="11.801">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2e783-ab-is-left-and-opened-again/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2e783-ab-is-left-and-opened-again/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-2e783-ab-is-left-and-opened-again/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a change that cannot be saved returns its mark to what was saved, shows an error with a retry above the tree, and the retry makes the change again" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="7.773">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-1c2c1-etry-makes-the-change-again/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-1c2c1-etry-makes-the-change-again/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-1c2c1-etry-makes-the-change-again/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a repository the installation does not reach shows none of its exclusions and none is asked for, and when it is reached again the same exclusions show" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="16.475">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-0cf82-in-the-same-exclusions-show/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-0cf82-in-the-same-exclusions-show/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-0cf82-in-the-same-exclusions-show/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › a folder with something excluded inside it shows as partly excluded, opened or not, a click or X on it includes everything inside, and a further click excludes the folder" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="8.054">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-51581-r-click-excludes-the-folder/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-51581-r-click-excludes-the-folder/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-51581-r-click-excludes-the-folder/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › excluding the last included thing of an opened folder excludes the folder and each folder above it with nothing left included, and never for a folder not opened" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="8.217">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-d106f-ver-for-a-folder-not-opened/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-d106f-ver-for-a-folder-not-opened/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-d106f-ver-for-a-folder-not-opened/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Exclude files and folders from analysis › an exclusion of a file the repository no longer has still shows its folder as partly excluded" classname="journeys/exclude-files-and-folders-from-analysis.spec.ts" time="3.886">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-9bd92-s-folder-as-partly-excluded/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-9bd92-s-folder-as-partly-excluded/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-exclude-files-and-9bd92-s-folder-as-partly-excluded/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/navigate-the-application.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="4" failures="0" skipped="0" time="40.601" errors="0">
+<testcase name="An open navigation shows an icon and a name, and the choice is remembered › open it shows an icon and a name, folded it is a rail of icons, and it opens again" classname="journeys/navigate-the-application.spec.ts" time="8.729">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-b3819-of-icons-and-it-opens-again/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-b3819-of-icons-and-it-opens-again/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-b3819-of-icons-and-it-opens-again/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="A narrow window starts folded and opens as an overlay › it opens over the page, and closes on Escape and on picking an organization" classname="journeys/navigate-the-application.spec.ts" time="11.451">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-0e2bf--on-picking-an-organization/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-0e2bf--on-picking-an-organization/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-0e2bf--on-picking-an-organization/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The choice is remembered › a folded navigation is still a rail after a reload, and an opened one is open" classname="journeys/navigate-the-application.spec.ts" time="12.368">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-385a2-d-and-an-opened-one-is-open/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-385a2-d-and-an-opened-one-is-open/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-385a2-d-and-an-opened-one-is-open/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="A key folds and opens the navigation › Control or Command and B fold and open it on a wide window, and open and close the overlay on a narrow one" classname="journeys/navigate-the-application.spec.ts" time="8.053">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-a6fc4-the-overlay-on-a-narrow-one/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-a6fc4-the-overlay-on-a-narrow-one/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-navigate-the-appl-a6fc4-the-overlay-on-a-narrow-one/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/open-a-project.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="4" failures="0" skipped="0" time="43.092" errors="0">
+<testcase name="A project opens in a tab of its organization › a saved address of a project opens the workspace with the project&apos;s tab shown, with Delete in its Danger zone" classname="journeys/open-a-project.spec.ts" time="11.563">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--4344e-h-Delete-in-its-Danger-zone/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--4344e-h-Delete-in-its-Danger-zone/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--4344e-h-Delete-in-its-Danger-zone/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Opening a project from the list › opening a project from the list adds a tab titled with its name, with a loading state until its content arrives, and the Projects tab stays one click away" classname="journeys/open-a-project.spec.ts" time="8.889">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-a-project-Op-2eff1-ts-tab-stays-one-click-away/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-Op-2eff1-ts-tab-stays-one-click-away/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-Op-2eff1-ts-tab-stays-one-click-away/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="An unknown organization says so › an old address by identifier says the address does not exist and leads back to the start" classname="journeys/open-a-project.spec.ts" time="12.867">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-a-project-An-76135-and-leads-back-to-the-start/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-An-76135-and-leads-back-to-the-start/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-An-76135-and-leads-back-to-the-start/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="A project that fails shows its failure in its own tab › a project that does not exist or cannot be loaded shows the reason and the way to try again in its tab, while the header, the navigation, the project list and the other tabs keep working" classname="journeys/open-a-project.spec.ts" time="9.773">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--c7d25-the-other-tabs-keep-working/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--c7d25-the-other-tabs-keep-working/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-a-project-A--c7d25-the-other-tabs-keep-working/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/open-an-organization.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="1" failures="0" skipped="0" time="10.533" errors="0">
+<testcase name="Opening an organization from the start › picking an organization from the list lands at its address and lists its projects" classname="journeys/open-an-organization.spec.ts" time="10.533">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-an-organizat-e2edc-ress-and-lists-its-projects/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-an-organizat-e2edc-ress-and-lists-its-projects/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-an-organizat-e2edc-ress-and-lists-its-projects/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/open-the-application.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="7" failures="0" skipped="0" time="76.065" errors="0">
+<testcase name="Every screen shows the frame › the first page shows a navigation area, a header with the organization&apos;s name and a content area" classname="journeys/open-the-application.spec.ts" time="7.839">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-1b911-n-s-name-and-a-content-area/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-1b911-n-s-name-and-a-content-area/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-1b911-n-s-name-and-a-content-area/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Opening an organization shows its project list › with no project, a no-data state invites the person to create a first project" classname="journeys/open-the-application.spec.ts" time="12.569">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-bb90b-n-to-create-a-first-project/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-bb90b-n-to-create-a-first-project/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-bb90b-n-to-create-a-first-project/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Opening an organization shows its project list › when the storage cannot be reached, the project list shows the message for that failure and a Try again control" classname="journeys/open-the-application.spec.ts" time="7.42">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-41b4d-ure-and-a-Try-again-control/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-41b4d-ure-and-a-Try-again-control/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-41b4d-ure-and-a-Try-again-control/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Opening an organization shows the project list while it loads › while the projects load, the list shows a loading status in place of the no-data and failed-load states, then the rows" classname="journeys/open-the-application.spec.ts" time="9.801">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-4c6f7-d-load-states-then-the-rows/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-4c6f7-d-load-states-then-the-rows/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-4c6f7-d-load-states-then-the-rows/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The screens hold on a narrow window › on a narrow window the project list, a project&apos;s tab, its confirmation window and the create form window fit the width and pass the accessibility check" classname="journeys/open-the-application.spec.ts" time="23.509">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-3.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-4.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-5.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-6.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-7.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-c3bde-ass-the-accessibility-check/video-8.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The start of the application lists the organizations › opening the application lists the organizations by name, each opening at its own address" classname="journeys/open-the-application.spec.ts" time="9.784">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-09d47--opening-at-its-own-address/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-09d47--opening-at-its-own-address/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-09d47--opening-at-its-own-address/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="The start of the application lists the organizations › with no organization the start says there are none and offers Create organization" classname="journeys/open-the-application.spec.ts" time="5.143">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-b97be--offers-Create-organization/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-b97be--offers-Create-organization/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-open-the-applicat-b97be--offers-Create-organization/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/see-an-organization-s-status.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="8" failures="0" skipped="0" time="84.351" errors="0">
+<testcase name="See an organization&apos;s status › an organization&apos;s page shows its status as preparing, ready or failed" classname="journeys/see-an-organization-s-status.spec.ts" time="13.94">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-235a7-s-preparing-ready-or-failed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-235a7-s-preparing-ready-or-failed/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-235a7-s-preparing-ready-or-failed/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › a failed organization&apos;s page shows failed with the reason it failed, in words, and nothing else of the failure" classname="journeys/see-an-organization-s-status.spec.ts" time="8.579">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9182e-nothing-else-of-the-failure/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9182e-nothing-else-of-the-failure/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9182e-nothing-else-of-the-failure/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › an organization&apos;s page tells in the catalog&apos;s words what is happening and what to do, with no ids, addresses or Azure names, when its status is deleting" classname="journeys/see-an-organization-s-status.spec.ts" time="9.295">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-35733-when-its-status-is-deleting/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-35733-when-its-status-is-deleting/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-35733-when-its-status-is-deleting/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › an organization&apos;s page tells in the catalog&apos;s words what is happening and what to do, with no ids, addresses or Azure names, when its status is deletion failed" classname="journeys/see-an-organization-s-status.spec.ts" time="9.599">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-30df5-s-status-is-deletion-failed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-30df5-s-status-is-deletion-failed/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-30df5-s-status-is-deletion-failed/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › a failed organization&apos;s page tells in the catalog&apos;s words what happened and what to do when its configuration failed: configuration missing" classname="journeys/see-an-organization-s-status.spec.ts" time="13.021">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9ff8c-ailed-configuration-missing/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9ff8c-ailed-configuration-missing/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-9ff8c-ailed-configuration-missing/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › a failed organization&apos;s page tells in the catalog&apos;s words what happened and what to do when its configuration failed: configuration unreadable" classname="journeys/see-an-organization-s-status.spec.ts" time="7.889">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-4c355-ed-configuration-unreadable/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-4c355-ed-configuration-unreadable/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-4c355-ed-configuration-unreadable/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › an open page of a preparing organization shows the new status when it turns ready or failed, without a manual reload: it turns ready" classname="journeys/see-an-organization-s-status.spec.ts" time="10.811">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-3b66b-anual-reload-it-turns-ready/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-3b66b-anual-reload-it-turns-ready/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-3b66b-anual-reload-it-turns-ready/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See an organization&apos;s status › an open page of a preparing organization shows the new status when it turns ready or failed, without a manual reload: it turns failed" classname="journeys/see-an-organization-s-status.spec.ts" time="11.217">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-423f6-nual-reload-it-turns-failed/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-423f6-nual-reload-it-turns-failed/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-an-organizati-423f6-nual-reload-it-turns-failed/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/see-the-repositories-the-installation-reaches.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="10" failures="0" skipped="0" time="90.356" errors="0">
+<testcase name="See the repositories the installation reaches › a connected project whose installation reaches 45 repositories shows the first 20 A to Z with none chosen and moves through the rest 20 at a time" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="13.98">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-3b491-rough-the-rest-20-at-a-time/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-3b491-rough-the-rest-20-at-a-time/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-3b491-rough-the-rest-20-at-a-time/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › typing in the search shows only the repositories whose name matches, 20 at a time, and clearing it brings the full list back" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="15.468">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed9f5-t-brings-the-full-list-back/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed9f5-t-brings-the-full-list-back/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed9f5-t-brings-the-full-list-back/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › a repository chosen or unchosen stays as made while the person changes page or search, and the count of chosen repositories stays shown" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="10.964">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-bf7f7-en-repositories-stays-shown/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-bf7f7-en-repositories-stays-shown/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-bf7f7-en-repositories-stays-shown/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › saving makes exactly the chosen repositories the project&apos;s repositories, A to Z, and a project with none chosen says so with the way to choose" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="9.266">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed216-s-so-with-the-way-to-choose/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed216-s-so-with-the-way-to-choose/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-ed216-s-so-with-the-way-to-choose/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › the person opens the step again, adds one repository, removes one and saves, and the project&apos;s repositories are the new choice" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="10.086">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-b5a44-sitories-are-the-new-choice/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-b5a44-sitories-are-the-new-choice/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-b5a44-sitories-are-the-new-choice/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › the files of a repository the project has not chosen cannot be opened, and once it is chosen they can" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="6.946">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-aa855--once-it-is-chosen-they-can/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-aa855--once-it-is-chosen-they-can/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-aa855--once-it-is-chosen-they-can/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › with only a keyboard and a screen reader the person searches, moves between pages, chooses, unchooses and saves, and the count is announced as a status" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="8.895">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-8f279-nt-is-announced-as-a-status/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-8f279-nt-is-announced-as-a-status/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-8f279-nt-is-announced-as-a-status/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › refreshing the list after the installation changed shows the new set of available repositories and a repository that left the installation is gone from the choice" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="8.364">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-426d8-ion-is-gone-from-the-choice/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-426d8-ion-is-gone-from-the-choice/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-426d8-ion-is-gone-from-the-choice/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › a code host that is busy is explained in plain words with a retry, never as an empty list, and trying again shows the repositories" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="3.888">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-a4463-gain-shows-the-repositories/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-a4463-gain-shows-the-repositories/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-a4463-gain-shows-the-repositories/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="See the repositories the installation reaches › a project with no connection shows no repositories to choose and nothing is read from the code host" classname="journeys/see-the-repositories-the-installation-reaches.spec.ts" time="2.499">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-c0a17--is-read-from-the-code-host/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-c0a17--is-read-from-the-code-host/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-see-the-repositor-c0a17--is-read-from-the-code-host/video.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="journeys/work-on-several-projects.spec.ts" timestamp="2026-11-16T14:10:12.596Z" hostname="" tests="5" failures="0" skipped="0" time="38.316" errors="0">
+<testcase name="Several projects stay open in tabs › opening a second project shows both tabs and the Projects tab, switches between them, and shows each project&apos;s own content" classname="journeys/work-on-several-projects.spec.ts" time="7.206">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-3e6b7--each-project-s-own-content/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-3e6b7--each-project-s-own-content/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-3e6b7--each-project-s-own-content/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Several projects stay open in tabs › a project already open is brought forward by its icon or its link and never gets a second tab, and the icon of another project leaves the person on the current tab" classname="journeys/work-on-several-projects.spec.ts" time="8.311">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-27e89-e-person-on-the-current-tab/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-27e89-e-person-on-the-current-tab/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-27e89-e-person-on-the-current-tab/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Several projects stay open in tabs › closing the active project tab shows the next open tab, or the Projects tab when none is left, and the Projects tab has no close control" classname="journeys/work-on-several-projects.spec.ts" time="6.554">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-e0035-ts-tab-has-no-close-control/video-1.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-e0035-ts-tab-has-no-close-control/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-e0035-ts-tab-has-no-close-control/video-2.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Several projects stay open in tabs › selecting a tab changes the address, and a reload or the same address elsewhere shows the same tabs with the same one active" classname="journeys/work-on-several-projects.spec.ts" time="8.907">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-ab23a-bs-with-the-same-one-active/video.webm]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Several projects stay open in tabs › the tabs can be reached, switched to and closed with the keyboard alone, and a screen reader hears the tabs and which one is active" classname="journeys/work-on-several-projects.spec.ts" time="7.338">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-24b7a-abs-and-which-one-is-active/video.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-24b7a-abs-and-which-one-is-active/video-2.webm]]
+
+[[ATTACHMENT|artifacts/journeys-work-on-several-p-24b7a-abs-and-which-one-is-active/video-1.webm]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

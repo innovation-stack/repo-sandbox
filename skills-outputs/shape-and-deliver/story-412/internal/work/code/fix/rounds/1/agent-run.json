@@ -1,0 +1,12 @@
+{
+ "batch": "code-743051be",
+ "agent": "fix-failing-checks",
+ "job": "code",
+ "brief": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/fix-failing-checks.md",
+ "prompt": "You are the `fix-failing-checks` agent. Read the shared brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/shared.md`, then your brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/fix-failing-checks.md`. Named arguments: scriptsCommand=bun /Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/scripts, checkCommand=bun /Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/scripts/fix-failing-checks.ts check '.artifacts/shape-and-deliver/story-412', codebase=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0, workItemPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/work-item/work-item.json, changesPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/changes/records.jsonl, testsPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/tests/records.jsonl, outputPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/code/fix/records.jsonl, handBackPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/code/fix/hand-back.md, customInstructions=The checks found:\n- AC-1 has no passing test\n- AC-2 has no passing test\n- AC-3 has no passing test\n- AC-4 has no passing test\n- AC-5 has no passing test\n- AC-6 has no passing test\n- AC-7 has no passing test\n- AC-8 has no passing test",
+ "startedAt": "2026-11-16T10:59:21.006Z",
+ "endedAt": "2026-11-16T11:00:58.014Z",
+ "model": "sonnet",
+ "transcript": "a525fad505814f0ba",
+ "outcome": "finished"
+}

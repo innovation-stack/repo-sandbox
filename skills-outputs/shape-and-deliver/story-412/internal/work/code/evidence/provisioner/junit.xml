@@ -1,0 +1,1438 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="72" failures="0" errors="0" time="27.640169332">
+    <testsuite name="__tests__/application-settings.test.ts" timestamp="2026-11-16T11:35:53.337Z" hostname="IN-MMQW7L2X3J.local" tests="3" failures="0" errors="0" skipped="0" time="4.538124125">
+        <testcase classname="__tests__/application-settings.test.ts" name="the provisioner&apos;s settings &gt; stop the start with a message naming the setting and what to do when the environment is missing, and never print a secret" time="3.147503">
+        </testcase>
+        <testcase classname="__tests__/application-settings.test.ts" name="the provisioner&apos;s settings &gt; stop the start the same way when the environment is neither development nor production, without repeating what was set" time="0.591184833">
+        </testcase>
+        <testcase classname="__tests__/application-settings.test.ts" name="the provisioner&apos;s settings &gt; stop the start with a message naming the provider setting and what to do when the provider is missing or unknown, never repeating what was set" time="0.797751458">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/development-script.test.ts" timestamp="2026-11-16T11:35:53.338Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="3.007031334">
+        <testcase classname="__tests__/development-script.test.ts" name="the local development command &gt; runs the provisioner beside the server and the web" time="0.413011417">
+        </testcase>
+        <testcase classname="__tests__/development-script.test.ts" name="the local development command &gt; shows an organization created while it runs as ready, with the in-memory provider" time="2.54547725">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/giving-an-organization-the-latest-release.test.ts" timestamp="2026-11-16T11:35:53.338Z" hostname="IN-MMQW7L2X3J.local" tests="6" failures="0" errors="0" skipped="0" time="1.38116275">
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; keeps the organization&apos;s registry with its other cloud resources when its preparation ends, before any release is recorded" time="0.073431459">
+            <system-out>
+[17:05:44.381] INFO (#24): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.386] INFO (#25): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.397] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.398] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.402] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.404] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.406] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.408] INFO (#26): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos; }
+
+[17:05:44.418] INFO (#25): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-43ed-77f3-8c76-2bb57afb1db3&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; copies the latest recorded release into the organization&apos;s registry by its digest" time="0.056808666">
+            <system-out>
+[17:05:44.449] INFO (#29): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.452] INFO (#30): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.456] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.459] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.461] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.464] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.466] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.468] INFO (#31): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.473] INFO (#30): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.477] INFO (#29): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 0,
+  &apos;organizations.awaiting-release&apos;: 1,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.483] INFO (#34): Release copied { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+[17:05:44.485] INFO (#34): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-4439-732f-9e94-7970a162e1e0&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; records the disk image&apos;s id with the organization and the release once the disk image is created" time="0.109979959">
+            <system-out>
+[17:05:44.509] INFO (#37): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 2,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.512] INFO (#38): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.518] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.519] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.520] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.523] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.526] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.528] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.531] INFO (#38): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.534] INFO (#39): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.540] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.541] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.547] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.549] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.554] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.558] INFO (#42): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.567] INFO (#39): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.575] INFO (#37): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 0,
+  &apos;organizations.awaiting-release&apos;: 2,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.582] INFO (#45): Release copied { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.584] INFO (#45): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-446e-751e-9c96-b4955d444359&apos; }
+
+[17:05:44.590] INFO (#48): Release copied { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+[17:05:44.593] INFO (#48): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-4474-740a-980b-12aff1d54a11&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; changes nothing and makes no second disk image when an organization that holds the latest release&apos;s disk image is prepared again" time="0.051573417">
+            <system-out>
+[17:05:44.612] INFO (#51): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.614] INFO (#52): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.616] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.617] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.619] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.620] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.622] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.624] INFO (#53): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.628] INFO (#52): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.630] INFO (#51): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 0,
+  &apos;organizations.awaiting-release&apos;: 1,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.633] INFO (#56): Release copied { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+[17:05:44.635] INFO (#56): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-44de-7307-8666-19d0dfdc6902&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; changes nothing for an organization that holds a disk image when a newer release is recorded" time="0.050203792">
+            <system-out>
+[17:05:44.660] INFO (#59): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.663] INFO (#60): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.665] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.668] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.670] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.672] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.673] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.675] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.679] INFO (#60): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.682] INFO (#59): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 0,
+  &apos;organizations.awaiting-release&apos;: 1,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.684] INFO (#64): Release copied { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+[17:05:44.686] INFO (#64): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-450e-73fa-a2f3-91f05c813583&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/giving-an-organization-the-latest-release.test.ts" name="giving an organization the latest release &gt; gives an organization prepared before the registry existed its registry and disk image the same way" time="0.029516542">
+            <system-out>
+[17:05:44.717] INFO (#67): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 0,
+  &apos;organizations.awaiting-release&apos;: 1,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.721] INFO (#69): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4540-772f-9bb5-056827ea30f5&apos; }
+
+[17:05:44.722] INFO (#69): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4540-772f-9bb5-056827ea30f5&apos; }
+
+[17:05:44.723] INFO (#69): Release copied { &apos;organization.id&apos;: &apos;01a1e424-4540-772f-9bb5-056827ea30f5&apos; }
+
+[17:05:44.724] INFO (#69): Disk image kept { &apos;organization.id&apos;: &apos;01a1e424-4540-772f-9bb5-056827ea30f5&apos; }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/organization-configuration.test.ts" timestamp="2026-11-16T11:35:53.341Z" hostname="IN-MMQW7L2X3J.local" tests="4" failures="0" errors="0" skipped="0" time="0.443249583">
+        <testcase classname="__tests__/organization-configuration.test.ts" name="preparing an organization needs its configuration &gt; ends the preparation failed with the reason that its configuration is missing, asks the provider for nothing and leaves no resource" time="0.042884167">
+            <system-out>
+[17:05:45.605] INFO (#20): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.612] INFO (#21): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-48b3-71b3-9d78-edb6c75436fc&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.622] INFO (#21): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-48b3-71b3-9d78-edb6c75436fc&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/organization-configuration.test.ts" name="preparing an organization needs its configuration &gt; ends the preparation failed with the reason that its configuration cannot be read, asks the provider for nothing and leaves no resource" time="0.020980292">
+            <system-out>
+[17:05:45.636] INFO (#24): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.638] INFO (#25): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-48dc-7685-88a4-26aa301f40af&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.646] INFO (#25): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-48dc-7685-88a4-26aa301f40af&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/organization-configuration.test.ts" name="preparing an organization needs its configuration &gt; prepares an organization that has its configuration, ending it ready with its six cloud resources" time="0.029586916">
+            <system-out>
+[17:05:45.657] INFO (#28): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.660] INFO (#29): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.666] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.668] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.669] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.670] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.671] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.673] INFO (#30): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos; }
+
+[17:05:45.676] INFO (#29): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-48f1-74ad-ad92-bc56db10e7a7&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/organization-configuration.test.ts" name="preparing an organization needs its configuration &gt; writes logs that hold only ids and counts while it prepares an organization" time="0.02039375">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/preparing-and-removing-an-organization.test.ts" timestamp="2026-11-16T11:35:53.342Z" hostname="IN-MMQW7L2X3J.local" tests="16" failures="0" errors="0" skipped="0" time="3.153635375">
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; keeps each cloud resource with its kind and address as soon as it is made, one record per kind, and shows the organization ready" time="0.076880916">
+            <system-out>
+[17:05:44.378] INFO (#23): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.386] INFO (#24): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.398] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.402] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.406] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.408] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.412] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.417] INFO (#25): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos; }
+
+[17:05:44.428] INFO (#24): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-43e7-7325-ab99-4c007bff5b75&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; runs only the steps whose resources are not kept when it picks the organization up again, and finishes" time="0.038983375">
+            <system-out>
+[17:05:44.445] INFO (#34): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.448] INFO (#35): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.453] INFO (#36): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos; }
+
+[17:05:44.457] INFO (#36): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos; }
+
+[17:05:44.460] INFO (#36): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos; }
+
+[17:05:44.464] INFO (#36): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos; }
+
+[17:05:44.469] INFO (#35): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4432-7686-bc89-769128dbbbd8&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; repeats without error a step that succeeded in the cloud but was not kept, and keeps the same resource" time="0.052990417">
+            <system-out>
+[17:05:44.482] INFO (#43): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.485] INFO (#44): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.494] INFO (#47): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.499] INFO (#48): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos;,
+  &apos;preparation.attempt&apos;: 2
+}
+
+[17:05:44.504] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.506] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.508] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.510] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.512] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.514] INFO (#49): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos; }
+
+[17:05:44.520] INFO (#48): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4459-7436-8ab4-50cacebab42e&apos;,
+  &apos;preparation.attempt&apos;: 2
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; shows the organization failed with the reason timeout when its preparation exceeds its set time" time="0.32175975">
+            <system-out>
+[17:05:44.532] INFO (#52): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.535] INFO (#53): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-448e-7714-a6cd-536927ffdcc9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.845] INFO (#53): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-448e-7714-a6cd-536927ffdcc9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; handles several organizations one at a time and loses none" time="0.240405916">
+            <system-out>
+[17:05:44.863] INFO (#57): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 3,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:44.867] INFO (#58): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.877] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.884] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.891] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.897] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.904] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.910] INFO (#61): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos; }
+
+[17:05:44.914] INFO (#58): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.916] INFO (#59): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.925] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.931] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.938] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.945] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.951] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.958] INFO (#63): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos; }
+
+[17:05:44.963] INFO (#59): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.965] INFO (#60): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:44.973] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:44.980] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:44.986] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:44.993] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:44.999] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:45.005] INFO (#65): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos; }
+
+[17:05:45.008] INFO (#60): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.045] INFO (#67): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-45d0-76ba-b236-84105940da2d&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:45.069] INFO (#67): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-45d4-7130-a692-3033e1b3e716&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:45.085] INFO (#67): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-45d7-75bc-a741-b7829e03df2f&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; hands an organization created while others are being prepared a turn at the next pass, up to the concurrency, and prepares none twice" time="1.289893333">
+            <system-out>
+[17:05:45.095] INFO (#68): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.097] INFO (#69): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.109] INFO (#68): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.112] INFO (#75): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.116] INFO (#68): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:45.204] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.217] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.309] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.319] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.411] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.420] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.514] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.522] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.617] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.625] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.721] INFO (#73): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos; }
+
+[17:05:45.727] INFO (#76): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos; }
+
+[17:05:45.728] INFO (#69): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-46c0-74cb-9b27-2ca8b755a0a5&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.731] INFO (#75): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-46ce-7474-bef7-4dfdc700c401&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.731] INFO (#78): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:45.838] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:45.941] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:46.045] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:46.150] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:46.254] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:46.360] INFO (#79): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos; }
+
+[17:05:46.368] INFO (#78): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-46d7-722c-8e6d-5f6e359dc83c&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="preparing an organization &gt; refuses a second provisioner while one is running" time="0.006205042">
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; shows a ready organization with no project as deleting and keeps its name and address name reserved" time="0.046688792">
+            <system-out>
+[17:05:46.402] INFO (#83): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:46.405] INFO (#84): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.409] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.411] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.412] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.413] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.415] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.417] INFO (#85): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos; }
+
+[17:05:46.421] INFO (#84): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; shows a failed organization with no project as deleting" time="0.02516725">
+            <system-out>
+[17:05:46.437] INFO (#88): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 1
+}
+
+[17:05:46.441] INFO (#88): Removal failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4bd1-72de-89c2-c0edbfed914b&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:46.443] INFO (#89): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4bff-7023-9fca-bd645bb8936f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.448] INFO (#89): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4bff-7023-9fca-bd645bb8936f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; refuses to delete an organization still preparing, and one that has a project, and leaves both as they are" time="0.044061583">
+            <system-out>
+[17:05:46.461] INFO (#93): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 1
+}
+
+[17:05:46.468] INFO (#93): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4bff-7023-9fca-bd645bb8936f&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:46.470] INFO (#94): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.473] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.474] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.475] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.476] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.477] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.477] INFO (#95): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos; }
+
+[17:05:46.481] INFO (#94): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4c18-7545-880c-e336bcefbe57&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; removes the audit workspace and the resource group from the cloud first, and only then the saved resources and the record, and writes that the deletion finished" time="0.045650083">
+            <system-out>
+[17:05:46.505] INFO (#98): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 2,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:46.507] INFO (#99): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.509] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.510] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.510] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.511] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.512] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.512] INFO (#101): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos; }
+
+[17:05:46.515] INFO (#99): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4c32-7454-a1ee-d1bb9a45e40f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.517] INFO (#100): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.520] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.521] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.522] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.523] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.524] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.525] INFO (#103): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos; }
+
+[17:05:46.528] INFO (#100): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.542] INFO (#105): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4c44-71a3-b33c-bd22063c3a82&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; shows deletion failed with the reason timeout when the cloud has not finished the removal by its limit counted from the entry that it started, and keeps a younger removal deleting" time="0.065271667">
+            <system-out>
+[17:05:46.558] INFO (#108): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 2,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:46.560] INFO (#109): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.563] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.564] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.565] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.566] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.567] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.568] INFO (#111): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos; }
+
+[17:05:46.571] INFO (#109): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.573] INFO (#110): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.576] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.577] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.578] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.579] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.580] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.581] INFO (#113): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos; }
+
+[17:05:46.588] INFO (#110): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.608] INFO (#115): Removal failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4c77-7670-8419-0b475c2646e9&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; prepares a new organization in the same pass that finds another removal still pending, and ends the removal on the pass the cloud finishes" time="0.066966125">
+            <system-out>
+[17:05:46.617] INFO (#117): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 1
+}
+
+[17:05:46.622] INFO (#117): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4c72-7285-b412-1a17bd131a9f&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:46.623] INFO (#118): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.625] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.627] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.628] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.629] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.630] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.631] INFO (#119): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos; }
+
+[17:05:46.634] INFO (#118): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.645] INFO (#121): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 1
+}
+
+[17:05:46.648] INFO (#122): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.651] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.652] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.654] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.656] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.657] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.658] INFO (#123): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos; }
+
+[17:05:46.663] INFO (#122): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4cd0-7597-a1f6-504ad4e64d3a&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.676] INFO (#126): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4cb4-76f6-9b0c-dbe0ed6a7631&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; shows deletion failed with a reason when the removal fails, and deleting it again shows deleting and retries until it is gone" time="0.048895292">
+            <system-out>
+[17:05:46.684] INFO (#128): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:46.686] INFO (#129): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.688] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.689] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.690] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.691] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.692] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.694] INFO (#130): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos; }
+
+[17:05:46.697] INFO (#129): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.711] INFO (#132): Removal failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[17:05:46.725] INFO (#133): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4cf7-7060-87ff-b9d9d18a9561&apos;,
+  &apos;deletion.attempt&apos;: 2
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="deleting an organization &gt; removes whatever a failed preparation left when the failed organization is deleted" time="0.038051708">
+            <system-out>
+[17:05:46.734] INFO (#135): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[17:05:46.736] INFO (#136): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4d28-7153-a423-bc9eccbba6a1&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.739] INFO (#137): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4d28-7153-a423-bc9eccbba6a1&apos; }
+
+[17:05:46.741] INFO (#137): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4d28-7153-a423-bc9eccbba6a1&apos; }
+
+[17:05:46.745] INFO (#136): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4d28-7153-a423-bc9eccbba6a1&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:05:46.763] INFO (#139): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4d28-7153-a423-bc9eccbba6a1&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/preparing-and-removing-an-organization.test.ts" name="what the provisioner writes while it works &gt; holds only ids and counts in its logs while it prepares and removes an organization" time="0.031665709">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/provider-named-by-setting.test.ts" timestamp="2026-11-16T11:35:53.349Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="3.93530725">
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the provisioner&apos;s provider &gt; is the Azure provider in the development environment too, taking the Azure settings the environment names" time="2.657958042">
+        </testcase>
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the provisioner&apos;s provider &gt; prepares in memory and makes no Azure call when the in-memory provider is named, whatever Azure setting is missing" time="0.528222417">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main.test.ts" timestamp="2026-11-16T11:35:53.349Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="9.738830958">
+        <testcase classname="src/main.test.ts" name="the provisioner process &gt; stops a second provisioner at once without preparing anything while the first carries on, and lets a new one run once the first has stopped" time="3.452736333">
+        </testcase>
+        <testcase classname="src/main.test.ts" name="the provisioner process &gt; exports and prints only ids and counts, never what the provider returned or a statement&apos;s text" time="5.493887459">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/providers/azure/azure-provider.test.ts" timestamp="2026-11-16T11:35:53.349Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.016649458">
+        <testcase classname="src/providers/azure/azure-provider.test.ts" name="the Azure provider &gt; makes the organization&apos;s resource group, audit workspace, secret store, network, sandbox group and registry in the organization&apos;s region, whatever region the applications run in" time="0.013032084">
+        </testcase>
+        <testcase classname="src/providers/azure/azure-provider.test.ts" name="the Azure provider &gt; refuses an organization placed in a region Azure does not offer every kind in as misconfigured, and makes nothing" time="0.001709708">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/providers/azure/organization-registry.test.ts" timestamp="2026-11-16T11:35:53.349Z" hostname="IN-MMQW7L2X3J.local" tests="9" failures="0" errors="0" skipped="0" time="0.01830375">
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; makes the registry in the organization&apos;s resource group and region, labelled as the organization&apos;s other resources are" time="0.005887792">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; copies the release into the organization&apos;s registry by the application&apos;s digest, from the application&apos;s registry" time="0.001218125">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; creates the disk image in the organization&apos;s sandbox group from the copied digest and gives back its id once it is ready" time="0.002806958">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; makes no second disk image and no token when the sandbox group already holds the release&apos;s disk image" time="0.00146475">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; leaves no pull token behind when the disk image is already ready, as after a crash that left one" time="0.000662958">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; limits the pull token to reading the one repository of the registry, makes it before the disk image and removes it once the image is ready" time="0.0006465">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; removes the pull token even when the disk image cannot be made, and keeps its password out of every log" time="0.002647791">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; removes the pull token and its scope map when its password cannot be made" time="0.000727792">
+        </testcase>
+        <testcase classname="src/providers/azure/organization-registry.test.ts" name="an organization&apos;s registry and the disk image of a release &gt; removes a disk image found failed and makes a new one under the same name, with no pull token left" time="0.001155584">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/providers/in-memory-provider.test.ts" timestamp="2026-11-16T11:35:53.350Z" hostname="IN-MMQW7L2X3J.local" tests="14" failures="0" errors="0" skipped="0" time="0.008729708">
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; creates the organization&apos;s secret store at an address marked as in-memory when told to succeed" time="0.00216075">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason unauthorized when told to fail with it" time="0.000963958">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason forbidden when told to fail with it" time="0.000199459">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason misconfigured when told to fail with it" time="0.000134875">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason quota exceeded when told to fail with it" time="0.000141">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason unreachable when told to fail with it" time="0.000171958">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason configuration missing when told to fail with it" time="0.000137125">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason configuration unreadable when told to fail with it" time="0.000130583">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason timeout when told to fail with it" time="0.000144625">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; fails with exactly the reason unknown when told to fail with it" time="0.000147584">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; takes the time chosen to prepare when told to run slowly" time="0.001839667">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; leaves the organization partly prepared when told to stop midway, and a second preparation finishes that store" time="0.000272083">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; makes one resource of each kind, which a removal takes away, and fails to remove as told" time="0.000892792">
+        </testcase>
+        <testcase classname="src/providers/in-memory-provider.test.ts" name="the in-memory provider &gt; keeps one secret store and changes nothing when an organization is prepared twice" time="0.000197791">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/provisioning.test.ts" timestamp="2026-11-16T11:35:53.351Z" hostname="IN-MMQW7L2X3J.local" tests="10" failures="0" errors="0" skipped="0" time="1.387801625">
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization failed with its own reason, and asks the provider for nothing, when its configuration is missing" time="0.047962375">
+            <system-out>
+[05:30:03.000] INFO (#21): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:06.000] INFO (#25): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-440a-708c-ab19-3052951c5a85&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:09.000] INFO (#25): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-440a-708c-ab19-3052951c5a85&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization ready when the provider succeeds" time="0.04138275">
+            <system-out>
+[05:30:02.000] INFO (#35): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:03.000] INFO (#38): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:06.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:07.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:08.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:09.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:10.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:11.000] INFO (#40): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos; }
+
+[05:30:13.000] INFO (#38): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4438-738c-9596-59706fb21127&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization ready after the waits when the provider is unreachable twice and then succeeds" time="0.081768042">
+            <system-out>
+[05:30:02.000] INFO (#53): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:04.000] INFO (#56): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:20.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:22.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:22.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:23.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:24.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:25.000] INFO (#59): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos; }
+
+[05:30:27.000] INFO (#56): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4462-7382-9d26-41731ab4f302&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization failed at once with the reason, and never retries, when the provider fails with a reason that needs a person" time="0.098738167">
+            <system-out>
+[05:30:03.000] INFO (#85): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:05.000] INFO (#89): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-44b3-7541-be5d-bfe4d38ab80f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:10.000] INFO (#89): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-44b3-7541-be5d-bfe4d38ab80f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:02.000] INFO (#99): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:03.000] INFO (#102): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-44db-71a8-a9ce-0d3e73ea6059&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:05.000] INFO (#102): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-44db-71a8-a9ce-0d3e73ea6059&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:01.000] INFO (#108): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#111): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-44ed-7137-bc83-91689843e9b9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:05.000] INFO (#111): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-44ed-7137-bc83-91689843e9b9&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:01.000] INFO (#117): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#120): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4501-776c-9130-3e98d417a348&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:05.000] INFO (#120): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4501-776c-9130-3e98d417a348&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization failed with quota exceeded when the provider keeps failing with it until the retries run out" time="0.190741625">
+            <system-out>
+[05:30:20.000] INFO (#127): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:30.000] INFO (#131): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4516-7361-9ff8-a36b4358c747&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:43:00.000] INFO (#131): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4516-7361-9ff8-a36b4358c747&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; keeps each resource as it is made, one of each kind, and asks the provider only for the kinds not kept after a kill" time="0.036149375">
+            <system-out>
+[05:30:01.000] INFO (#210): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#212): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:04.000] INFO (#214): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:05.000] INFO (#214): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:02.000] INFO (#219): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:03.000] INFO (#222): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos;,
+  &apos;preparation.attempt&apos;: 2
+}
+
+[05:30:04.000] INFO (#224): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:05.000] INFO (#224): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:05.000] INFO (#224): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:05.000] INFO (#224): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos; }
+
+[05:30:07.000] INFO (#222): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-45d5-7152-a91e-4fb3043c4ab5&apos;,
+  &apos;preparation.attempt&apos;: 2
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; ends an organization failed with the reason timeout, and stops asking the provider, when its preparation outlasts its limit" time="0.01386325">
+            <system-out>
+[05:30:30.000] INFO (#231): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:31:00.000] INFO (#233): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-45f9-7647-b530-bc3c3181a26f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:32:00.000] INFO (#233): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-45f9-7647-b530-bc3c3181a26f&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="preparing the organizations that are preparing &gt; keeps an audit log entry for the start, and for the success or the failure, with the attempt and the failure&apos;s reason" time="0.028349416">
+            <system-out>
+[05:30:01.000] INFO (#240): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#242): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:03.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:03.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:04.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:04.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:05.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:05.000] INFO (#244): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos; }
+
+[05:30:06.000] INFO (#242): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4606-71c8-a386-c79d38dcb067&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:01.000] INFO (#250): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#252): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4616-75e1-a0c5-cb602f00ec48&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:03.000] INFO (#252): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e424-4616-75e1-a0c5-cb602f00ec48&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="removing the organizations that are deleting &gt; removes the organization&apos;s resources from the cloud first, and only then its saved resources and its record, with the entry that the deletion finished" time="0.042545625">
+            <system-out>
+[05:30:01.000] INFO (#258): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#260): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:03.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:03.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:04.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:04.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:05.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:05.000] INFO (#262): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos; }
+
+[05:30:06.000] INFO (#260): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:07.000] INFO (#268): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-4623-70ab-84e5-66db5432f9ec&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="src/provisioning.test.ts" name="removing the organizations that are deleting &gt; ends an organization deletion failed with the reason, keeps its resources and record, and removes them when deleting is asked again" time="0.046307833">
+            <system-out>
+[05:30:01.000] INFO (#278): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 0
+}
+
+[05:30:02.000] INFO (#280): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:03.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:03.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:03.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:04.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:04.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:04.000] INFO (#282): Cloud resource kept { &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos; }
+
+[05:30:05.000] INFO (#280): Preparation succeeded {
+  &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[05:30:04.000] INFO (#288): Removal failed {
+  &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+[05:30:04.000] INFO (#293): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e424-464e-70bf-8abb-8b510e6d6349&apos;,
+  &apos;deletion.attempt&apos;: 2
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/tracer-filter.test.ts" timestamp="2026-11-16T11:35:53.353Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.011343416">
+        <testcase classname="src/tracer-filter.test.ts" name="the spans the provisioner exports &gt; keep a statement&apos;s SQL text off and the rest of what the driver records on" time="0.005970833">
+        </testcase>
+        <testcase classname="src/tracer-filter.test.ts" name="the spans the provisioner exports &gt; end a failure with its name and none of the text its message holds" time="0.00323125">
+        </testcase>
+    </testsuite>
+</testsuites>

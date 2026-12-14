@@ -1,0 +1,43 @@
+{
+  "id": "412",
+  "kind": "technical",
+  "title": "Give a run's analysis its request, with exclusions left out",
+  "criteria": [
+    {
+      "ac": "AC-1",
+      "text": "Given a project with exclusions, when the workspace of a code-analysis run is laid out, then the request lists each cloned repository as a source folder and each exclusion as a rule that leaves out exactly that file or folder of that repository, with a reason."
+    },
+    {
+      "ac": "AC-2",
+      "text": "Given an excluded path that holds a space, a glob character or a leading `!` or `#`, when the skill reads the request, then that path is left out and no other."
+    },
+    {
+      "ac": "AC-3",
+      "text": "Given an exclusion in one repository, when the skill reads the request, then no file of another repository is left out by it."
+    },
+    {
+      "ac": "AC-4",
+      "text": "Given a project with no exclusions, when the workspace is laid out, then the request leaves nothing out."
+    },
+    {
+      "ac": "AC-5",
+      "text": "Given the request, when the skill reads it, then it accepts it."
+    },
+    {
+      "ac": "AC-6",
+      "text": "Given a workspace laid out again for the same run, when it is done, then the request is written again and nothing else in the workspace changes."
+    },
+    {
+      "ac": "AC-7",
+      "text": "Given the Hello action, when its workspace is laid out, then no request is written."
+    },
+    {
+      "ac": "AC-8",
+      "text": "Given a run, when its spans and logs are inspected, then they carry the count of exclusions and never a path."
+    },
+    {
+      "ac": "AC-9",
+      "text": "Given this story's tests, when they run, then each reaches the real service its path talks to and none uses an in-memory implementation, a stand-in or a model double."
+    }
+  ]
+}

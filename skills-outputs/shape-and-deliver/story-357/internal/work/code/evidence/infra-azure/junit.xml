@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="0.036334416">
+    <testsuite name="src/install.test.ts" timestamp="2026-11-16T14:05:38.159Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.017156875">
+        <testcase classname="src/install.test.ts" name="the installer run on a subscription &gt; makes the application vault, lets the broker&apos;s identity read its secrets and nothing else, and changes nothing when run again" time="0.015565291">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/roles.test.ts" timestamp="2026-11-16T14:05:38.160Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="0.019177541">
+        <testcase classname="src/roles.test.ts" name="the sandboxes role &gt; may read its sandbox group, which names where the group&apos;s sandbox service is" time="0.005049625">
+        </testcase>
+        <testcase classname="src/roles.test.ts" name="the provisioner&apos;s role &gt; holds no sandbox action, so it cannot run a sandbox: the sandboxes role stays the orchestrator&apos;s" time="0.000871958">
+        </testcase>
+        <testcase classname="src/roles.test.ts" name="the provisioner&apos;s role &gt; may give no blob data role at the subscription: its condition admits the keys and the sandboxes roles only" time="0.0012385">
+        </testcase>
+        <testcase classname="src/roles.test.ts" name="the file store grant role &gt; writes and deletes a role assignment and nothing else" time="0.00294925">
+        </testcase>
+        <testcase classname="src/roles.test.ts" name="the file store grant role &gt; admits, to write and to delete, the blob data role to a workload identity alone" time="0.004791">
+        </testcase>
+    </testsuite>
+</testsuites>

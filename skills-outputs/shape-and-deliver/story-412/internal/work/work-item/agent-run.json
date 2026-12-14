@@ -1,0 +1,13 @@
+{
+ "batch": "work-item-f5501a38",
+ "agent": "fetch-work-item",
+ "job": "work-item",
+ "brief": "/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/fetch-work-item.md",
+ "prompt": "You are the `fetch-work-item` agent. Read the shared brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/shared.md`, then your brief at `/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.agents/skills/shape-and-deliver/agents/fetch-work-item.md`. Named arguments: workItemUrl=https://github.com/innovation-stack/repo-sandbox/issues/412, outputPath=/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-fbcdf0/.artifacts/shape-and-deliver/story-412/internal/work/work-item/work-item.md",
+ "startedAt": "2026-11-16T09:43:16.958Z",
+ "endedAt": "2026-11-16T09:44:12.206Z",
+ "model": "sonnet",
+ "inputTokens": 62109,
+ "transcript": "a4cca68bd64b09fb2",
+ "outcome": "finished"
+}

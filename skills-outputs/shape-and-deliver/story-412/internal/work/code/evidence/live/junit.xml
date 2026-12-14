@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="10" failures="0" errors="0" time="590.788366625">
+    <testsuite name="__tests__/organization-network.live.test.ts" timestamp="2026-11-16T12:25:00.614Z" hostname="IN-MMQW7L2X3J.local" tests="10" failures="0" errors="0" skipped="0" time="590.788366625">
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; gives a new organization its own virtual network and one delegated subnet in its own resource group and region, recorded among its resources" time="5.461788292">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; changes nothing when a prepared organization is prepared again" time="4.53405375">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; shows an organization whose network is still being made as preparing, and makes no connection for its sandbox group until the network is there" time="0.226893583">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; fails with a named network reason when the network cannot be made, leaves nothing half-made, and carries on from what exists when prepared again" time="163.390018875">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; has its subnet delegated to the sandbox service with the storage service endpoint enabled, when read back from the cloud" time="1.226934834">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; refuses to start, naming the missing permission, when the installer&apos;s role lacks a network permission" time="12.045992666">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; gives two organizations each a virtual network of its own with no peering, and binds every service of each that is bound to a network to its own subnet and to no other organization&apos;s" time="2.055400541">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; lists no subnet in the secret store and admits only the broker&apos;s addresses, when read back from the cloud" time="0.509247583">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; holds only ids and counts in the database, the logs and the spans after a preparation, and no address of a customer&apos;s own" time="0.38139275">
+        </testcase>
+        <testcase classname="__tests__/organization-network.live.test.ts" name="an organization&apos;s own network, live &gt; removes the network and subnet with the resource group, and nothing of the organization remains, when a prepared organization with a sandbox group and a connection is removed" time="97.792545125">
+            <system-out>
+[17:51:43.910] INFO (#174): Provisioning organizations {
+  &apos;organizations.preparing&apos;: 1,
+  &apos;organizations.awaiting-release&apos;: 0,
+  &apos;organizations.deleting&apos;: 1
+}
+
+[17:52:13.239] INFO (#175): Preparation started {
+  &apos;organization.id&apos;: &apos;01a1e44b-a004-72ce-83ba-8a217b291da1&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:52:16.358] WARN (#176): Organization network not made {
+  &apos;organization.id&apos;: &apos;01a1e44b-a004-72ce-83ba-8a217b291da1&apos;,
+  &apos;failure.name&apos;: &apos;OrganizationNetworkFailed&apos;,
+  &apos;failure.reason&apos;: &apos;misconfigured&apos;
+}
+
+[17:52:16.372] INFO (#175): Preparation failed {
+  &apos;organization.id&apos;: &apos;01a1e44b-a004-72ce-83ba-8a217b291da1&apos;,
+  &apos;preparation.attempt&apos;: 1
+}
+
+[17:53:19.307] INFO (#186): Removal finished {
+  &apos;organization.id&apos;: &apos;01a1e44a-047e-709d-b00d-8ea5bda66b6b&apos;,
+  &apos;deletion.attempt&apos;: 1
+}
+
+            </system-out>
+        </testcase>
+    </testsuite>
+</testsuites>

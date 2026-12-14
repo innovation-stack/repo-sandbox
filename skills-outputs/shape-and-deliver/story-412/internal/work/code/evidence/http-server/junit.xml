@@ -1,0 +1,256 @@
+<testsuites id="" name="" tests="86" failures="0" skipped="0" errors="0" time="54.723820999999994">
+<testsuite name="audit-log/read.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="4" failures="0" skipped="0" time="0.641" errors="0">
+<testcase name="the audit log › is proved for every operation of the api that changes state" classname="audit-log/read.spec.ts" time="0.009">
+</testcase>
+<testcase name="the audit log › holds one entry of kind project created for a project created in an organization through the api, and none from another organization" classname="audit-log/read.spec.ts" time="0.191">
+</testcase>
+<testcase name="the audit log › holds an entry of kind exclusions changed, and no path, for a file excluded and a folder included through the api" classname="audit-log/read.spec.ts" time="0.141">
+</testcase>
+<testcase name="the audit log › answers the latest page with a way to read earlier ones when it holds more entries than a page" classname="audit-log/read.spec.ts" time="0.3">
+</testcase>
+</testsuite>
+<testsuite name="organization/answers-hold-no-cloud-detail.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="5" failures="0" skipped="0" time="0.301" errors="0">
+<testcase name="what the api answers about an organization › holds only the organization&apos;s own fields, its status and a closed reason code, and nothing about Azure, when it is ready" classname="organization/answers-hold-no-cloud-detail.spec.ts" time="0.051">
+</testcase>
+<testcase name="what the api answers about an organization › holds only the organization&apos;s own fields, its status and a closed reason code, and nothing about Azure, when it is failed" classname="organization/answers-hold-no-cloud-detail.spec.ts" time="0.051">
+</testcase>
+<testcase name="what the api answers about an organization › holds only the organization&apos;s own fields, its status and a closed reason code, and nothing about Azure, when it is deleting" classname="organization/answers-hold-no-cloud-detail.spec.ts" time="0.05">
+</testcase>
+<testcase name="what the api answers about an organization › holds only the organization&apos;s own fields, its status and a closed reason code, and nothing about Azure, when it is deletion failed" classname="organization/answers-hold-no-cloud-detail.spec.ts" time="0.05">
+</testcase>
+<testcase name="what the api answers about an organization › holds only a closed code, and nothing about Azure, in every error body about an organization" classname="organization/answers-hold-no-cloud-detail.spec.ts" time="0.099">
+</testcase>
+</testsuite>
+<testsuite name="organization/configuration-failure.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="2" failures="0" skipped="0" time="0.096" errors="0">
+<testcase name="an organization that failed because of its configuration › is answered with the stable reason and no text of its own: configuration missing" classname="organization/configuration-failure.spec.ts" time="0.057">
+</testcase>
+<testcase name="an organization that failed because of its configuration › is answered with the stable reason and no text of its own: configuration unreadable" classname="organization/configuration-failure.spec.ts" time="0.039">
+</testcase>
+</testsuite>
+<testsuite name="organization/create.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="3" failures="0" skipped="0" time="0.02" errors="0">
+<testcase name="creating an organization › answers 201 with the name, the address name made from it and the status preparing, and no identifier" classname="organization/create.spec.ts" time="0.008">
+</testcase>
+<testcase name="creating an organization › answers 422 with the code that tells the person to use letters or digits for a name that makes no address name, and creates nothing" classname="organization/create.spec.ts" time="0.006">
+</testcase>
+<testcase name="creating an organization › answers 422 with the code of a kept address for a name that makes a word the product uses, and creates nothing" classname="organization/create.spec.ts" time="0.006">
+</testcase>
+</testsuite>
+<testsuite name="organization/delete.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="5" failures="0" skipped="0" time="0.254" errors="0">
+<testcase name="deleting an organization › answers 404 with the code ORGANIZATION_NOT_FOUND for an address that names no organization and for text that is not an address name" classname="organization/delete.spec.ts" time="0.006">
+</testcase>
+<testcase name="deleting an organization › answers 409 with the code ORGANIZATION_PREPARING for an organization still preparing, and removes neither it nor another organization" classname="organization/delete.spec.ts" time="0.017">
+</testcase>
+<testcase name="deleting an organization › answers 409 with the code ORGANIZATION_HAS_PROJECTS for a ready organization that has a project, and removes neither" classname="organization/delete.spec.ts" time="0.049">
+</testcase>
+<testcase name="deleting an organization › answers 204 for a ready organization with no project, then shows it deleting at its address and in the list, its name and address name still reserved, and another organization with a project untouched" classname="organization/delete.spec.ts" time="0.088">
+</testcase>
+<testcase name="deleting an organization › answers 204 for a failed organization with no project, then shows it deleting at its address and in the list, its name and address name still reserved, and another organization with a project untouched" classname="organization/delete.spec.ts" time="0.094">
+</testcase>
+</testsuite>
+<testsuite name="organization/lifecycle.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="1" failures="0" skipped="0" time="0.275" errors="0">
+<testcase name="an organization from its creation to its deletion › is deleted only when it is ready and has no project, and another organization can be created while it is deleting" classname="organization/lifecycle.spec.ts" time="0.275">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="project/address-name.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="1" failures="0" skipped="0" time="0.06" errors="0">
+<testcase name="creating a project from a name of non-Latin letters › answers 422 with the code that tells the person to use letters or digits" classname="project/address-name.spec.ts" time="0.06">
+</testcase>
+</testsuite>
+<testsuite name="project/chosen-repositories.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="6" failures="0" skipped="0" time="0.575" errors="0">
+<testcase name="the repositories a project analyses › holds exactly the saved set, and saving the same set again changes nothing" classname="project/chosen-repositories.spec.ts" time="0.12">
+</testcase>
+<testcase name="the repositories a project analyses › refuses a saved set that holds a repository the connection does not reach and keeps the set it had" classname="project/chosen-repositories.spec.ts" time="0.092">
+</testcase>
+<testcase name="the repositories a project analyses › answers each chosen repository&apos;s full name and nothing else about it" classname="project/chosen-repositories.spec.ts" time="0.064">
+</testcase>
+<testcase name="the repositories a project analyses › refuses an exclusion in a repository the project has not chosen and keeps nothing" classname="project/chosen-repositories.spec.ts" time="0.072">
+</testcase>
+<testcase name="the repositories a project analyses › starts a repository chosen again with no exclusions, while the repositories that stayed keep theirs" classname="project/chosen-repositories.spec.ts" time="0.142">
+</testcase>
+<testcase name="the repositories a project analyses › records that repositories were saved once per change and holds no repository name in the audit log" classname="project/chosen-repositories.spec.ts" time="0.085">
+</testcase>
+</testsuite>
+<testsuite name="project/code-host.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="3" failures="0" skipped="0" time="0.242" errors="0">
+<testcase name="connecting a project&apos;s code host through the broker › is answered with 204 and read as connected, with the key in no answer, when the code host accepts the credentials" classname="project/code-host.spec.ts" time="0.112">
+</testcase>
+<testcase name="connecting a project&apos;s code host through the broker › is answered with 422 CODE_HOST_REFUSED, the key removed and the project not connected, when the code host refuses the credentials" classname="project/code-host.spec.ts" time="0.078">
+</testcase>
+<testcase name="connecting a project&apos;s code host through the broker › is answered with 503 CODE_HOST_BUSY, the key removed and the project not connected, when the code host is busy" classname="project/code-host.spec.ts" time="0.052">
+</testcase>
+</testsuite>
+<testsuite name="project/create.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="8" failures="0" skipped="0" time="0.308" errors="0">
+<testcase name="creating a project › answers 201 with the created project&apos;s name and address name, and no identifier of the project or the organization" classname="project/create.spec.ts" time="0.052">
+</testcase>
+<testcase name="creating a project › lists the created project" classname="project/create.spec.ts" time="0.041">
+</testcase>
+<testcase name="creating a project › answers 409 with the code PROJECT_NAME_TAKEN for the name of another project in other letter case" classname="project/create.spec.ts" time="0.044">
+</testcase>
+<testcase name="creating a project › answers 400 for a name of more than 20 characters and creates no project" classname="project/create.spec.ts" time="0.038">
+</testcase>
+<testcase name="creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_PREPARING for an organization still preparing and creates no project" classname="project/create.spec.ts" time="0.01">
+</testcase>
+<testcase name="creating a project › creates a project in an organization whose preparation failed" classname="project/create.spec.ts" time="0.04">
+</testcase>
+<testcase name="creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_DELETING for an organization whose status is deleting and creates no project" classname="project/create.spec.ts" time="0.039">
+</testcase>
+<testcase name="creating a project › answers 409 with the code CREATE_PROJECT_ORGANIZATION_DELETING for an organization whose status is deletion failed and creates no project" classname="project/create.spec.ts" time="0.044">
+</testcase>
+</testsuite>
+<testsuite name="project/delete.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="9" failures="0" skipped="0" time="43.727" errors="0">
+<testcase name="deleting a project and removing its secrets › removes the project&apos;s key, connection and exclusions, and the project leaves the list so its name can be used again" classname="project/delete.spec.ts" time="0.119">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › answers 404 for a project already deleted and for an address that is not a project&apos;s address name" classname="project/delete.spec.ts" time="0.172">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › shows the status deleting and refuses every change to the project while its key is being removed" classname="project/delete.spec.ts" time="6.068">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › asks to remove the key again after a wait and the project leaves the list once removing it succeeds" classname="project/delete.spec.ts" time="17.121">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › shows deletion failed without asking again when the secret store refuses in a way only a person can fix, and Retry starts the removal again" classname="project/delete.spec.ts" time="7.482">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › makes one removal and records one entry when Delete is pressed twice at once" classname="project/delete.spec.ts" time="6.066">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › makes one removal and records one entry for the attempt when Retry is pressed twice at once" classname="project/delete.spec.ts" time="5.155">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="deleting a project and removing its secrets › holds an entry for each deletion that starts, fails or finishes, with the attempt number and, for a failure, the reason" classname="project/delete.spec.ts" time="0.36">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="a deletion when the server restarts › carries on after the restart and the project leaves the list instead of staying deleting for ever" classname="project/delete.spec.ts" time="1.184">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="project/disconnect-code-host.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="6" failures="0" skipped="0" time="0.464" errors="0">
+<testcase name="disconnecting a project&apos;s code host through the broker › answers 204 and removes the key, after which the project reads as not connected and offers no repositories" classname="project/disconnect-code-host.spec.ts" time="0.081">
+</testcase>
+<testcase name="disconnecting a project&apos;s code host through the broker › answers 503 CODE_HOST_KEY_NOT_REMOVED and leaves the project connected when the key cannot be removed, and a retry then disconnects it" classname="project/disconnect-code-host.spec.ts" time="0.101">
+</testcase>
+<testcase name="disconnecting a project&apos;s code host through the broker › ends two disconnects at once in one disconnected state, both answered 204 and one entry recorded" classname="project/disconnect-code-host.spec.ts" time="0.088">
+</testcase>
+<testcase name="disconnecting a project&apos;s code host through the broker › keeps the two ids and lets the project connect again to the same installation" classname="project/disconnect-code-host.spec.ts" time="0.081">
+</testcase>
+<testcase name="disconnecting a project&apos;s code host through the broker › changes nothing and answers as for a project that does not exist when asked through another organization&apos;s address" classname="project/disconnect-code-host.spec.ts" time="0.054">
+</testcase>
+<testcase name="disconnecting a project&apos;s code host through the broker › is read from the project&apos;s audit log as one entry of kind code host disconnected, with no key in it" classname="project/disconnect-code-host.spec.ts" time="0.059">
+</testcase>
+</testsuite>
+<testsuite name="project/exclusions.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="3" failures="0" skipped="0" time="0.285" errors="0">
+<testcase name="the exclusions of a project › keeps a folder alone when it is excluded with files excluded inside it before, and lists nothing inside it once it is included again" classname="project/exclusions.spec.ts" time="0.129">
+</testcase>
+<testcase name="the exclusions of a project › answers a folder of a project of another organization exactly as it answers an unknown project, and changes nothing of that organization&apos;s exclusions" classname="project/exclusions.spec.ts" time="0.054">
+</testcase>
+<testcase name="the exclusions of a repository whose default branch changes › answers the same excluded paths when the repository&apos;s default branch is another branch later" classname="project/exclusions.spec.ts" time="0.102">
+</testcase>
+</testsuite>
+<testsuite name="project/folder.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="5" failures="0" skipped="0" time="0.314" errors="0">
+<testcase name="one folder of a repository of a project › answers the files and folders directly inside the folder by their own names, folders before files, each alphabetical ignoring case" classname="project/folder.spec.ts" time="0.08">
+</testcase>
+<testcase name="one folder of a repository of a project › answers no entries, and not a failure, for a repository that tracks nothing on its default branch" classname="project/folder.spec.ts" time="0.056">
+</testcase>
+<testcase name="one folder of a repository of a project › answers a failure with its code, and never an empty or shorter folder, when the level cannot be read, the host cut it short or the repository is no longer reached" classname="project/folder.spec.ts" time="0.065">
+</testcase>
+<testcase name="one folder of a repository of a project › leaves the project and its connection exactly as they were after the first level and a folder were read" classname="project/folder.spec.ts" time="0.061">
+</testcase>
+<testcase name="one folder of a repository of a project › answers a folder of a project of another organization exactly as it answers an unknown project and reads nothing from the code host" classname="project/folder.spec.ts" time="0.052">
+</testcase>
+</testsuite>
+<testsuite name="project/list.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="1" failures="0" skipped="0" time="0.052" errors="0">
+<testcase name="the project list › answers the organization&apos;s name and its projects, alphabetical ignoring case, including one just created" classname="project/list.spec.ts" time="0.052">
+</testcase>
+</testsuite>
+<testsuite name="project/named.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="8" failures="0" skipped="0" time="0.566" errors="0">
+<testcase name="the projects of an organization addressed by name › lists each project with its name and address name and no identifier of the project or the organization" classname="project/named.spec.ts" time="0.058">
+</testcase>
+<testcase name="the projects of an organization addressed by name › answers one project with its name and address name and no identifier of the project or the organization" classname="project/named.spec.ts" time="0.041">
+</testcase>
+<testcase name="the projects of an organization addressed by name › creates a project from its name, answers its name and address name with no identifier, and lists it in the organization" classname="project/named.spec.ts" time="0.039">
+</testcase>
+<testcase name="the projects of an organization addressed by name › answers a project name the organization does not have as a project not found, including a name with capitals or spaces" classname="project/named.spec.ts" time="0.039">
+</testcase>
+<testcase name="two organizations that each have projects › lists only the organization&apos;s own projects, with no name or count from the other" classname="project/named.spec.ts" time="0.088">
+</testcase>
+<testcase name="two organizations that each have projects › answers a project of the other organization exactly as it answers an unknown project name, to opening it and to deleting it" classname="project/named.spec.ts" time="0.119">
+</testcase>
+<testcase name="two organizations that each have projects › creates a project of the same name as the other organization&apos;s, leaving the other organization&apos;s project unchanged" classname="project/named.spec.ts" time="0.108">
+</testcase>
+<testcase name="two organizations that each have projects › answers each organization&apos;s list with the name of the organization it acts for" classname="project/named.spec.ts" time="0.074">
+</testcase>
+</testsuite>
+<testsuite name="project/no-organization.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="2" failures="0" skipped="0" time="0.174" errors="0">
+<testcase name="an address that names no organization › is refused as an organization not found for every call, and nothing is created or deleted in any organization" classname="project/no-organization.spec.ts" time="0.091">
+</testcase>
+<testcase name="an address that names no organization › is refused when a call names no organization at all, the way the removed addresses did, and nothing is acted on" classname="project/no-organization.spec.ts" time="0.083">
+</testcase>
+</testsuite>
+<testsuite name="project/repositories.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="9" failures="0" skipped="0" time="0.508" errors="0">
+<testcase name="the repositories a project&apos;s installation reaches › lists exactly the repositories the code host reaches with their default branches, alphabetical by name ignoring case" classname="project/repositories.spec.ts" time="0.087">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › reads the code host again on every request, so a changed installation shows its new set and a repository that left it is gone" classname="project/repositories.spec.ts" time="0.065">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › lists all 250 repositories of a large installation, none cut off" classname="project/repositories.spec.ts" time="0.057">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers an empty list, and not a failure, for an installation that reaches no repository" classname="project/repositories.spec.ts" time="0.054">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers 503 CODE_HOST_BUSY and never an empty list when the code host is busy or unreachable" classname="project/repositories.spec.ts" time="0.049">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers 422 CODE_HOST_REFUSED and never an empty list when the code host refuses the project&apos;s credentials" classname="project/repositories.spec.ts" time="0.056">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers 422 CODE_HOST_GONE, told apart from a refusal and never an empty list, when the App was uninstalled or suspended" classname="project/repositories.spec.ts" time="0.051">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers 409 CODE_HOST_NOT_CONNECTED and reads nothing from the code host for a project with no connection" classname="project/repositories.spec.ts" time="0.042">
+</testcase>
+<testcase name="the repositories a project&apos;s installation reaches › answers a project of another organization exactly as it answers an unknown project and reads nothing from the code host" classname="project/repositories.spec.ts" time="0.047">
+</testcase>
+</testsuite>
+<testsuite name="project/status.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="2" failures="0" skipped="0" time="0.174" errors="0">
+<testcase name="a project&apos;s status › is configured in the list and in the project&apos;s own answer once its code host is connected" classname="project/status.spec.ts" time="0.106">
+</testcase>
+<testcase name="a project&apos;s status › needs setup in the list and in the project&apos;s own answer when no code host is connected, and again after it is disconnected" classname="project/status.spec.ts" time="0.068">
+</testcase>
+</testsuite>
+<testsuite name="system/application-settings.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="2" failures="0" skipped="0" time="0.442" errors="0">
+<testcase name="the server&apos;s settings › stop the start with a message naming the setting and what to do when the environment is missing, and never print a secret" classname="system/application-settings.spec.ts" time="0.183">
+</testcase>
+<testcase name="the server&apos;s settings › stop the start the same way when the environment is neither development nor production, without repeating what was set" classname="system/application-settings.spec.ts" time="0.259">
+</testcase>
+</testsuite>
+<testsuite name="system/health.spec.ts" timestamp="2026-11-16T11:36:01.818Z" hostname="" tests="1" failures="0" skipped="0" time="0.004" errors="0">
+<testcase name="the api › answers /health while it can serve requests" classname="system/health.spec.ts" time="0.004">
+</testcase>
+</testsuite>
+</testsuites>

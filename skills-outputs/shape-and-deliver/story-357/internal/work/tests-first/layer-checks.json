@@ -1,0 +1,18 @@
+{
+  "phase": "afterTests",
+  "outcome": "passed",
+  "runs": [
+    {
+      "layer": "workspace",
+      "command": "bun ci",
+      "exitCode": 0,
+      "outputEnd": "bun install v1.4.3 (c6da4a4d3)\n\n34 packages installed [14.02s]\n\n$ [ -n \"$CI\" ] || [ \"$NODE_ENV\" = production ] || effect-tsgo patch\ntypescript skipped because its hash matches the replacement.\n"
+    },
+    {
+      "layer": "workspace",
+      "command": "bun run verify",
+      "exitCode": 0,
+      "outputEnd": "Checking formatting...\nAll matched files use Prettier code style!\nmarkdownlint-cli2 v0.23.3 (markdownlint v0.41.1)\nFinding: **/*.md !.agents/** !.claude/skills/** !**/node_modules/** !packages/db/drizzle/** !repo-sandbox-backlog-v3/** !modernization-control-plane/**\nLinting: 39 files\nSummary: 0 issues in 0 files\n\n✓ No issues found\nbun audit v1.4.3 (c6da4a4d3)\n\nNo vulnerabilities found (checked 1131 packages, 21 below --audit-level=high) [417.00ms]\n$ bun run format:check && bun run markdown:check && bun run deps:check && bun run unused:check && bun run audit:check\n$ prettier --check .\n$ markdownlint-cli2\n$ sherif\n$ knip && knip --production --workspace 'packages/*' && knip --production --workspace apps/web\nConfiguration hints (1)\n__tests__/support/**  apps/web  knip.json  Remove from ignore\n$ bun audit --audit-level=high --ignore=GHSA-vfj7-8cjw-p6xm\n"
+    }
+  ]
+}

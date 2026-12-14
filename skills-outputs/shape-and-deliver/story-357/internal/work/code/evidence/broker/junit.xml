@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="67" failures="0" errors="0" time="25.641311291">
+    <testsuite name="__tests__/broker.test.ts" timestamp="2026-11-16T14:15:11.364Z" hostname="IN-MMQW7L2X3J.local" tests="13" failures="0" errors="0" skipped="0" time="2.559339916">
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers not ready yet, and not a failure, for an organization whose secret store was not prepared" time="0.061326167">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; finds the organization&apos;s vault at the saved secret store when its resource group and audit workspace are saved too" time="0.044398833">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; refuses a call that names a project of another organization, and touches no secret" time="0.089571667">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; saves a project&apos;s key, checks it against the code host and removes it, and a removed key is gone" time="0.105799875">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers that the secret store is unavailable with the closed reason forbidden when it refuses to remove a key, never its message" time="0.047686">
+            <system-out>
+[19:45:05.693] WARN (#81): The secret store could not answer { provider: &apos;test vault&apos;, reason: &apos;forbidden&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers a call made through the generated client with the contract&apos;s answer" time="0.049126417">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; lists the first level of a repository of 100,000 files at its default branch within 2 seconds, that level only" time="0.034391792">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; lists only the files and folders directly inside a folder at a branch, from the repository&apos;s root, however deep" time="0.057719542">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers a missing-folder error for a folder that is not on the branch, and not an empty level" time="0.042007709">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; tells a repository the connection no longer reaches as gone, apart from a folder that is not there" time="0.035573792">
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers an unavailable error when the code host refuses the request, and not an empty level" time="0.028824584">
+            <system-out>
+[19:45:05.943] WARN (#159): The code host could not answer { kind: &apos;github&apos;, reason: &apos;forbidden&apos;, status: 403 }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; answers an unavailable error, and never an empty folder, for a level the code host cut short" time="0.027754042">
+            <system-out>
+[19:45:05.971] WARN (#170): The code host could not answer { kind: &apos;github&apos;, reason: &apos;truncated&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/broker.test.ts" name="the broker &gt; tells a suspended or uninstalled installation as gone when listing its repositories, and as refused when listing a folder" time="0.058974">
+            <system-out>
+[19:45:06.004] WARN (#181): The code host could not answer { kind: &apos;github&apos;, reason: &apos;forbidden&apos;, status: 403 }
+
+[19:45:06.012] WARN (#185): The code host could not answer { kind: &apos;github&apos;, reason: &apos;forbidden&apos;, status: 403 }
+
+[19:45:06.020] WARN (#189): The code host could not answer { kind: &apos;github&apos;, reason: &apos;misconfigured&apos;, status: 404 }
+
+[19:45:06.030] WARN (#193): The code host could not answer { kind: &apos;github&apos;, reason: &apos;misconfigured&apos;, status: 404 }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/features-imports.test.ts" timestamp="2026-11-16T14:15:11.369Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.014936917">
+        <testcase classname="__tests__/features-imports.test.ts" name="the broker&apos;s features &gt; import nothing of the Azure layer, an Azure SDK or an Azure provider" time="0.013553958">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/hello-action-real-services.test.ts" timestamp="2026-11-16T14:15:11.369Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.00646025">
+        <testcase classname="__tests__/hello-action-real-services.test.ts" name="the live tests of the Hello action &gt; reach the real service their path talks to, with no in-memory implementation, stand-in service, test code host or model double" time="0.003526667">
+        </testcase>
+        <testcase classname="__tests__/hello-action-real-services.test.ts" name="the live tests of the Hello action &gt; stop naming a missing setting and never skip" time="0.000790708">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/model-startup.test.ts" timestamp="2026-11-16T14:15:11.369Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.01136875">
+        <testcase classname="__tests__/model-startup.test.ts" name="a broker started with an application vault &gt; without the model&apos;s key stops, naming the secret and never a value" time="0.008094916">
+        </testcase>
+        <testcase classname="__tests__/model-startup.test.ts" name="a broker started with an application vault &gt; holding the model&apos;s key goes on to serve" time="0.001585417">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/prepare-runs.test.ts" timestamp="2026-11-16T14:15:11.369Z" hostname="IN-MMQW7L2X3J.local" tests="8" failures="0" errors="0" skipped="0" time="3.258628458">
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; moves a requested run of a ready organization through provisioning to ready, with a sandbox from the newest disk image that is still there once the workspace is laid out and the repositories are cloned" time="0.17013875">
+            <system-out>
+[19:45:05.448] INFO (#28): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-279c-74b5-b33b-ffaad6f943d5&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; finds the sandbox of a run a killed broker left by its run label, makes no second one, and clones again a repository whose clone was cut short" time="0.220040167">
+            <system-out>
+[19:45:05.595] ERROR (#34): Run preparation failed unexpectedly: the run is left as it is { &apos;run.id&apos;: &apos;01a1e4b6-2837-7692-a586-0c7f88677448&apos; }
+
+[19:45:05.674] INFO (#36): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2837-7692-a586-0c7f88677448&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; finds the sandbox the cloud made but never answered for, by its run label, and prepares the run without a second one" time="0.131759459">
+            <system-out>
+[19:45:05.765] INFO (#41): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2903-750b-b31d-236d31945e89&apos;,
+  &apos;run.refusal&apos;: &apos;SandboxUnavailable&apos;
+}
+
+[19:45:05.806] INFO (#43): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2903-750b-b31d-236d31945e89&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; records the disk image a run boots from once with the run, and boots a run prepared again from that one though the organization holds a newer" time="0.108955125">
+            <system-out>
+[19:45:05.865] INFO (#48): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2974-7683-8f05-bd7a7a0003fa&apos;,
+  &apos;run.refusal&apos;: &apos;SandboxGroupNotReady&apos;
+}
+
+[19:45:05.914] INFO (#51): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2974-7683-8f05-bd7a7a0003fa&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; fails a run at once with the reason of the step a person must mend, and removes the secrets of a sandbox that could not be made" time="0.579867334">
+            <system-out>
+[19:45:05.967] INFO (#56): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-29da-7567-a2a9-c5b0d0266c21&apos;,
+  &apos;run.refusal&apos;: &apos;SandboxUnavailable&apos;
+}
+
+[19:45:05.974] INFO (#56): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-29da-7567-a2a9-c5b0d0266c21&apos;,
+  &apos;run.failure&apos;: &apos;sandbox create failed&apos;
+}
+
+[19:45:06.040] INFO (#61): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2a1b-74dc-87dd-7f41831632ae&apos;,
+  &apos;run.refusal&apos;: &apos;SecretNotFound&apos;
+}
+
+[19:45:06.046] INFO (#61): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2a1b-74dc-87dd-7f41831632ae&apos;,
+  &apos;run.failure&apos;: &apos;sandbox create failed&apos;
+}
+
+[19:45:06.101] INFO (#66): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2a59-727c-a0a7-8b1d1b3d2e85&apos;,
+  &apos;run.refusal&apos;: &apos;WorkspaceNotLaidOut&apos;
+}
+
+[19:45:06.108] INFO (#66): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2a59-727c-a0a7-8b1d1b3d2e85&apos;,
+  &apos;run.failure&apos;: &apos;workspace failed&apos;
+}
+
+[19:45:06.254] INFO (#70): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2aaf-7375-a944-2344568cf1fa&apos;,
+  &apos;run.refusal&apos;: &apos;RepositoryNotCloned&apos;
+}
+
+[19:45:06.262] INFO (#70): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2aaf-7375-a944-2344568cf1fa&apos;,
+  &apos;run.failure&apos;: &apos;clone failed&apos;
+}
+
+[19:45:06.309] INFO (#74): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2b2e-74bc-942e-27eba9a9e1fa&apos;,
+  &apos;run.refusal&apos;: &apos;RepositoryNotCloned&apos;
+}
+
+[19:45:06.317] INFO (#74): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2b2e-74bc-942e-27eba9a9e1fa&apos;,
+  &apos;run.failure&apos;: &apos;clone failed&apos;
+}
+
+[19:45:06.364] INFO (#78): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2b67-7391-99dd-4c713dadcc21&apos;,
+  &apos;run.refusal&apos;: &apos;RepositoryNotCloned&apos;
+}
+
+[19:45:06.371] INFO (#78): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2b67-7391-99dd-4c713dadcc21&apos;,
+  &apos;run.failure&apos;: &apos;clone failed&apos;
+}
+
+[19:45:06.439] INFO (#82): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2ba7-7717-ba48-7f4bdfc06787&apos;,
+  &apos;run.refusal&apos;: &apos;RepositoryNotCloned&apos;
+}
+
+[19:45:06.443] INFO (#82): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2ba7-7717-ba48-7f4bdfc06787&apos;,
+  &apos;run.failure&apos;: &apos;clone failed&apos;
+}
+
+[19:45:06.491] INFO (#86): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2be5-752c-b3ff-f25c87e6a334&apos;,
+  &apos;run.refusal&apos;: &apos;RepositoryNotCloned&apos;
+}
+
+[19:45:06.496] INFO (#86): Run failed {
+  &apos;run.id&apos;: &apos;01a1e4b6-2be5-752c-b3ff-f25c87e6a334&apos;,
+  &apos;run.failure&apos;: &apos;clone failed&apos;
+}
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; leaves a run as it is for the next pass, not failed, while its organization has no sandbox group or no disk image or the sandbox service is busy" time="0.221128167">
+            <system-out>
+[19:45:06.583] INFO (#95): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2c16-702f-b22d-de1f960353a6&apos;,
+  &apos;run.refusal&apos;: &apos;SandboxGroupNotReady&apos;
+}
+
+[19:45:06.603] INFO (#95): Run preparation refused {
+  &apos;run.id&apos;: &apos;01a1e4b6-2c43-729b-b4cc-8dff0eb2cc71&apos;,
+  &apos;run.refusal&apos;: &apos;SandboxUnavailable&apos;
+}
+
+[19:45:06.649] INFO (#104): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2c16-702f-b22d-de1f960353a6&apos; }
+
+[19:45:06.680] INFO (#104): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2c2a-76c4-8afb-457af169ee91&apos; }
+
+[19:45:06.715] INFO (#104): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2c43-729b-b4cc-8dff0eb2cc71&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; prepares the other runs when one run&apos;s preparation fails in a way nothing expected" time="0.076532208">
+            <system-out>
+[19:45:06.762] ERROR (#112): Run preparation failed unexpectedly: the run is left as it is { &apos;run.id&apos;: &apos;01a1e4b6-2cf2-70ea-b9e7-b0de720e778a&apos; }
+
+[19:45:06.793] INFO (#112): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2cf6-70d0-91f5-776748f408e7&apos; }
+
+            </system-out>
+        </testcase>
+        <testcase classname="__tests__/prepare-runs.test.ts" name="preparing the requested runs &gt; prepares a run over a sandbox provider and a secret-store provider that are not Azure&apos;s the same" time="0.054087083">
+            <system-out>
+[19:45:06.847] INFO (#118): Run ready { &apos;run.id&apos;: &apos;01a1e4b6-2d3d-72d4-a647-8957cb92bd20&apos; }
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/provider-named-by-setting.test.ts" timestamp="2026-11-16T14:15:11.372Z" hostname="IN-MMQW7L2X3J.local" tests="4" failures="0" errors="0" skipped="0" time="8.257959708">
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the broker&apos;s providers &gt; are used when the settings name the Azure sandbox provider and the Azure secret-store provider: the model&apos;s key is asked of the Azure secret store" time="1.731929417">
+        </testcase>
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the broker&apos;s providers &gt; read their own settings when named: a malformed Azure client id stops the start and names its setting" time="2.843220917">
+        </testcase>
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the broker&apos;s providers &gt; stop the start before serving when a provider setting is missing, naming the setting and the value it accepts" time="1.629043333">
+        </testcase>
+        <testcase classname="__tests__/provider-named-by-setting.test.ts" name="the broker&apos;s providers &gt; stop the start before serving when a provider setting names a provider that does not exist, never printing the value given" time="1.527349166">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-clone.test.ts" timestamp="2026-11-16T14:15:11.372Z" hostname="IN-MMQW7L2X3J.local" tests="12" failures="0" errors="0" skipped="0" time="2.467121667">
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; makes a Run&apos;s sandbox in one creating call with open outbound traffic and a header rule for GitHub and for the model host, and clones its repository" time="0.093137375">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; clones the repository with an address that holds no token, and no request or command to the sandbox holds one" time="0.079786334">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; holds the clone token as the Basic header value GitHub accepts over HTTPS, in a secret the GitHub rule names" time="0.0715545">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; lets each of two Runs of one customer at once use its own secret and its own rule, never the other&apos;s" time="0.099425958">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; never carries the GitHub App&apos;s private key to the sandbox service" time="0.067890209">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; adds a header on GitHub&apos;s two clone paths and each path the customer&apos;s keys name, and on no other host" time="0.041751083">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; lets the sandbox reach GitHub only for git&apos;s two reads of the Run&apos;s repository, and no write credential is minted" time="0.058583209">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; hands the model key and an integration key over as the value of the header of their own host, never to the sandbox" time="0.067866916">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; leaves the sandbox and the Run&apos;s secrets in the group when the Run ends, fails or is interrupted" time="0.046807167">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; leaves none of the Run&apos;s secrets in the group when its sandbox cannot be made" time="0.071273042">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="a Run&apos;s repository and keys in its sandbox &gt; refuses a key for a host that already has a rule, before any token is minted or any secret kept" time="0.025124083">
+        </testcase>
+        <testcase classname="__tests__/run-clone.test.ts" name="an integration key saved for a project &gt; is kept as a secret of its own kind and name, apart from the project&apos;s code host key" time="0.024498708">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-model.test.ts" timestamp="2026-11-16T14:15:11.373Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="2.440071125">
+        <testcase classname="__tests__/run-model.test.ts" name="a Run&apos;s sandbox with the model setting &gt; has a rule that adds the application vault&apos;s key on the endpoint and path the setting names, and holds no key" time="0.079196459">
+        </testcase>
+        <testcase classname="__tests__/run-model.test.ts" name="a Run&apos;s sandbox with the model setting &gt; puts the key after the prefix the setting names, and follows the endpoint it names" time="0.058588875">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-on-other-providers.test.ts" timestamp="2026-11-16T14:15:11.373Z" hostname="IN-MMQW7L2X3J.local" tests="6" failures="0" errors="0" skipped="0" time="2.553475208">
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; makes the sandbox in one creating call, lays the workspace out before it clones, and clones each repository into its own folder" time="0.127208792">
+        </testcase>
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; keeps the clone token and the model key in the provider as the headers its rules name, and never hands one to the sandbox" time="0.092716459">
+        </testcase>
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; lets the sandbox reach GitHub, with the credential, only for the two reads of each of the run&apos;s repositories" time="0.050306709">
+        </testcase>
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; stops with the reason `workspace failed` and a named cause when the layout fails, cloning nothing" time="0.051172167">
+        </testcase>
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; stops with the reason `clone failed` and a named cause when a clone fails" time="0.079318125">
+        </testcase>
+        <testcase classname="__tests__/run-on-other-providers.test.ts" name="a Run&apos;s sandbox prepared over a sandbox provider and a secret-store provider that are not Azure&apos;s &gt; leaves the sandbox and the Run&apos;s secrets with the provider when the Run fails" time="0.075183666">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-repositories.test.ts" timestamp="2026-11-16T14:15:11.374Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.774748958">
+        <testcase classname="__tests__/run-repositories.test.ts" name="asking for a run on a project &gt; records exactly the repositories the project has chosen, and a later change of the choice leaves the run&apos;s set as it was" time="0.094745792">
+        </testcase>
+        <testcase classname="__tests__/run-repositories.test.ts" name="asking for a run on a project &gt; is refused with a named error, and no run exists, when the project has no repository chosen" time="0.020753708">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-request.test.ts" timestamp="2026-11-16T14:15:11.374Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.785522667">
+        <testcase classname="__tests__/run-request.test.ts" name="starting a run through the broker &gt; makes one run for two requests with the same request key on a project, sent at once, and answers both with it" time="0.0809395">
+        </testcase>
+        <testcase classname="__tests__/run-request.test.ts" name="starting a run through the broker &gt; refuses to start a run for an organization the project does not belong to, or on a project being deleted, and makes no run" time="0.094067875">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-sandbox.test.ts" timestamp="2026-11-16T14:15:11.374Z" hostname="IN-MMQW7L2X3J.local" tests="8" failures="0" errors="0" skipped="0" time="0.041289667">
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; is made in its own organization&apos;s group only, never in another customer&apos;s" time="0.019044333">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; takes its size from the organization&apos;s own configuration, and adds a header for no host of its own" time="0.004054833">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; boots from the group&apos;s disk image and carries its organization&apos;s, project&apos;s and Run&apos;s labels" time="0.001445125">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; waits for the organization&apos;s group when none was prepared, and makes nothing" time="0.002927041">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; is still there when the Run succeeds" time="0.002554625">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; is still there when the Run fails" time="0.001455125">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; is still there when the Run is interrupted" time="0.004513333">
+        </testcase>
+        <testcase classname="__tests__/run-sandbox.test.ts" name="a Run&apos;s sandbox &gt; is recorded in the audit log when made, with the organization and no Run, command or path" time="0.001240792">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/run-workspace.test.ts" timestamp="2026-11-16T14:15:11.375Z" hostname="IN-MMQW7L2X3J.local" tests="5" failures="0" errors="0" skipped="0" time="2.470388">
+        <testcase classname="__tests__/run-workspace.test.ts" name="a Run&apos;s sandbox prepared with its repositories &gt; lays the workspace out, named from the ids, before it clones, and clones each repository into its own folder inside it" time="0.129858084">
+        </testcase>
+        <testcase classname="__tests__/run-workspace.test.ts" name="a Run&apos;s sandbox prepared with its repositories &gt; clones with one credential that is read-only and names exactly the run&apos;s repositories, which the sandbox never holds" time="0.053374">
+        </testcase>
+        <testcase classname="__tests__/run-workspace.test.ts" name="a Run&apos;s sandbox prepared with its repositories &gt; lets the sandbox reach GitHub, with the credential, only for the two reads of each of the run&apos;s repositories" time="0.075970708">
+        </testcase>
+        <testcase classname="__tests__/run-workspace.test.ts" name="a Run&apos;s sandbox prepared with its repositories &gt; stops with an error carrying the reason `workspace failed` and a named cause when the layout fails, cloning nothing" time="0.072795417">
+        </testcase>
+        <testcase classname="__tests__/run-workspace.test.ts" name="a Run&apos;s sandbox prepared with its repositories &gt; stops with an error carrying the reason `clone failed` and a named cause when a clone fails" time="0.069679458">
+        </testcase>
+    </testsuite>
+</testsuites>

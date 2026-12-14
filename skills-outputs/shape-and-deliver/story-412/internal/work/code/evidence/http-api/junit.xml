@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="29" failures="0" errors="0" time="0.042480084">
+    <testsuite name="src/audit-log/audit-coverage.test.ts" timestamp="2026-11-16T11:35:12.088Z" hostname="IN-MMQW7L2X3J.local" tests="22" failures="0" errors="0" skipped="0" time="0.004417833">
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; has endpoints that change state" time="0.00104675">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; POST /api/organizations changes state and records an entry of a kind from the closed set" time="0.000375875">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; DELETE /api/organizations/:organization changes state and records an entry of a kind from the closed set" time="0.000077625">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; POST /api/organizations/:organization/projects changes state and records an entry of a kind from the closed set" time="0.00008775">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; DELETE /api/organizations/:organization/projects/:project changes state and records an entry of a kind from the closed set" time="0.000069791">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; POST /api/organizations/:organization/projects/:project/deletion changes state and records an entry of a kind from the closed set" time="0.000307">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; PUT /api/organizations/:organization/projects/:project/code-host changes state and records an entry of a kind from the closed set" time="0.000069875">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; DELETE /api/organizations/:organization/projects/:project/code-host changes state and records an entry of a kind from the closed set" time="0.000047709">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; PUT /api/organizations/:organization/projects/:project/chosen-repositories changes state and records an entry of a kind from the closed set" time="0.000054042">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; PUT /api/organizations/:organization/projects/:project/exclusions changes state and records an entry of a kind from the closed set" time="0.000397792">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/health only reads and records nothing" time="0.000084666">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations only reads and records nothing" time="0.000042125">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization only reads and records nothing" time="0.00002975">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organization-name-free only reads and records nothing" time="0.0000395">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects only reads and records nothing" time="0.000023125">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project only reads and records nothing" time="0.000022083">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project/code-host only reads and records nothing" time="0.000031125">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project/repositories only reads and records nothing" time="0.000035959">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project/chosen-repositories only reads and records nothing" time="0.000036792">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project/folder only reads and records nothing" time="0.000029334">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/projects/:project/exclusions only reads and records nothing" time="0.000026458">
+        </testcase>
+        <testcase classname="src/audit-log/audit-coverage.test.ts" name="the endpoints of the api &gt; GET /api/organizations/:organization/audit-log only reads and records nothing" time="0.000017417">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/broker/broker-client.test.ts" timestamp="2026-11-16T11:35:12.096Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.009593209">
+        <testcase classname="src/broker/broker-client.test.ts" name="the client generated from the broker contract &gt; offers exactly the eight calls, each addressed to an organization" time="0.006779333">
+        </testcase>
+        <testcase classname="src/broker/broker-client.test.ts" name="the client generated from the broker contract &gt; refuses a call without an organization before it is sent" time="0.001136834">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/broker/broker-openapi.test.ts" timestamp="2026-11-16T11:35:12.096Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="0.014825">
+        <testcase classname="src/broker/broker-openapi.test.ts" name="the description check of the broker contract &gt; shows a change to the contract as a difference from the committed description" time="0.013330959">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/contract-has-no-cloud-field.test.ts" timestamp="2026-11-16T11:35:12.097Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.008051208">
+        <testcase classname="src/contract-has-no-cloud-field.test.ts" name="the API contract &gt; has no field, parameter or value that can carry a cloud resource: openapi.json" time="0.006478916">
+        </testcase>
+        <testcase classname="src/contract-has-no-cloud-field.test.ts" name="the API contract &gt; has no field, parameter or value that can carry a cloud resource: broker-openapi.json" time="0.000454542">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/openapi-document.test.ts" timestamp="2026-11-16T11:35:12.097Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="0.005592834">
+        <testcase classname="src/openapi-document.test.ts" name="the guard against a cloud resource in the contract &gt; finds no field, parameter or value of the contracts that names a piece of cloud" time="0.002431709">
+        </testcase>
+        <testcase classname="src/openapi-document.test.ts" name="the guard against a cloud resource in the contract &gt; finds a field, a parameter and a value that name a cloud resource, its address, or where it lives" time="0.000248625">
+        </testcase>
+    </testsuite>
+</testsuites>

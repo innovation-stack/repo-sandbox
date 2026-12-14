@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="12" failures="0" errors="0" time="40.012165">
+    <testsuite name="__tests__/killed-program.test.ts" timestamp="2026-11-16T14:14:52.336Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="10.596121542">
+        <testcase classname="__tests__/killed-program.test.ts" name="a request still running when the program is killed and started again &gt; finishes by itself and shows its second attempt" time="10.594972875">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/model-endpoint.test.ts" timestamp="2026-11-16T14:14:52.336Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="6.859396291">
+        <testcase classname="__tests__/model-endpoint.test.ts" name="the model&apos;s endpoint in the settings &gt; is followed by the egress rule and by the program from that one change" time="6.857649834">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/model-setting.test.ts" timestamp="2026-11-16T14:14:52.336Z" hostname="IN-MMQW7L2X3J.local" tests="2" failures="0" errors="0" skipped="0" time="6.719921583">
+        <testcase classname="__tests__/model-setting.test.ts" name="a program started with a model setting &gt; asks the model of the provider the setting names, at the endpoint the setting names" time="5.764241417">
+        </testcase>
+        <testcase classname="__tests__/model-setting.test.ts" name="a program started with a model setting &gt; stops when the provider is one pi-ai does not know, naming the setting" time="0.953377292">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/rate-limited.test.ts" timestamp="2026-11-16T14:14:52.336Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="8.639127459">
+        <testcase classname="__tests__/rate-limited.test.ts" name="a request whose model keeps answering with a rate limit &gt; fails with a model error and the provider&apos;s text when the rate limit outlasts the retries, and is never done" time="8.637303542">
+        </testcase>
+    </testsuite>
+    <testsuite name="__tests__/repeated-request-key.test.ts" timestamp="2026-11-16T14:14:52.336Z" hostname="IN-MMQW7L2X3J.local" tests="1" failures="0" errors="0" skipped="0" time="5.042829167">
+        <testcase classname="__tests__/repeated-request-key.test.ts" name="a prompt sent again with a request key the program already answered &gt; returns the first run and does not ask the model again" time="5.040873584">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/agents-service.test.ts" timestamp="2026-11-16T14:14:52.337Z" hostname="IN-MMQW7L2X3J.local" tests="6" failures="0" errors="0" skipped="0" time="2.154768958">
+        <testcase classname="src/agents-service.test.ts" name="a request key given twice &gt; returns the first request and does not ask the model again" time="2.126080708">
+        </testcase>
+        <testcase classname="src/agents-service.test.ts" name="a model error&apos;s worth asking again &gt; holds for a failure another try can mend: Azure OpenAI API error (429): {&quot;code&quot;:&quot;429&quot;,&quot;message&quot;:&quot;Rate limit is exceeded.&quot;}" time="0.006129792">
+        </testcase>
+        <testcase classname="src/agents-service.test.ts" name="a model error&apos;s worth asking again &gt; holds for a failure another try can mend: Azure OpenAI API error (503): The server is overloaded." time="0.006697375">
+        </testcase>
+        <testcase classname="src/agents-service.test.ts" name="a model error&apos;s worth asking again &gt; holds for a failure another try can mend: Request timed out." time="0.006211042">
+        </testcase>
+        <testcase classname="src/agents-service.test.ts" name="a model error&apos;s worth asking again &gt; does not hold for a failure that needs a person: Azure OpenAI API error (401): {&quot;code&quot;:&quot;401&quot;,&quot;message&quot;:&quot;Access denied due to invalid subscription key.&quot;}" time="0.004287917">
+        </testcase>
+        <testcase classname="src/agents-service.test.ts" name="a model error&apos;s worth asking again &gt; does not hold for a failure that needs a person: Azure OpenAI API error (400): {&quot;code&quot;:&quot;400&quot;,&quot;message&quot;:&quot;The request is not valid.&quot;}" time="0.003333542">
+        </testcase>
+    </testsuite>
+</testsuites>

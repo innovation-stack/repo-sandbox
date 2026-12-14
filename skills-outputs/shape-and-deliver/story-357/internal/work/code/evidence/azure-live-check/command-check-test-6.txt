@@ -1,0 +1,9 @@
+@repo-sandbox/db drizzle:migrate: No config path provided, using default 'drizzle.config.ts'
+@repo-sandbox/db drizzle:migrate: Reading config file '/Users/anupvasudeva/me/projects/repo-sandbox/.claude/worktrees/shape-and-deliver-94c0d9/packages/db/drizzle.config.ts'
+@repo-sandbox/db drizzle:migrate: Using 'bun' driver for database querying
+@repo-sandbox/db: [⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[✓] migrations applied successfully!
+@repo-sandbox/db drizzle:migrate: Exited with code 0
+▸ Settings         ok   .env.local
+▸ Address          ok   106.219.164.151, listed already
+$ with-postgres bun --no-env-file src/main.ts
+killed after running longer than 1200 seconds (SIGTERM)
