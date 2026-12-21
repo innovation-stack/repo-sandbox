@@ -106,7 +106,7 @@ describe("the journey graph", () => {
         expect(problems).toHaveLength(10);
     });
 
-    it("bounds a journey's own code to what its marked files import, naming what they share", () => {
+    it("bounds a journey's own code to what its tagged files import, naming what they share", () => {
         const own = ownCodeOf(graph, graph.journeys.get("fill-a-basket") ?? expect.fail("no journey"));
         expect(own.routes).toEqual(["web/src/routes/shop.tsx"]);
         expect(own.files.map((each) => each.file)).toEqual([

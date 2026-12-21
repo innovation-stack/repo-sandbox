@@ -94,11 +94,17 @@ const journeyText = (view: ReturnType<typeof journeyView>) => {
                       : `${term.term.padEnd(26)} ${term.symbol.padEnd(26)} ${term.file}:${String(term.line)}${term.tests.length > 0 ? `   tests: ${term.tests.join(", ")}` : ""}\n${" ".repeat(27)}${term.definition}`,
               )),
     );
-    out.push("", "ROUTES", ...view.routes, "", "OWN CODE");
+    out.push(
+        "",
+        "ROUTES",
+        ...view.routes,
+        "",
+        "OWN CODE   (tagged) = carries @user-journey <id>; the others are reached by imports from a tagged file",
+    );
     out.push(
         ...view.ownCode.map(
             (each) =>
-                `${each.file}${each.marked ? "   (marked)" : ""}${each.tests.length > 0 ? `   tests: ${each.tests.join(", ")}` : ""}`,
+                `${each.file}${each.tagged ? "   (tagged)" : ""}${each.tests.length > 0 ? `   tests: ${each.tests.join(", ")}` : ""}`,
         ),
     );
     out.push("", "SHARED");

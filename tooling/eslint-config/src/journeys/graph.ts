@@ -461,13 +461,13 @@ export const buildGraph = (layout: Layout): Graph => {
 export type OwnCode = {
     readonly routes: readonly string[];
     /** The files that implement it, from those its references mark through their imports in the same layer. */
-    readonly files: readonly { readonly file: string; readonly marked: boolean; readonly tests: readonly string[] }[];
+    readonly files: readonly { readonly file: string; readonly tagged: boolean; readonly tests: readonly string[] }[];
     /** The workspace packages those files import, with the modules of each. */
     readonly shared: readonly { readonly name: string; readonly modules: readonly string[] }[];
 };
 
 /**
- * The code a journey stands on: its routes, the files its references mark and what they import inside the screens'
+ * The code a journey stands on: its routes, the files that carry its reference tag and what they import inside the screens'
  * layer, never another route or the generated messages; what they take from other packages is named, not followed.
  * @param graph the graph
  * @param journey the journey
@@ -478,9 +478,9 @@ export const ownCodeOf = (graph: Graph, journey: Journey): OwnCode => {
     const routes = [...new Set([journey.describedIn.file, ...journey.references.map((each) => each.file)])].filter(
         (file) => routeModules.has(file),
     );
-    const marked = new Set(journey.references.map((each) => each.file).filter((file) => !routeModules.has(file)));
-    const reached = new Set(marked);
-    const queue = [...marked];
+    const tagged = new Set(journey.references.map((each) => each.file).filter((file) => !routeModules.has(file)));
+    const reached = new Set(tagged);
+    const queue = [...tagged];
     const shared = new Map<string, Set<string>>();
     for (const file of queue) {
         for (const target of imports.get(file) ?? []) {
@@ -505,7 +505,7 @@ export const ownCodeOf = (graph: Graph, journey: Journey): OwnCode => {
             .filter((test) => existsSync(join(layout.root, test)));
     return {
         routes,
-        files: [...reached].sort().map((file) => ({ file, marked: marked.has(file), tests: testsOf(file) })),
+        files: [...reached].sort().map((file) => ({ file, tagged: tagged.has(file), tests: testsOf(file) })),
         shared: [...shared.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([name, modules]) => ({ name: `@repo-sandbox/${name}`, modules: [...modules].sort() })),
